@@ -45,7 +45,7 @@
             android:id="@+id/tvResultsTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="52dp"
+            android:layout_marginTop="12dp"
             android:text="Your Internship Matches"
             android:textColor="#66E0BD"
             android:textSize="27sp"
@@ -53,7 +53,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toBottomOf="@id/btnBack" />
 
         <TextView
             android:id="@+id/tvResultsSubtitle"
@@ -147,6 +147,22 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent" />
 
+        <!-- AVAILABILITY WARNING -->
+        <TextView
+            android:id="@+id/tvDurationWarning"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="#493626"
+            android:padding="16dp"
+            android:textColor="#F9BD78"
+            android:textSize="14sp"
+            android:lineSpacingExtra="3dp"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/pagerInternships"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
         <!-- SEPARATE LEARNING ROADMAP SECTION -->
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/layoutRoadmapSection"
@@ -154,7 +170,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:visibility="gone"
-            app:layout_constraintTop_toBottomOf="@id/pagerInternships"
+            app:layout_constraintTop_toBottomOf="@id/tvDurationWarning"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
