@@ -1,0 +1,26 @@
+
+# Android Studio project files
+*.iml
+.gradle/
+.idea/
+.kotlin/
+local.properties
+
+# Generated build files
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Generated application packages
+*.apk
+*.aab
+
+# Private signing files
+*.jks
+*.keystore
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
