@@ -22,7 +22,7 @@ Many Computer Science students struggle to find even one internship that matches
 - Match students with suitable internships based on skills, year level, and available duration.
 - Compute a compatibility score for each internship.
 - Identify the skills a student already has and the skills they are missing.
-- Check whether a student meets an internship's miinimum requirements.
+- Check whether a student meets an internship's minimum requirements.
 - Recommend a learning map, career and skill roadmaps, to close skill gaps.
 - Apply Object-Oriented Programming principles in a well-structured Java system.
 - Support SDG 4: Quality Education by guiding students toward the skills they need.
@@ -44,11 +44,11 @@ Many Computer Science students struggle to find even one internship that matches
 
 **Internship Discovery Mode**
 - Ranks internships by compatibility score
-- Shows the top 4 eligible internships under **Recommended**
-- Shows ineligible internships, up to 4, under ***Other Opportunities** along with their eligibility issues
+- Shows the eligible internships under **Recommended**
+- Shows ineligible internships under **Other Opportunities** along with their eligibility issues
 - Displays required, matched and missing skills per internship
 
-**Internship Matching MOde**
+**Internship Matching Mode**
 - Lists all available internships so the student can pick one, with a search box to find roles, companies, or skills
 - Filters by maximum year level and duration, and sorts by title or shortest duration
 - Compares the student's profile against the selected internship
@@ -114,7 +114,7 @@ Kassandra Silagan | Documentation I, UI/UX II
 
 **Inheritance** - `DiscoveryMode` and `InternshipMatchingMode` both extend `MatchingMode`, therefore reusing its common contract while supplying their own behavior. `ScoreRingView` and `DropdownSpinner` also extend Android's `View` and `AppCompatSpinner` to create custom components.
 
-**Polymorphism** - `DiscoveryMode` and `InternshipMatchingMode` each override the abstract `execute(Student)` method inherited from `MatchingMode`, making the same operation behave differently depending on the mode. `Discovery` returns a ranked list of eligible and ineligible results while Matching returns a single detailed comparison for one sselected internship, and both are needed because the two modes evaluate a student in different takeaways.
+**Polymorphism** - `DiscoveryMode` and `InternshipMatchingMode` each override the abstract `execute(Student)` method inherited from `MatchingMode`, making the same operation behave differently depending on the mode. `Discovery` returns a ranked list of eligible and ineligible results while Matching returns a single detailed comparison for one selected internship, and both are needed because the two modes evaluate a student in different takeaways.
 
 **Supporting design choices**
 - **Composition** - A `MatchResult` contains an `Internship` and an `InternshipMatchResult` holds lists of `MatchResult` objects.
@@ -161,7 +161,7 @@ https://github.com/LyzetteJamias/CSPath.git
 **Using the app**
 1. On the main screen, choose **Discover internships** or **Check compatibility**.
 2. Enter your profile manually or upload a PDF resume to prefill the fields.
-3.If entering manually, select your year level and available months in the dropdowns, then search and select your skills and career interests.
+3. If entering manually, select your year level and available months in the dropdowns, then search and select your skills and career interests.
 4. Review your selection.
 5. Submit.
 6. **Discover Internships**: Browse the Recommended and Other opportunities results. **Check Compatibility**: Pick an internship and view how you compare.
