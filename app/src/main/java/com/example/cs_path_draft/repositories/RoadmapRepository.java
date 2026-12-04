@@ -15,119 +15,237 @@ public class RoadmapRepository {
             new HashMap<>();
 
     static {
-
-        // 1. Software Development Intern
         careerRoadmaps.put(1, new Roadmap(
                 "Computer Science Roadmap",
                 "https://roadmap.sh/computer-science",
                 "Learn programming fundamentals, algorithms, data structures, and software development concepts."
         ));
-
-        // 2. Frontend Developer Intern
         careerRoadmaps.put(2, new Roadmap(
                 "Frontend Developer Roadmap",
                 "https://roadmap.sh/frontend",
                 "Learn HTML, CSS, JavaScript, and modern frontend development."
         ));
-
-        // 3. Backend Developer Intern
         careerRoadmaps.put(3, new Roadmap(
                 "Backend Developer Roadmap",
                 "https://roadmap.sh/backend",
                 "Learn server-side programming, databases, APIs, and backend architecture."
         ));
-
-        // 4. Mobile App Developer Intern
         careerRoadmaps.put(4, new Roadmap(
                 "Android Developer Roadmap",
                 "https://roadmap.sh/android",
                 "Learn Android application development and mobile application architecture."
         ));
-
-        // 5. Data Analyst Intern
         careerRoadmaps.put(5, new Roadmap(
                 "Data Analyst Roadmap",
                 "https://roadmap.sh/data-analyst",
                 "Learn data cleaning, analysis, visualization, statistics, and reporting."
         ));
-
-        // 6. Database Developer Intern
         careerRoadmaps.put(6, new Roadmap(
                 "SQL Roadmap",
                 "https://roadmap.sh/sql",
                 "Learn relational databases, SQL queries, database design, and optimization."
         ));
-
-        // 7. UI/UX Design Intern
         careerRoadmaps.put(7, new Roadmap(
                 "UX Design Roadmap",
                 "https://roadmap.sh/ux-design",
                 "Learn user research, interface design, prototyping, and usability principles."
         ));
-
-        // 8. Software QA Tester Intern
         careerRoadmaps.put(8, new Roadmap(
                 "QA Engineer Roadmap",
                 "https://roadmap.sh/qa",
                 "Learn software testing, quality assurance, test automation, and defect reporting."
         ));
-
-        // 9. Machine Learning Intern
         careerRoadmaps.put(9, new Roadmap(
                 "Machine Learning Roadmap",
                 "https://roadmap.sh/machine-learning",
                 "Learn machine learning algorithms, mathematics, data preparation, and model evaluation."
         ));
-
-        // 10. Cybersecurity Intern
         careerRoadmaps.put(10, new Roadmap(
                 "Cyber Security Roadmap",
                 "https://roadmap.sh/cyber-security",
                 "Learn security fundamentals, network security, vulnerabilities, and defensive practices."
         ));
-
-        // 11. Game Developer Intern
         careerRoadmaps.put(11, new Roadmap(
                 "Game Developer Roadmap",
                 "https://roadmap.sh/game-developer",
                 "Learn game programming, game engines, game mechanics, and development techniques."
         ));
-
-        // 12. Cloud Computing Intern
         careerRoadmaps.put(12, new Roadmap(
                 "Cloud Computing Roadmap",
                 "https://roadmap.sh/cloud-computing",
                 "Learn cloud infrastructure, virtualization, cloud services, and deployment."
         ));
-
-        // 13. AI Development Intern
         careerRoadmaps.put(13, new Roadmap(
                 "AI Engineer Roadmap",
                 "https://roadmap.sh/ai-engineer",
                 "Learn artificial intelligence tools, AI models, and practical AI application development."
         ));
-
-        // 14. Web Developer Intern
         careerRoadmaps.put(14, new Roadmap(
                 "Full Stack Developer Roadmap",
                 "https://roadmap.sh/full-stack",
                 "Learn frontend, backend, databases, and complete web application development."
         ));
-
-        // 15. IT Support Intern
         careerRoadmaps.put(15, new Roadmap(
                 "Computer Science Roadmap",
                 "https://roadmap.sh/computer-science",
                 "Build foundational knowledge of computer systems, operating systems, and computing."
         ));
 
+        careerRoadmaps.put(16, new Roadmap(
+                "Full Stack Developer Roadmap",
+                "https://roadmap.sh/full-stack",
+                "Learn how user interfaces, backend services, APIs, and databases fit together."
+        ));
 
-        // ========================================
-        // SKILL ROADMAPS
-        // ========================================
+        careerRoadmaps.put(17, new Roadmap(
+                "Java Developer Roadmap",
+                "https://roadmap.sh/java",
+                "Strengthen Java, object-oriented programming, debugging, and application design."
+        ));
 
+        careerRoadmaps.put(18, new Roadmap(
+                "API Design Roadmap",
+                "https://roadmap.sh/api-design",
+                "Learn API contracts, HTTP, authentication concepts, and service integration."
+        ));
 
-        // PROGRAMMING LANGUAGES
+        careerRoadmaps.put(19, new Roadmap(
+                "Python Developer Roadmap",
+                "https://roadmap.sh/python",
+                "Learn Python backend fundamentals, web services, and data-backed applications."
+        ));
+
+        careerRoadmaps.put(20, new Roadmap(
+                "QA Engineer Roadmap",
+                "https://roadmap.sh/qa",
+                "Build skills in accessibility-related checks, reporting defects, and quality assurance."
+        ));
+
+        careerRoadmaps.put(21, new Roadmap(
+                "Machine Learning Roadmap",
+                "https://roadmap.sh/machine-learning",
+                "Build the data preparation, mathematics, and evaluation foundation for data science."
+        ));
+
+        careerRoadmaps.put(22, new Roadmap(
+                "Data Analyst Roadmap",
+                "https://roadmap.sh/data-analyst",
+                "Learn dashboard design, SQL analysis, and business-oriented reporting."
+        ));
+
+        careerRoadmaps.put(23, new Roadmap(
+                "Data Analyst Roadmap",
+                "https://roadmap.sh/data-analyst",
+                "Study chart design, communicating insights, and visual analytics."
+        ));
+
+        careerRoadmaps.put(24, new Roadmap(
+                "Data Engineer Roadmap",
+                "https://roadmap.sh/data-engineer",
+                "Learn data pipelines, relational storage, transformations, and infrastructure."
+        ));
+
+        careerRoadmaps.put(25, new Roadmap(
+                "Data Analyst Roadmap",
+                "https://roadmap.sh/data-analyst",
+                "Learn to validate, clean, and analyze datasets for reliable reporting."
+        ));
+
+        careerRoadmaps.put(26, new Roadmap(
+                "Computer Networking Roadmap",
+                "https://roadmap.sh/computer-science",
+                "Study computing and network administration fundamentals for network engineering."
+        ));
+
+        careerRoadmaps.put(27, new Roadmap(
+                "Cyber Security Roadmap",
+                "https://roadmap.sh/cyber-security",
+                "Study incident triage, security monitoring, networks, and defensive security."
+        ));
+
+        careerRoadmaps.put(28, new Roadmap(
+                "DevOps Roadmap",
+                "https://roadmap.sh/devops",
+                "Learn deployment automation, containers, version control, and continuous delivery."
+        ));
+
+        careerRoadmaps.put(29, new Roadmap(
+                "Cloud Computing Roadmap",
+                "https://roadmap.sh/cloud-computing",
+                "Explore cloud resources, deployment, monitoring, and infrastructure operations."
+        ));
+
+        careerRoadmaps.put(30, new Roadmap(
+                "Linux Roadmap",
+                "https://roadmap.sh/linux",
+                "Learn operating systems, Linux administration, and infrastructure fundamentals."
+        ));
+
+        careerRoadmaps.put(31, new Roadmap(
+                "Android Developer Roadmap",
+                "https://roadmap.sh/android",
+                "Study Kotlin-based Android development and mobile software architecture."
+        ));
+
+        careerRoadmaps.put(32, new Roadmap(
+                "Flutter Roadmap",
+                "https://roadmap.sh/flutter",
+                "Learn cross-platform mobile interfaces and application development fundamentals."
+        ));
+
+        careerRoadmaps.put(33, new Roadmap(
+                "QA Engineer Roadmap",
+                "https://roadmap.sh/qa",
+                "Explore quality assurance, test automation, and reliable frontend testing."
+        ));
+
+        careerRoadmaps.put(34, new Roadmap(
+                "QA Engineer Roadmap",
+                "https://roadmap.sh/qa",
+                "Learn automation frameworks, test strategy, and software quality processes."
+        ));
+
+        careerRoadmaps.put(35, new Roadmap(
+                "UX Design Roadmap",
+                "https://roadmap.sh/ux-design",
+                "Learn user interviews, usability research, analysis, and product design."
+        ));
+
+        careerRoadmaps.put(36, new Roadmap(
+                "Computer Science Roadmap",
+                "https://roadmap.sh/computer-science",
+                "Strengthen programming, networking, and embedded computing fundamentals."
+        ));
+
+        careerRoadmaps.put(37, new Roadmap(
+                "C++ Roadmap",
+                "https://roadmap.sh/cpp",
+                "Study lower-level programming, embedded development, and hardware concepts."
+        ));
+
+        careerRoadmaps.put(38, new Roadmap(
+                "Machine Learning Roadmap",
+                "https://roadmap.sh/machine-learning",
+                "Develop image-model training, evaluation, and numerical computing skills."
+        ));
+
+        careerRoadmaps.put(39, new Roadmap(
+                "AI Engineer Roadmap",
+                "https://roadmap.sh/ai-engineer",
+                "Explore text-processing workflows, language models, and AI application engineering."
+        ));
+
+        careerRoadmaps.put(40, new Roadmap(
+                "Computer Science Roadmap",
+                "https://roadmap.sh/computer-science",
+                "Build computing, system administration, and support foundations."
+        ));
+
+        skillRoadmaps.put("Dart", new Roadmap(
+                "Flutter Roadmap",
+                "https://roadmap.sh/flutter",
+                "Learn Dart syntax, widgets, and application development with Flutter."
+        ));
 
         skillRoadmaps.put("Java", new Roadmap(
                 "Java Roadmap",
@@ -189,9 +307,6 @@ public class RoadmapRepository {
                 "Learn statistical programming and data analysis."
         ));
 
-
-        // SOFTWARE DEVELOPMENT FUNDAMENTALS
-
         skillRoadmaps.put("OOP", new Roadmap(
                 "Object-Oriented Programming",
                 "https://roadmap.sh/computer-science",
@@ -221,9 +336,6 @@ public class RoadmapRepository {
                 "https://roadmap.sh/computer-science",
                 "Strengthen programming and problem-solving fundamentals."
         ));
-
-
-        // FRONTEND DEVELOPMENT
 
         skillRoadmaps.put("HTML", new Roadmap(
                 "HTML Roadmap",
@@ -255,9 +367,6 @@ public class RoadmapRepository {
                 "Learn responsive layouts and mobile-friendly web design."
         ));
 
-
-        // BACKEND DEVELOPMENT
-
         skillRoadmaps.put("Spring Boot", new Roadmap(
                 "Spring Boot Roadmap",
                 "https://roadmap.sh/spring-boot",
@@ -282,9 +391,6 @@ public class RoadmapRepository {
                 "Learn Python-based backend web development."
         ));
 
-
-        // MOBILE APPLICATION DEVELOPMENT
-
         skillRoadmaps.put("Android Studio", new Roadmap(
                 "Android Developer Roadmap",
                 "https://roadmap.sh/android",
@@ -308,9 +414,6 @@ public class RoadmapRepository {
                 "https://roadmap.sh/react-native",
                 "Learn mobile application development using React Native."
         ));
-
-
-        // DATA ANALYSIS
 
         skillRoadmaps.put("Excel", new Roadmap(
                 "Data Analyst Roadmap",
@@ -354,9 +457,6 @@ public class RoadmapRepository {
                 "Learn numerical computing and multidimensional arrays."
         ));
 
-
-        // DATABASE DEVELOPMENT
-
         skillRoadmaps.put("SQL", new Roadmap(
                 "SQL Roadmap",
                 "https://roadmap.sh/sql",
@@ -393,9 +493,6 @@ public class RoadmapRepository {
                 "Learn document-oriented NoSQL databases."
         ));
 
-
-        // UI/UX DESIGN
-
         skillRoadmaps.put("Figma", new Roadmap(
                 "UX Design Roadmap",
                 "https://roadmap.sh/ux-design",
@@ -425,9 +522,6 @@ public class RoadmapRepository {
                 "https://roadmap.sh/ux-design",
                 "Learn user research and usability evaluation."
         ));
-
-
-        // SOFTWARE QUALITY ASSURANCE
 
         skillRoadmaps.put("Software Testing", new Roadmap(
                 "QA Engineer Roadmap",
@@ -464,9 +558,6 @@ public class RoadmapRepository {
                 "https://roadmap.sh/qa",
                 "Explore browser automation and software testing."
         ));
-
-
-        // MACHINE LEARNING AND AI
 
         skillRoadmaps.put("Machine Learning", new Roadmap(
                 "Machine Learning Roadmap",
@@ -510,9 +601,6 @@ public class RoadmapRepository {
                 "Explore mathematical foundations of machine learning."
         ));
 
-
-        // CYBERSECURITY AND NETWORKING
-
         skillRoadmaps.put("Networking", new Roadmap(
                 "Network Engineer Roadmap",
                 "https://roadmap.sh/network-engineer",
@@ -543,9 +631,6 @@ public class RoadmapRepository {
                 "Learn Linux operating systems and command-line tools."
         ));
 
-
-        // GAME DEVELOPMENT
-
         skillRoadmaps.put("Unity", new Roadmap(
                 "Game Developer Roadmap",
                 "https://roadmap.sh/game-developer",
@@ -569,9 +654,6 @@ public class RoadmapRepository {
                 "https://roadmap.sh/game-developer",
                 "Learn the foundations of game development."
         ));
-
-
-        // CLOUD COMPUTING
 
         skillRoadmaps.put("Cloud Computing", new Roadmap(
                 "Cloud Computing Roadmap",
@@ -608,9 +690,6 @@ public class RoadmapRepository {
                 "https://roadmap.sh/devops",
                 "Learn deployment, automation, and infrastructure management."
         ));
-
-
-        // IT SUPPORT
 
         skillRoadmaps.put("Troubleshooting", new Roadmap(
                 "Computer Science Roadmap",
@@ -697,16 +776,10 @@ public class RoadmapRepository {
         ));
 
     }
-
-    // Retrieval methods
-
     public static Roadmap getCareerRoadmap(int internshipId) {
         return careerRoadmaps.get(internshipId);
     }
-
     public static Roadmap getSkillRoadMap(String skill) {
         return skillRoadmaps.get(skill);
     }
-
-
 }
