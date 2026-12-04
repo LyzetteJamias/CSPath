@@ -197,7 +197,7 @@ public class StudentProfileActivity extends AppCompatActivity {
 
         // AVAILABLE MONTHS
 
-        String[] months = new String[24];
+        String[] months = new String[6];
 
         for (int i = 0; i < months.length; i++) {
 
