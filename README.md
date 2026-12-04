@@ -1,4 +1,4 @@
-<h1 align="center"> CSPath: Computer Science Internship Matching and Skill Development System</h1>
+<h1 align="center"> ◆ CSPath: Computer Science Internship Matching and Skill Development System</h1>
 
 ## Project Description
 
@@ -23,7 +23,7 @@ Many Computer Science students struggle to find even one internship that matches
 - Compute a compatibility score for each internship.
 - Identify the skills a student already has and the skills they are missing.
 - Check whether a student meets an internship's miinimum requirements.
-- Recommend a learniing map, career and skill roadmpas, to close skill gaps.
+- Recommend a learning map, career and skill roadmpas, to close skill gaps.
 - Apply Object-Oriented Programming principles in a well-structured Java system.
 - Support SDG 4: Quality Education by guiding students toward the skills they need.
 
@@ -31,35 +31,39 @@ Many Computer Science students struggle to find even one internship that matches
 
 - Computer Science students looking for internships.
 - Students who are unsure which internship or career path suits them.
-- Students who already have atarget internship and want to know how ready they are.
+- Students who already have a target internship and want to know how ready they are.
 
 ## Main Features
 
 **Student Profile Input** 
-- Name, year level (1 - 4), available months, skills, and interests
-- Skills and interests are entered as comma-separated values
-- Duplicate and empty entires are removed automatically
-- Input validation for name, year level, skills, interests and available months (must be a positive number)
-- **Optional CV upload:** upload a PDF resume and the app extracts the student's name, year level and skills, then prefills the profile form so the student can review and confirm before continuing
+- Year level (1 - 4), available months (1 - 24), skills, and career interests
+- Year level and available months are chosen from dropdown menus
+- Skills and interests are picked from searchable chip lists to avoid duplicate and misspelled entries
+- Input validation requires at least one skill and at least one career interest before continuing
+- **Optional CV upload:** upload a PDF resume and the app extracts the student's year level and skills, then prefills the profile form so the student can review and confirm before continuing
 
 **Internship Discovery Mode**
 - Ranks internships by compatibility score
-- Shows the top 4 eligible scholarships
-- Shows ineligible internships, up to 4, along with their eligibility issues
+- Shows the top 4 eligible internships under **Recommended**
+- Shows ineligible internships, up to 4, under ***Other Opportunities** along with their eligibility issues
 - Displays required, matched and missing skills per internship
 
 **Internship Matching MOde**
-- Lists all available internships so the student can pick one
+- Lists all available internships so the student can pick one, with a search box to find roles, companies, or skills
 - Compares the student's profile against the selected internship
-- Displays compatibility score, eligibility, matched skills, and missing skills
+- Displays an animated compatibility score ring, eligibility, matched skills, and missing skills
 
 **Personalized Learning Map for Both Modes**
 
-This is shown directly on the results screens under "Your Learning Roadmap".
+This is shown directly on the results screens under "Your learning path".
 - Career roadmap based on the target internship
 - Skill roadmaps for each missing skill
 - Duplicate roadmap links are removed
 - Roadmaps open in the browser from roadmap.sh
+
+**Availability Warning**
+- If the student's available months are fewer than the internship's duration, a warning is shown instead of blocking the student
+- The student can still view the result and decide whether to confirm flexible arrangements with the internship provider
 
 ## How the Compatibility Score Works
 
@@ -70,10 +74,10 @@ score = (matched skills / required skills) x 70%
       + (matched interests / related interests) x 30%
 ```
 
-The result is shown as a percentage from 0 to 100. A student is eligible for an internship only if both following conditions are met:
-
-- The student's year level is at least the internship's minimum level
-- The student's available months are at least the internship's duration
+The result is shown as a percentage from 0 to 100. Eligibility and availability are checked separately:
+ 
+- **Eligibility:** a student is eligible for an internship when the student's year level is at least the internship's minimum year level
+- **Availability:** if the student's available months are fewer than the internship's duration, an availability warning is shown, but the student is still eligible
 
 Ineligible internships are still scored and shown, along with the reason/s the students is ineligible, and internships with a score of 0% are not shown.
 
@@ -84,7 +88,7 @@ The system currently includes 15 sample internship positions, including Software
 ## Technologies Used
 - **Language:** Java
 - **Platform:** Android minSdk 24
-- **Interface:** Android XML layouts with Material Components, ConstraintLayout, and RecyclerView-style adapters
+- **Interface:** Android XML layouts with Material Components, ConstraintLayout, RecyclerView-style adapters, and custom views `ScoreRingView`, `DropdownSpinner`
 - **Data Structure:** ArrayList, HashMap, HashSet, LinkedHashSet
 - **Java features:** Abstract classes, generics, method overloading, lambda expressions, regular expressions, `Comparator` sorting, defensive copying
 - **External Learning Resources:**
@@ -103,33 +107,34 @@ Kassandra Silagan | Documentation I, UI/UX II
 
 ## OOP Concepts Demonstrated
 
-**Encapsulation** - The model classes `Student`, `Internship`, `MatchResult`, `InternshipMatchResult`, and `Roadmap` use private fields, constructors, and getters/setters for controlled access. Lists are defensively copied on the way in and out so outside code cannot change an object's internal state, and `Roadmap` is imutable as all fields are `final`.
+**Encapsulation** - The model classes `Student`, `Internship`, `MatchResult`, `InternshipMatchResult`, and `Roadmap` use private fields, constructors, and getters/setters for controlled access. Lists are defensively copied on the way in and out so outside code cannot change an object's internal state, and `Roadmap` is immutable as all fields are `final`.
 
-**Abstraction** - `MatchingMode<R>` is an abstract generic class that defines the essential behavior shared by both models, `execute(Studennt)`. 
+**Abstraction** - `MatchingMode<R>` is an abstract generic class that defines the essential behavior shared by both modes, `execute(Studennt)`. 
 
-**Inheritance** - `DiscoveryMode` and `InternshipMatchingMode` both extend `MatchingMode`, therefore reusing its common extract while supplying their own behavior.
+**Inheritance** - `DiscoveryMode` and `InternshipMatchingMode` both extend `MatchingMode`, therefore reusing its common extract while supplying their own behavior. `ScoreRingView` and `DropdownSpinner` also extend Android's `View` and `AppCompatSpinner` to create custom components.
 
 **Polymorphism** - `DiscoveryMode` and `InternshipMatchingMode` each override the abstract `execute(Student)` method inherited from `MatchingMode`, making the same operation behave differently depending on the mode. `Discovery` returns a ranked list of eligible and ineligible results while Matching returns a single detailed comparison for one sselected internship, and both are needed because the two modes evaluate a student in different takeaways.
 
 **Supproting design choices**
 - **Composition** - A `MatchResult` contains an `Internship` and an `InternshipMatchResult` holds lists of `MatchResult` objects.
-- **Separation of concerns** - Each service class has one job, such as skill matching, interest matching, scoring, eligibility, ranking, and learning map recommendations
+- **Separation of concerns** - Each service class has one job, such as skill matching, interest matching, scoring, eligibility, availability warnings, ranking, and learning map recommendations.
 - **Repository pattern** - `InternshipRepository` and `RoadmapRepository` keep data separate from logic.
-- **Method overloading** - `LearningMapService` accepts either a `MatchResult` or raw values, such as a list of missing skills
+- **Method overloading** - `LearningMapService` accepts either a `MatchResult` or raw values, such as a list of missing skills.
 - **Exception handling and validation** - Models throw `IllegalArgumentException` for invalid data and the app handles `NumberFormatException`, `IOException`, and missing internships. The profile form validates all input before continuing.
 
 ## Project Structure
 
 ```
 app/src/main/java/com/example/cs_path_draft/
-├── models/          Student, Internship, MatchResult, InternshipMatchResult, Roadmap
-├── sservices/       Matching, scoring, eligibility, ranking, and learning map logic
-├── repositories/    InternshipRepository, RoadmapRepository
-├── modes/           MatchingMode (abstract), DiscoveryMode, InternshipMatchingMode
-├── cv/              CvTextExtractor (PDF text), CvParser (name, year level, skills)
-├── *Activity.java   Android screens (main menu, profile, selection, and results with learning map)
+├── models/                                Student, Internship, MatchResult, InternshipMatchResult, Roadmap
+├── sservices/                             Matching, scoring, eligibility, availability warning, ranking, and learning map logic
+├── repositories/                          InternshipRepository, RoadmapRepository
+├── modes/                                 MatchingMode (abstract), DiscoveryMode, InternshipMatchingMode
+├── cv/                                    CvTextExtractor (PDF text), CvParser (name, year level, skills)
+├── ScoreRingView, DropdownSpinner         Custom UI components
+├── *Activity.java                         Android screens (main menu, profile, selection, and results with learning map)
 
-testing/Main.java    Early console prototype to test the matching logic, not part of the Android build
+testing/Main.java                          Early console prototype to test the matching logic, not part of the Android build
 ```
 
 ## Instructions for Running the Program
@@ -140,29 +145,48 @@ testing/Main.java    Early console prototype to test the matching logic, not par
 
 1. Clone or download this repository. Extract it first if you downloaded a ZIP.
 
-   ```
-   https://github.com/LyzetteJamias/CSPath.git
-   ```
+```
+https://github.com/LyzetteJamias/CSPath.git
+```
 
-3. Open Android Studio and select **File > Open**, then choose the project folder.
-4. Wait for Gradle to finish syncing.
-5. Start an emulator. Select **Tools > Device Manager**
-6. Click **Run ▶** or press `Shift + F10`.
+2. Open Android Studio and select **File > Open**, then choose the project folder.
+3. Wait for Gradle to finish syncing.
+4. Start an emulator. Select **Tools > Device Manager**
+5. Click **Run ▶** or press `Shift + F10`.
 
 **Using the app**
-1. On the main screen, choose **Internship Discovery** or **Internship Matching**.
+1. On the main screen, choose **Discover internships** or **Check compatibility**.
 2. Enter your profile manually or upload a PDF resume to prefill the fields.
-3. If entering manually, select your Technical Skills, Career Interests and Duration in the drop down.
-5. Review your name, year level, available months, skills, and interests.
-6. Submit
-7. **Internship Discovery**: Browse the eligible and ineligible results. **Internship Matching**: Pick an internship and view how you compare.
-8. Scroll to **Your Learning Roadmap** on the results screen to open your career roadmap and skill roadmaps.
+3.If entering manually, select your year level and available months in the dropdowns, then search and select your skills and career interests.
+4. Review your selection.
+5. Submit.
+6. **Discover Internships**: Browse the Recommended and Other opportunities results. **Check Compatibility**: Pick an internship and view how you compare.
+7. Scroll to **Your learning map** on the results screen to open your career roadmap and skill roadmaps.
 
 ## Sample Screenshots
 
+**Main Menu and Student Profile**
+
+**Internship Discovery**
+
+**Internship Matching**
+
 ## Known Limitations
 
+- Internship and roadmap data are stored in the app's code, so changing them requires editing the source code and rebuilding.
+- The 15 internships are sample data, not live listings from real companies.
+- All required skills are weighted equally, and skill level or proficiency is not considered.
+- Only the top 4 eligible and top 4 ineligible results are shown, and internships with a 0% score are hidden.
+- Profiles and results are not saved as they are lost when the app is closed.
+- Opening roadmaps requires an internet connection.
+
 ## Future Improvements
+
+- Store internships in a database or online service so listings can be updated without changing the code.
+- Save student profiles and past results on the device.
+- Track learning progress by marking roadmap topics as completed.
+- Add real internship listings from partner companies or job boards.
+- Add more automated tests for the scoring and eligibility services.
 
 ## Project Contributors
 <p> 
