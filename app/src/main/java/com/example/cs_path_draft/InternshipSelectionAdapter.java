@@ -19,7 +19,6 @@ import java.util.Locale;
 public class InternshipSelectionAdapter
         extends RecyclerView.Adapter<InternshipSelectionAdapter.InternshipHolder> {
 
-    // Notify the Activity when a student selects an internship
     public interface OnInternshipSelectListener {
         void onInternshipSelected(Internship internship);
     }
@@ -34,8 +33,8 @@ public class InternshipSelectionAdapter
             List<Internship> internships,
             OnInternshipSelectListener listener) {
 
-        this.allInternships = new ArrayList<>(internships);
-        this.visibleInternships = new ArrayList<>(internships);
+        allInternships = new ArrayList<>(internships);
+        visibleInternships = new ArrayList<>(internships);
         this.listener = listener;
     }
 
@@ -45,12 +44,13 @@ public class InternshipSelectionAdapter
             @NonNull ViewGroup parent,
             int viewType) {
 
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(
-                        R.layout.item_internship_option,
-                        parent,
-                        false
-                );
+        View view = LayoutInflater.from(
+                parent.getContext()
+        ).inflate(
+                R.layout.item_internship_option,
+                parent,
+                false
+        );
 
         return new InternshipHolder(view);
     }
@@ -60,70 +60,113 @@ public class InternshipSelectionAdapter
             @NonNull InternshipHolder holder,
             int position) {
 
-        Internship internship = visibleInternships.get(position);
+        Internship internship =
+                visibleInternships.get(position);
 
-        holder.title.setText(internship.getTitle());
-        holder.company.setText(internship.getCompany());
-
-        holder.requirements.setText(
-                internship.getDuration() + " months • Year " +
-                        internship.getMinYearLevel() + "+"
+        holder.title.setText(
+                internship.getTitle()
         );
 
-        // Highlight the selected internship
+        holder.company.setText(
+                internship.getCompany()
+        );
+
+        holder.requirements.setText(
+                "Year " +
+                        internship.getMinYearLevel() +
+                        "+  ·  " +
+                        internship.getDuration() +
+                        " months"
+        );
+
         boolean selected =
                 internship.getId() == selectedInternshipId;
 
+        // Mint border around the selected internship
         holder.card.setStrokeColor(
                 Color.parseColor(
-                        selected ? "#66E0BD" : "#314461"
+                        selected ? "#75ECC2" : "#30494D"
                 )
         );
 
-        holder.card.setStrokeWidth(selected ? 3 : 1);
+        holder.card.setStrokeWidth(
+                dp(holder.itemView, selected ? 2 : 1)
+        );
 
+        holder.card.setCardBackgroundColor(
+                Color.parseColor(
+                        selected ? "#1B3737" : "#182D32"
+                )
+        );
+
+        // Circular selection indicator
         holder.selectionStatus.setText(
-                selected ? "Selected ✓" : "Select"
+                selected ? "●" : "○"
         );
 
         holder.selectionStatus.setTextColor(
                 Color.parseColor(
-                        selected ? "#66E0BD" : "#B4C0D3"
+                        selected ? "#75ECC2" : "#93A7AF"
                 )
         );
 
-        // Handle selection
+        holder.selectionStatus.setContentDescription(
+                selected ? "Selected internship" : "Not selected"
+        );
+
         holder.card.setOnClickListener(v -> {
 
-            selectedInternshipId = internship.getId();
+            selectedInternshipId =
+                    internship.getId();
 
             notifyDataSetChanged();
 
-            listener.onInternshipSelected(internship);
+            if (listener != null) {
+                listener.onInternshipSelected(internship);
+            }
         });
     }
 
-    // Search internships by title or company
+    // Search by role, company, or required skill
     public void filter(String searchText) {
+
+        String query = searchText == null
+                ? ""
+                : searchText.trim()
+                .toLowerCase(Locale.ROOT);
 
         visibleInternships.clear();
 
-        String query = searchText.trim()
-                .toLowerCase(Locale.ROOT);
-
         for (Internship internship : allInternships) {
 
-            String searchableText =
-                    (internship.getTitle() + " " +
-                            internship.getCompany())
-                            .toLowerCase(Locale.ROOT);
+            StringBuilder searchable = new StringBuilder();
 
-            if (searchableText.contains(query)) {
+            searchable.append(internship.getTitle())
+                    .append(" ")
+                    .append(internship.getCompany());
+
+            for (String skill : internship.getRequiredSkills()) {
+                searchable.append(" ").append(skill);
+            }
+
+            if (searchable.toString()
+                    .toLowerCase(Locale.ROOT)
+                    .contains(query)) {
+
                 visibleInternships.add(internship);
             }
         }
 
         notifyDataSetChanged();
+    }
+
+    private int dp(View view, float value) {
+        return (int) (
+                value *
+                        view.getResources()
+                                .getDisplayMetrics().density
+                        + 0.5f
+        );
     }
 
     @Override
@@ -135,6 +178,7 @@ public class InternshipSelectionAdapter
             extends RecyclerView.ViewHolder {
 
         MaterialCardView card;
+
         TextView title;
         TextView company;
         TextView requirements;
@@ -165,4 +209,3 @@ public class InternshipSelectionAdapter
         }
     }
 }
-
