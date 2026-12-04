@@ -23,7 +23,7 @@ Many Computer Science students struggle to find even one internship that matches
 - Compute a compatibility score for each internship.
 - Identify the skills a student already has and the skills they are missing.
 - Check whether a student meets an internship's miinimum requirements.
-- Recommend a learning map, career and skill roadmpas, to close skill gaps.
+- Recommend a learning map, career and skill roadmaps, to close skill gaps.
 - Apply Object-Oriented Programming principles in a well-structured Java system.
 - Support SDG 4: Quality Education by guiding students toward the skills they need.
 
@@ -36,7 +36,7 @@ Many Computer Science students struggle to find even one internship that matches
 ## Main Features
 
 **Student Profile Input** 
-- Year level (1 - 4), available months (1 - 24), skills, and career interests
+- Year level (1 - 4), available months (1 - 6), skills, and career interests
 - Year level and available months are chosen from dropdown menus
 - Skills and interests are picked from searchable chip lists to avoid duplicate and misspelled entries
 - Input validation requires at least one skill and at least one career interest before continuing
@@ -50,6 +50,7 @@ Many Computer Science students struggle to find even one internship that matches
 
 **Internship Matching MOde**
 - Lists all available internships so the student can pick one, with a search box to find roles, companies, or skills
+- Filters by maximum year level and duration, and sorts by title or shortest duration
 - Compares the student's profile against the selected internship
 - Displays an animated compatibility score ring, eligibility, matched skills, and missing skills
 
@@ -76,14 +77,14 @@ score = (matched skills / required skills) x 70%
 
 The result is shown as a percentage from 0 to 100. Eligibility and availability are checked separately:
  
-- **Eligibility:** a student is eligible for an internship when the student's year level is at least the internship's minimum year level
-- **Availability:** if the student's available months are fewer than the internship's duration, an availability warning is shown, but the student is still eligible
+- **Eligibility:** A student is eligible for an internship when the student's year level is at least the internship's minimum year level
+- **Availability:** If the student's available months are fewer than the internship's duration, an availability warning is shown, but the student is still eligible
 
 Ineligible internships are still scored and shown, along with the reason/s the students is ineligible, and internships with a score of 0% are not shown.
 
 ## Available Internships
 
-The system currently includes 15 sample internship positions, including Software Development, Frontend Developer, Backend Developer, Mobile App Developer, Data Analyst, Database Developer, Software QA Tester, Machine Learning, Cybersecurity, Game Developer, Cloud Computing, AI Development, Web Developer, and IT Support internships. The company names and details are sample data.
+The system currently includes 40 sample internship positions across software development, mobile development, data, AI, cybersecurity and infrastructure, testing, design, embedded systems, and IT support. Examples include Software Development, Frontend Developer, Data Science, Machine Learning, Cybersecurity, DevOps Engineering, UI/UX Design, and Technical Support Analyst internships. The company names and details are sample data.
 
 ## Technologies Used
 - **Language:** Java
@@ -102,20 +103,20 @@ The system currently includes 15 sample internship positions, including Software
 | Name | Role |
 |------|------|
 Liam Keiji Buendia | Programmer I, Documentation II
-Lyzette Jamias | UI/UX, Programmer II
+Lyzette Jamias | UI/UX I, Programmer II
 Kassandra Silagan | Documentation I, UI/UX II
 
 ## OOP Concepts Demonstrated
 
 **Encapsulation** - The model classes `Student`, `Internship`, `MatchResult`, `InternshipMatchResult`, and `Roadmap` use private fields, constructors, and getters/setters for controlled access. Lists are defensively copied on the way in and out so outside code cannot change an object's internal state, and `Roadmap` is immutable as all fields are `final`.
 
-**Abstraction** - `MatchingMode<R>` is an abstract generic class that defines the essential behavior shared by both modes, `execute(Studennt)`. 
+**Abstraction** - `MatchingMode<R>` is an abstract generic class that defines the essential behavior shared by both modes, `execute(Student)`. 
 
-**Inheritance** - `DiscoveryMode` and `InternshipMatchingMode` both extend `MatchingMode`, therefore reusing its common extract while supplying their own behavior. `ScoreRingView` and `DropdownSpinner` also extend Android's `View` and `AppCompatSpinner` to create custom components.
+**Inheritance** - `DiscoveryMode` and `InternshipMatchingMode` both extend `MatchingMode`, therefore reusing its common contract while supplying their own behavior. `ScoreRingView` and `DropdownSpinner` also extend Android's `View` and `AppCompatSpinner` to create custom components.
 
 **Polymorphism** - `DiscoveryMode` and `InternshipMatchingMode` each override the abstract `execute(Student)` method inherited from `MatchingMode`, making the same operation behave differently depending on the mode. `Discovery` returns a ranked list of eligible and ineligible results while Matching returns a single detailed comparison for one sselected internship, and both are needed because the two modes evaluate a student in different takeaways.
 
-**Supproting design choices**
+**Supporting design choices**
 - **Composition** - A `MatchResult` contains an `Internship` and an `InternshipMatchResult` holds lists of `MatchResult` objects.
 - **Separation of concerns** - Each service class has one job, such as skill matching, interest matching, scoring, eligibility, availability warnings, ranking, and learning map recommendations.
 - **Repository pattern** - `InternshipRepository` and `RoadmapRepository` keep data separate from logic.
@@ -127,7 +128,7 @@ Kassandra Silagan | Documentation I, UI/UX II
 ```
 app/src/main/java/com/example/cs_path_draft/
 ├── models/                                Student, Internship, MatchResult, InternshipMatchResult, Roadmap
-├── sservices/                             Matching, scoring, eligibility, availability warning, ranking, and learning map logic
+├── services/                             Matching, scoring, eligibility, availability warning, ranking, and learning map logic
 ├── repositories/                          InternshipRepository, RoadmapRepository
 ├── modes/                                 MatchingMode (abstract), DiscoveryMode, InternshipMatchingMode
 ├── cv/                                    CvTextExtractor (PDF text), CvParser (name, year level, skills)
@@ -151,8 +152,11 @@ https://github.com/LyzetteJamias/CSPath.git
 
 2. Open Android Studio and select **File > Open**, then choose the project folder.
 3. Wait for Gradle to finish syncing.
-4. Start an emulator. Select **Tools > Device Manager**
-5. Click **Run ▶** or press `Shift + F10`.
+4. Start an emulator. Select **Tools > Device Manager**.
+5. Select **Pair Devices Using Wi-Fi** and turn on **Developer Options** if using a mobile phone.
+6. Turn on **Wireless Debugging** and choose whether to pair by QR code or pairing code.
+7. Scan the QR code or input the pairing code in Android Studio.
+8. Click **Run ▶** or press `Shift + F10`.
 
 **Using the app**
 1. On the main screen, choose **Discover internships** or **Check compatibility**.
@@ -167,16 +171,23 @@ https://github.com/LyzetteJamias/CSPath.git
 
 **Main Menu and Student Profile**
 
+<table><tr><td align="center" width="25%"><img src="screenshots/home.png" width="200"><br><sub>Main menu</sub></td><td align="center" width="25%"><img src="screenshots/profile_details.png" width="200"><br><sub>Profile details and CV import</sub></td><td align="center" width="25%"><img src="screenshots/profile_skills.png" width="200"><br><sub>Skill selection</sub></td><td align="center" width="25%"><img src="screenshots/profile_interests.png" width="200"><br><sub>Career interest selection</sub></td></tr></table>
+
 **Internship Discovery**
 
+<table><tr><td align="center" width="25%"><img src="screenshots/discovery_recommended.png" width="200"><br><sub>Recommended internship</sub></td><td align="center" width="25%"><img src="screenshots/discovery_recommended_learning_path.png" width="200"><br><sub>Availability warning and learning path</sub></td><td align="center" width="25%"><img src="screenshots/discovery_roadmap_opened.png" width="200"><br><sub>Roadmap opened on roadmap.sh</sub></td></tr></table>
+<table><tr><td align="center" width="25%"><img src="screenshots/discovery_other_opportunities.png" width="200"><br><sub>Other opportunities (ineligible)</sub></td><td align="center" width="25%"><img src="screenshots/discovery_other_learning_path.png" width="200"><br><sub>Skills to develop for an ineligible role</sub></td></tr></table>
+
 **Internship Matching**
+
+<table><tr><td align="center" width="25%"><img src="screenshots/matching_choose.png" width="200"><br><sub>Choose an internship</sub></td><td align="center" width="25%"><img src="screenshots/matching_result.png" width="200"><br><sub>Compatibility report</sub></td><td align="center" width="25%"><img src="screenshots/matching_role_overview.png" width="200"><br><sub>Role overview and skills</sub></td><td align="center" width="25%"><img src="screenshots/matching_learning_path.png" width="200"><br><sub>Learning path</sub></td></tr></table>
 
 ## Known Limitations
 
 - Internship and roadmap data are stored in the app's code, so changing them requires editing the source code and rebuilding.
-- The 15 internships are sample data, not live listings from real companies.
+- The 40 internships are sample data, not live listings from real companies.
 - All required skills are weighted equally, and skill level or proficiency is not considered.
-- Only the top 4 eligible and top 4 ineligible results are shown, and internships with a 0% score are hidden.
+- Internships with a 0% score are hidden from the results.
 - Profiles and results are not saved as they are lost when the app is closed.
 - Opening roadmaps requires an internet connection.
 
