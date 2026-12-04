@@ -171,16 +171,16 @@ https://github.com/LyzetteJamias/CSPath.git
 
 **Main Menu and Student Profile**
 
-<table><tr><td align="center" width="25%"><img src="screenshots/home.png" width="200"><br><sub>Main menu</sub></td><td align="center" width="25%"><img src="screenshots/profile_details.png" width="200"><br><sub>Profile details and CV import</sub></td><td align="center" width="25%"><img src="screenshots/profile_skills.png" width="200"><br><sub>Skill selection</sub></td><td align="center" width="25%"><img src="screenshots/profile_interests.png" width="200"><br><sub>Career interest selection</sub></td></tr></table>
+<table><tr><td align="center" width="25%"><img src="home.png" width="200"><br><sub>Main menu</sub></td><td align="center" width="25%"><img src="details.png" width="200"><br><sub>Profile details and CV import</sub></td><td align="center" width="25%"><img src="select_skills.png" width="200"><br><sub>Skill selection</sub></td><td align="center" width="25%"><img src="select_interests.png" width="200"><br><sub>Career interest selection</sub></td></tr></table>
 
 **Internship Discovery**
 
-<table><tr><td align="center" width="25%"><img src="screenshots/discovery_recommended.png" width="200"><br><sub>Recommended internship</sub></td><td align="center" width="25%"><img src="screenshots/discovery_recommended_learning_path.png" width="200"><br><sub>Availability warning and learning path</sub></td><td align="center" width="25%"><img src="screenshots/discovery_roadmap_opened.png" width="200"><br><sub>Roadmap opened on roadmap.sh</sub></td></tr></table>
-<table><tr><td align="center" width="25%"><img src="screenshots/discovery_other_opportunities.png" width="200"><br><sub>Other opportunities (ineligible)</sub></td><td align="center" width="25%"><img src="screenshots/discovery_other_learning_path.png" width="200"><br><sub>Skills to develop for an ineligible role</sub></td></tr></table>
+<table><tr><td align="center" width="25%"><img src="discovery_match_one.png" width="200"><br><sub>Recommended internship</sub></td><td align="center" width="25%"><img src="discovery_match_one(1).png" width="200"><br><sub>Availability warning and learning path</sub></td><td align="center" width="25%"><img src="discovery_match_one_roadmap.png" width="200"><br><sub>Roadmap opened on roadmap.sh</sub></td></tr></table>
+<table><tr><td align="center" width="25%"><img src="discovery_ineligible_one.png" width="200"><br><sub>Other opportunities (ineligible)</sub></td><td align="center" width="25%"><img src="discovery_ineligible_one(1).png" width="200"><br><sub>Skills to develop for an ineligible role</sub></td></tr></table>
 
 **Internship Matching**
 
-<table><tr><td align="center" width="25%"><img src="screenshots/matching_choose.png" width="200"><br><sub>Choose an internship</sub></td><td align="center" width="25%"><img src="screenshots/matching_result.png" width="200"><br><sub>Compatibility report</sub></td><td align="center" width="25%"><img src="screenshots/matching_role_overview.png" width="200"><br><sub>Role overview and skills</sub></td><td align="center" width="25%"><img src="screenshots/matching_learning_path.png" width="200"><br><sub>Learning path</sub></td></tr></table>
+<table><tr><td align="center" width="25%"><img src="match_choose.png" width="200"><br><sub>Choose an internship</sub></td><td align="center" width="25%"><img src="match_result.png" width="200"><br><sub>Compatibility report</sub></td><td align="center" width="25%"><img src="match_result(1).png" width="200"><br><sub>Role overview and skills</sub></td><td align="center" width="25%"><img src="match_result(2).png" width="200"><br><sub>Learning path</sub></td></tr></table>
 
 ## Known Limitations
 
