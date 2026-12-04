@@ -1,143 +1,264 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
+    android:background="@color/v4_screen"
     android:fitsSystemWindows="true"
-    android:background="#0D1526">
+    android:fillViewport="true">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="28dp"
-        android:paddingEnd="28dp"
-        android:paddingTop="65dp"
-        android:paddingBottom="48dp">
+        android:orientation="vertical"
+        android:padding="22dp">
 
-        <!-- APP TITLE -->
-        <TextView
-            android:id="@+id/tvAppTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="CSPath"
-            android:textColor="#66E0BD"
-            android:textSize="43sp"
-            android:textStyle="bold"
-
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <!-- WELCOME MESSAGE -->
-
-        <!-- APPLICATION DESCRIPTION -->
-        <TextView
-            android:id="@+id/tvWelcome"
-            android:layout_width="0dp"
+        <!-- APP HEADER -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
-            android:text="Your path to the right internship starts here."
-            android:textColor="#FFFFFF"
-            android:textSize="23sp"
-            android:textStyle="bold"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvAppTitle" />
+            <TextView
+                android:id="@+id/tvAppTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="CSPath."
+                android:textColor="@color/v4_text"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_v4_chip"
+                android:padding="9dp"
+                android:text="✓ Open to everyone"
+                android:textColor="@color/v4_accent"
+                android:textSize="11sp" />
+
+        </LinearLayout>
+
+        <!-- MAIN HEADING -->
+        <TextView
+            android:id="@+id/tvWelcome"
+            style="@style/V4.Title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="Find your\nnext direction."
+            android:textSize="36sp" />
 
         <TextView
             android:id="@+id/tvDescription"
-            android:layout_width="0dp"
+            style="@style/V4.Subtitle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Explore opportunities based on your skills and interests, or evaluate your compatibility with a specific internship."
-            android:textColor="#B4C0D3"
-            android:textSize="15sp"
+            android:layout_marginTop="12dp"
+            android:text="Explore internships based on your skills and interests, or check how well you match a role you already have in mind." />
 
-            app:layout_constraintTop_toBottomOf="@id/tvWelcome"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+        <!-- FEATURE CARD -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            app:cardBackgroundColor="#193D35"
+            app:cardCornerRadius="24dp"
+            app:strokeColor="#325B52"
+            app:strokeWidth="1dp">
 
-        <!-- MODE SELECTION HEADING -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="196dp"
+                android:padding="20dp">
+
+                <ImageView
+                    android:layout_width="65dp"
+                    android:layout_height="65dp"
+                    android:layout_gravity="end|bottom"
+                    android:alpha="0.9"
+                    android:contentDescription="@null"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_v4_sparkle" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/V4.Eyebrow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="BUILT AROUND YOUR GOALS" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="13dp"
+                        android:maxWidth="265dp"
+                        android:text="Opportunities that\nmake sense for you."
+                        android:textColor="@color/v4_text"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="9dp"
+                        android:maxWidth="250dp"
+                        android:text="Understand your fit, find your skill gaps, and explore what to learn next."
+                        android:textColor="#C3DCD2"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+            </FrameLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- CHOOSE MODE -->
         <TextView
             android:id="@+id/tvChooseMode"
-            android:layout_width="0dp"
+            style="@style/V4.Section"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="55dp"
-            android:text="How would you like to begin?"
-            android:textColor="#FFFFFF"
-            android:textSize="19sp"
-            android:textStyle="bold"
+            android:layout_marginTop="26dp"
+            android:layout_marginBottom="13dp"
+            android:text="How would you like to begin?" />
 
-            app:layout_constraintTop_toBottomOf="@id/tvDescription"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <!-- INTERNSHIP DISCOVERY BUTTON -->
-        <Button
+        <!-- DISCOVERY MODE CARD -->
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/btnDiscovery"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginTop="20dp"
-            android:text="Discover Internships"
-            android:textAllCaps="false"
-            android:textSize="16sp"
-            android:textColor="#0D1526"
-            android:backgroundTint="#66E0BD"
-
-            app:layout_constraintTop_toBottomOf="@id/tvChooseMode"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <!-- DISCOVERY DESCRIPTION -->
-        <TextView
-            android:id="@+id/tvDiscoveryInfo"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Find internships suited to your profile."
-            android:textColor="#B4C0D3"
-            android:textSize="13sp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardBackgroundColor="@color/v4_surface"
+            app:cardCornerRadius="17dp"
+            app:strokeColor="@color/v4_stroke"
+            app:strokeWidth="1dp">
 
-            app:layout_constraintTop_toBottomOf="@id/btnDiscovery"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
 
-        <!-- INTERNSHIP MATCHING BUTTON -->
-        <Button
+                <!-- DISCOVERY ICON WITHOUT CIRCLE -->
+                <ImageView
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:padding="9dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_v4_discover" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="13dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Discover internships"
+                        android:textColor="@color/v4_text"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvDiscoveryInfo"
+                        style="@style/V4.Subtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="See opportunities recommended for your skills and interests." />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_v4_chevron" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- MATCHING MODE CARD -->
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/btnMatching"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginTop="25dp"
-            android:text="Match a Specific Internship"
-            android:textAllCaps="false"
-            android:textSize="16sp"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#314461"
-
-            app:layout_constraintTop_toBottomOf="@id/tvDiscoveryInfo"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <!-- MATCHING DESCRIPTION -->
-        <TextView
-            android:id="@+id/tvMatchingInfo"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Check your compatibility with an internship."
-            android:textColor="#B4C0D3"
-            android:textSize="13sp"
+            android:layout_marginTop="10dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            app:cardBackgroundColor="@color/v4_surface"
+            app:cardCornerRadius="17dp"
+            app:strokeColor="@color/v4_stroke"
+            app:strokeWidth="1dp">
 
-            app:layout_constraintTop_toBottomOf="@id/btnMatching"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+                <ImageView
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_v4_inactive"
+                    android:contentDescription="@null"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_v4_target" />
 
-</ScrollView>
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="13dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Check compatibility"
+                        android:textColor="@color/v4_text"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvMatchingInfo"
+                        style="@style/V4.Subtitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Choose an internship and see how closely you match." />
+
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_v4_chevron" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>
