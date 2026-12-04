@@ -1,13 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <solid android:color="#27434A" />
+    <!-- High-contrast V4 dropdown surface. -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#305159" />
+            <corners android:radius="14dp" />
+            <stroke
+                android:width="1dp"
+                android:color="#79AFA7" />
+        </shape>
+    </item>
 
-    <corners android:radius="14dp" />
+    <!-- Chevron is part of the Spinner background.
+         The entire field, including the arrow,
+         opens the dropdown. -->
+    <item
+        android:drawable="@drawable/ic_v4_dropdown"
+        android:gravity="right|center_vertical"
+        android:right="15dp"
+        android:width="20dp"
+        android:height="20dp" />
 
-    <stroke
-        android:width="1dp"
-        android:color="#638C90" />
-
-</shape>
+</layer-list>

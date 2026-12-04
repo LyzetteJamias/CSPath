@@ -1,297 +1,406 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0D1526"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true">
+    android:background="@color/v4_screen"
+    android:fitsSystemWindows="true"
+    android:fillViewport="true">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="24dp">
+        android:orientation="vertical"
+        android:padding="21dp">
 
-        <!-- BACK BUTTON -->
-        <Button
-            android:id="@+id/btnBack"
-            android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:text="← Back"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:backgroundTint="#314461"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+        <!-- NAVIGATION -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="28dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- BACK -->
+            <LinearLayout
+                android:id="@+id/btnBack"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:contentDescription="Go back">
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:src="@drawable/ic_v4_back"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Back"
+                    android:textColor="@color/v4_text"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <!-- HOME -->
+            <LinearLayout
+                android:id="@+id/btnHome"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:contentDescription="Go home">
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:src="@drawable/ic_v4_home"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Home"
+                    android:textColor="@color/v4_accent"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- INTRODUCTION -->
+        <TextView
+            style="@style/V4.Eyebrow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="MATCHING DETAILS" />
 
         <TextView
             android:id="@+id/tvProfileTitle"
-            android:layout_width="0dp"
+            style="@style/V4.Title"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="48dp"
-            android:text="Student Profile"
-            android:textColor="#66E0BD"
-            android:textSize="30sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:layout_marginTop="8dp"
+            android:text="Let's find your fit." />
 
         <TextView
             android:id="@+id/tvProfileDescription"
-            android:layout_width="0dp"
+            style="@style/V4.Subtitle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Complete your information before internship matching."
-            android:textColor="#B4C0D3"
-            android:textSize="14sp"
-            app:layout_constraintTop_toBottomOf="@id/tvProfileTitle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_marginTop="9dp"
+            android:text="Tell us about your skills and interests, or import your CV to get started faster." />
 
+        <!-- CV IMPORT CARD -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            app:cardBackgroundColor="#193D35"
+            app:cardCornerRadius="18dp"
+            app:strokeColor="#325B52"
+            app:strokeWidth="1dp">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="17dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Have a CV ready?"
+                    android:textColor="@color/v4_text"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
+                    android:text="Import your PDF CV to help fill in your skills."
+                    android:textColor="#C3DCD2"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btnImportCV"
+                    style="@style/V4.Button"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="15dp"
+                    android:text="↑  Import details from CV" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- MANUAL INPUT DIVIDER -->
         <TextView
-            android:id="@+id/tvNameLabel"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:text="Full Name"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
+            android:layout_marginTop="23dp"
+            android:layout_marginBottom="4dp"
+            android:gravity="center"
+            android:text="OR ENTER MANUALLY"
+            android:textColor="@color/v4_muted"
+            android:textSize="11sp"
             android:textStyle="bold"
-            app:layout_constraintTop_toBottomOf="@id/tvProfileDescription"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:letterSpacing="0.12" />
 
-        <EditText
-            android:id="@+id/etStudentName"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="Enter your full name"
-            android:inputType="textPersonName|textCapWords"
-            android:singleLine="true"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#8C9BAF"
-            android:textSize="16sp"
-            app:layout_constraintTop_toBottomOf="@id/tvNameLabel"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-
-        <TextView
-            android:id="@+id/tvYearLabel"
-            android:layout_width="0dp"
+        <!-- YEAR LEVEL AND AVAILABILITY -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Year Level"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintTop_toBottomOf="@id/etStudentName"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:orientation="horizontal">
 
-        <RadioGroup
-            android:id="@+id/rgYearLevel"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal"
-            app:layout_constraintTop_toBottomOf="@id/tvYearLabel"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
-
-            <RadioButton
-                android:id="@+id/rbYear1"
+            <!-- YEAR LEVEL -->
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:buttonTint="#66E0BD"
-                android:text="1st"
-                android:textColor="#FFFFFF"
-                android:textSize="14sp" />
+                android:layout_marginEnd="7dp"
+                android:orientation="vertical">
 
-            <RadioButton
-                android:id="@+id/rbYear2"
+                <TextView
+                    style="@style/V4.Eyebrow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Year level"
+                    android:textColor="@color/v4_text" />
+
+                <!-- CUSTOM YEAR LEVEL DROPDOWN -->
+                <com.example.cs_path_draft.DropdownSpinner
+                    android:id="@+id/spYearLevel"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="9dp"
+                    android:background="@drawable/bg_v4_spinner"
+                    android:spinnerMode="dropdown"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="46dp"
+                    android:gravity="center_vertical" />
+
+            </LinearLayout>
+
+            <!-- AVAILABLE MONTHS -->
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:buttonTint="#66E0BD"
-                android:text="2nd"
-                android:textColor="#FFFFFF"
-                android:textSize="14sp" />
+                android:layout_marginStart="6dp"
+                android:orientation="vertical">
 
-            <RadioButton
-                android:id="@+id/rbYear3"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:buttonTint="#66E0BD"
-                android:text="3rd"
-                android:textColor="#FFFFFF"
-                android:textSize="14sp" />
+                <TextView
+                    style="@style/V4.Eyebrow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Available months"
+                    android:textColor="@color/v4_text" />
 
-            <RadioButton
-                android:id="@+id/rbYear4"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:buttonTint="#66E0BD"
-                android:text="4th"
-                android:textColor="#FFFFFF"
-                android:textSize="14sp" />
-        </RadioGroup>
+                <!-- CUSTOM SCROLLABLE MONTH DROPDOWN -->
+                <com.example.cs_path_draft.DropdownSpinner
+                    android:id="@+id/spAvailableMonths"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:layout_marginTop="9dp"
+                    android:background="@drawable/bg_v4_spinner"
+                    android:spinnerMode="dropdown"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="46dp"
+                    android:gravity="center_vertical" />
+
+            </LinearLayout>
+
+        </LinearLayout>
 
         <!-- SKILLS -->
         <TextView
-            android:id="@+id/tvSkillsLabel"
-            android:layout_width="0dp"
+            style="@style/V4.Section"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Technical Skills"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintTop_toBottomOf="@id/rgYearLevel"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <Button
-            android:id="@+id/btnSelectSkills"
-            android:layout_width="0dp"
-            android:layout_height="54dp"
-            android:layout_marginTop="8dp"
-            android:backgroundTint="#314461"
-            android:text="Select Skills"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            app:layout_constraintTop_toBottomOf="@id/tvSkillsLabel"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_marginTop="27dp"
+            android:text="Your skills" />
 
         <TextView
-            android:id="@+id/tvSkillsCount"
-            android:layout_width="0dp"
+            style="@style/V4.Subtitle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="No skills selected"
-            android:textColor="#B4C0D3"
-            android:textSize="13sp"
-            app:layout_constraintTop_toBottomOf="@id/btnSelectSkills"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_marginTop="6dp"
+            android:text="Select everything you know. Search all required skills used by the internships." />
 
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/chipGroupSkills"
-            android:layout_width="0dp"
+        <!-- SKILLS CARD -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            app:chipSpacing="6dp"
-            app:singleLine="false"
-            app:layout_constraintTop_toBottomOf="@id/tvSkillsCount"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_marginTop="13dp"
+            app:cardBackgroundColor="@color/v4_surface"
+            app:cardCornerRadius="18dp"
+            app:strokeColor="@color/v4_stroke"
+            app:strokeWidth="1dp">
 
-        <!-- INTERESTS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <!-- SKILL SEARCH -->
+                <EditText
+                    android:id="@+id/etSkillsSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_v4_input"
+                    android:hint="Search your skills..."
+                    android:inputType="text"
+                    android:singleLine="true"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/v4_text"
+                    android:textColorHint="@color/v4_muted"
+                    android:textSize="13sp" />
+
+                <!-- SELECTED SKILL COUNT -->
+                <TextView
+                    android:id="@+id/tvSkillsCount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="11dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="0 selected"
+                    android:textColor="@color/v4_accent"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <!-- SKILL CHIPS -->
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupSkills"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:singleLine="false"
+                    app:chipSpacingHorizontal="6dp"
+                    app:chipSpacingVertical="4dp" />
+
+                <!-- VIEW ALL SKILLS -->
+                <Button
+                    android:id="@+id/btnSelectSkills"
+                    style="@style/V4.OutlineButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="View all skills" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- CAREER INTERESTS -->
         <TextView
-            android:id="@+id/tvInterestsLabel"
-            android:layout_width="0dp"
+            style="@style/V4.Section"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Career Interests"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintTop_toBottomOf="@id/chipGroupSkills"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <Button
-            android:id="@+id/btnSelectInterests"
-            android:layout_width="0dp"
-            android:layout_height="54dp"
-            android:layout_marginTop="8dp"
-            android:backgroundTint="#314461"
-            android:text="Select Interests"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            app:layout_constraintTop_toBottomOf="@id/tvInterestsLabel"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_marginTop="25dp"
+            android:text="Career interests" />
 
         <TextView
-            android:id="@+id/tvInterestsCount"
-            android:layout_width="0dp"
+            style="@style/V4.Subtitle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="No interests selected"
-            android:textColor="#B4C0D3"
-            android:textSize="13sp"
-            app:layout_constraintTop_toBottomOf="@id/btnSelectInterests"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_marginTop="6dp"
+            android:text="What areas would you like to explore? Choose all that apply." />
 
-        <com.google.android.material.chip.ChipGroup
-            android:id="@+id/chipGroupInterests"
-            android:layout_width="0dp"
+        <!-- INTERESTS CARD -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            app:chipSpacing="6dp"
-            app:singleLine="false"
-            app:layout_constraintTop_toBottomOf="@id/tvInterestsCount"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_marginTop="13dp"
+            app:cardBackgroundColor="@color/v4_surface"
+            app:cardCornerRadius="18dp"
+            app:strokeColor="@color/v4_stroke"
+            app:strokeWidth="1dp">
 
-        <!-- DURATION -->
-        <TextView
-            android:id="@+id/tvDurationLabel"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Preferred Internship Duration (Months)"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintTop_toBottomOf="@id/chipGroupInterests"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
 
-        <EditText
-            android:id="@+id/etDuration"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="e.g. 3"
-            android:inputType="number"
-            android:singleLine="true"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#8C9BAF"
-            android:textSize="16sp"
-            app:layout_constraintTop_toBottomOf="@id/tvDurationLabel"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+                <!-- INTEREST SEARCH -->
+                <EditText
+                    android:id="@+id/etInterestsSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:background="@drawable/bg_v4_input"
+                    android:hint="Search career interests..."
+                    android:inputType="text"
+                    android:singleLine="true"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/v4_text"
+                    android:textColorHint="@color/v4_muted"
+                    android:textSize="13sp" />
 
-        <!-- SUBMIT BUTTON -->
+                <!-- SELECTED INTEREST COUNT -->
+                <TextView
+                    android:id="@+id/tvInterestsCount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="11dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="0 selected"
+                    android:textColor="@color/v4_accent"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <!-- INTEREST CHIPS -->
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupInterests"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:singleLine="false"
+                    app:chipSpacingHorizontal="6dp"
+                    app:chipSpacingVertical="4dp" />
+
+                <!-- VIEW ALL INTERESTS -->
+                <Button
+                    android:id="@+id/btnSelectInterests"
+                    style="@style/V4.OutlineButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="View all interests" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- CONTINUE BUTTON -->
         <Button
             android:id="@+id/btnSubmitProfile"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginTop="32dp"
-            android:layout_marginBottom="32dp"
-            android:backgroundTint="#66E0BD"
-            android:text="Submit Profile"
-            android:textAllCaps="false"
-            android:textColor="#0D1526"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintTop_toBottomOf="@id/etDuration"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            style="@style/V4.Button"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="26dp"
+            android:layout_marginBottom="28dp"
+            android:text="Continue" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

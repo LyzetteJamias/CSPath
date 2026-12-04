@@ -3,56 +3,97 @@ package com.example.cs_path_draft;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.RadioGroup;
+import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.example.cs_path_draft.models.Student;
-
-import androidx.appcompat.app.AlertDialog;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.cs_path_draft.cv.CvParser;
+import com.example.cs_path_draft.cv.CvTextExtractor;
 import com.example.cs_path_draft.models.Internship;
 import com.example.cs_path_draft.repositories.InternshipRepository;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 
 public class StudentProfileActivity extends AppCompatActivity {
 
-    private EditText etStudentName;
-    private EditText etDuration;
-    private RadioGroup rgYearLevel;
+    // AVAILABLE SKILLS AND INTERESTS
 
-    private ChipGroup chipGroupSkills;
-    private ChipGroup chipGroupInterests;
-
-    private TextView tvSkillsCount;
-    private TextView tvInterestsCount;
-
-    // AVAILABLE OPTIONS FROM OUR REPOSITORY
     private final ArrayList<String> availableSkills =
             new ArrayList<>();
 
     private final ArrayList<String> availableInterests =
             new ArrayList<>();
 
-    // STUDENT'S SELECTED OPTIONS
+    // SELECTED SKILLS AND INTERESTS
+
     private final LinkedHashSet<String> selectedSkills =
             new LinkedHashSet<>();
 
     private final LinkedHashSet<String> selectedInterests =
             new LinkedHashSet<>();
 
+    // UI COMPONENTS
+
+    private Spinner yearSpinner;
+    private Spinner monthsSpinner;
+
+    private ChipGroup skillsGroup;
+    private ChipGroup interestsGroup;
+
+    private EditText skillsSearch;
+    private EditText interestsSearch;
+
+    private TextView skillsCount;
+    private TextView interestsCount;
+    private TextView profileDescription;
+
+    private Button skillsToggle;
+    private Button interestsToggle;
+    private Button importCvButton;
+
+    private boolean showAllSkills = false;
+    private boolean showAllInterests = false;
+
     private String selectedMode;
+
+    // ==========================================
+    // DIRECT PDF PICKER
+    // ==========================================
+
+    private final ActivityResultLauncher<String[]> pdfPicker =
+            registerForActivityResult(
+                    new ActivityResultContracts.OpenDocument(),
+                    uri -> {
+
+                        if (uri != null) {
+                            processPdf(uri);
+                        }
+                    }
+            );
+
+    // ==========================================
+    // ON CREATE
+    // ==========================================
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,22 +101,40 @@ public class StudentProfileActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_student_profile);
 
-        Button backButton = findViewById(R.id.btnBack);
+        // BACK BUTTON
 
-        backButton.setOnClickListener(v -> finish());
+        findViewById(R.id.btnBack)
+                .setOnClickListener(v -> finish());
 
-        // STEP 1: Connect XML components
-        initializeViews();
+        // HOME BUTTON
 
-        // STEP 2: Retrieve the selected mode
-        selectedMode = getIntent().getStringExtra("SELECTED_MODE");
+        findViewById(R.id.btnHome)
+                .setOnClickListener(v -> {
+
+                    Intent intent = new Intent(
+                            this,
+                            MainActivity.class
+                    );
+
+                    intent.addFlags(
+                            Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    );
+
+                    startActivity(intent);
+                });
+
+        // RECEIVE SELECTED MODE
+
+        selectedMode =
+                getIntent().getStringExtra("SELECTED_MODE");
 
         if (!"DISCOVERY".equals(selectedMode)
                 && !"MATCHING".equals(selectedMode)) {
 
             Toast.makeText(
                     this,
-                    "Invalid internship mode.",
+                    "Choose a matching mode first.",
                     Toast.LENGTH_SHORT
             ).show();
 
@@ -83,52 +142,477 @@ public class StudentProfileActivity extends AppCompatActivity {
             return;
         }
 
-        // STEP 3: Load skills and interests
-        loadAvailableOptions();
+        // INITIALIZE VIEWS
 
-        // STEP 4: Fill in extracted CV information
-        loadStudentInformation();
+        yearSpinner =
+                findViewById(R.id.spYearLevel);
 
-        // STEP 5: Configure the selection buttons
-        initializeButtons();
-    }
+        monthsSpinner =
+                findViewById(R.id.spAvailableMonths);
 
-    // Connect Java variables to XML components
-    private void initializeViews() {
-
-        etStudentName = findViewById(R.id.etStudentName);
-        etDuration = findViewById(R.id.etDuration);
-
-        rgYearLevel = findViewById(R.id.rgYearLevel);
-
-        chipGroupSkills =
+        skillsGroup =
                 findViewById(R.id.chipGroupSkills);
 
-        chipGroupInterests =
+        interestsGroup =
                 findViewById(R.id.chipGroupInterests);
 
-        tvSkillsCount = findViewById(R.id.tvSkillsCount);
-        tvInterestsCount = findViewById(R.id.tvInterestsCount);
+        skillsSearch =
+                findViewById(R.id.etSkillsSearch);
+
+        interestsSearch =
+                findViewById(R.id.etInterestsSearch);
+
+        skillsCount =
+                findViewById(R.id.tvSkillsCount);
+
+        interestsCount =
+                findViewById(R.id.tvInterestsCount);
+
+        skillsToggle =
+                findViewById(R.id.btnSelectSkills);
+
+        interestsToggle =
+                findViewById(R.id.btnSelectInterests);
+
+        profileDescription =
+                findViewById(R.id.tvProfileDescription);
+
+        importCvButton =
+                findViewById(R.id.btnImportCV);
+
+        // YEAR LEVEL OPTIONS
+
+        String[] years = {
+                "Year 1",
+                "Year 2",
+                "Year 3",
+                "Year 4"
+        };
+
+        yearSpinner.setAdapter(
+                createSpinnerAdapter(years)
+        );
+
+        yearSpinner.setSelection(1);
+
+        // AVAILABLE MONTHS
+
+        String[] months = new String[24];
+
+        for (int i = 0; i < months.length; i++) {
+
+            int month = i + 1;
+
+            months[i] = month +
+                    (month == 1 ? " month" : " months");
+        }
+
+        monthsSpinner.setAdapter(
+                createSpinnerAdapter(months)
+        );
+
+        monthsSpinner.setSelection(2);
+
+        // LOAD REPOSITORY DATA
+
+        loadAvailableOptions();
+
+        // SUPPORT OLD CV INTENT DATA IF PRESENT
+
+        loadCVInformationFromIntent();
+
+        // SEARCH LISTENERS
+
+        skillsSearch.addTextChangedListener(
+                createTextWatcher(this::renderSkills)
+        );
+
+        interestsSearch.addTextChangedListener(
+                createTextWatcher(this::renderInterests)
+        );
+
+        // VIEW ALL SKILLS
+
+        skillsToggle.setOnClickListener(v -> {
+
+            showAllSkills = !showAllSkills;
+            renderSkills();
+        });
+
+        // VIEW ALL INTERESTS
+
+        interestsToggle.setOnClickListener(v -> {
+
+            showAllInterests = !showAllInterests;
+            renderInterests();
+        });
+
+        // CONTINUE BUTTON
+
+        Button continueButton =
+                findViewById(R.id.btnSubmitProfile);
+
+        if ("DISCOVERY".equals(selectedMode)) {
+
+            continueButton.setText(
+                    "Discover internships"
+            );
+
+        } else {
+
+            continueButton.setText(
+                    "Choose an internship"
+            );
+        }
+
+        continueButton.setOnClickListener(
+                v -> submitDetails()
+        );
+
+        // ==========================================
+        // IMPORTANT CHANGE:
+        // IMPORT PDF DIRECTLY FROM THIS SCREEN
+        // ==========================================
+
+        importCvButton.setOnClickListener(v -> {
+
+            pdfPicker.launch(
+                    new String[]{"application/pdf"}
+            );
+        });
+
+        // DISPLAY INITIAL OPTIONS
+
+        renderSkills();
+        renderInterests();
     }
 
-    // Retrieve all available skills and interests
+    // ==========================================
+    // PROCESS SELECTED PDF
+    // ==========================================
+
+    private void processPdf(Uri pdfUri) {
+
+        importCvButton.setEnabled(false);
+
+        profileDescription.setText(
+                "Reading your PDF CV..."
+        );
+
+        // PDF extraction runs off the UI thread.
+
+        new Thread(() -> {
+
+            try {
+
+                // EXTRACT PDF TEXT
+
+                CvTextExtractor extractor =
+                        new CvTextExtractor();
+
+                String extractedText =
+                        extractor.extractPdfText(
+                                getApplicationContext(),
+                                pdfUri
+                        );
+
+                // VALIDATE PDF TEXT
+
+                if (extractedText == null ||
+                        extractedText.trim().isEmpty()) {
+
+                    showPdfError(
+                            "No readable text was found. " +
+                                    "Please use a text-based PDF " +
+                                    "or select your skills manually."
+                    );
+
+                    return;
+                }
+
+                // PARSE THE PDF
+
+                CvParser parser =
+                        new CvParser();
+
+                int extractedYear =
+                        parser.extractYearLevel(
+                                extractedText
+                        );
+
+                ArrayList<String> extractedSkills =
+                        parser.extractSkills(
+                                extractedText
+                        );
+
+                // UPDATE THE EXISTING FORM
+
+                runOnUiThread(() -> {
+
+                    if (isFinishing() || isDestroyed()) {
+                        return;
+                    }
+
+                    importCvButton.setEnabled(true);
+
+                    // Apply detected year level.
+
+                    if (extractedYear >= 1 &&
+                            extractedYear <= 4) {
+
+                        yearSpinner.setSelection(
+                                extractedYear - 1
+                        );
+                    }
+
+                    // Add recognized technical skills.
+
+                    int addedSkills =
+                            addExtractedSkills(
+                                    extractedSkills
+                            );
+
+                    // Refresh the visible skill chips.
+
+                    renderSkills();
+
+                    String message =
+                            "PDF imported. " +
+                                    addedSkills +
+                                    " new skill(s) selected. " +
+                                    "Review your details below.";
+
+                    // Handle missing year level.
+
+                    if (extractedYear == 0) {
+
+                        message +=
+                                " Year level was not detected. " +
+                                        "Please verify your year level manually.";
+                    }
+
+                    // Handle missing technical skills.
+
+                    if (extractedSkills == null ||
+                            extractedSkills.isEmpty()) {
+
+                        message +=
+                                " No matching skills were detected. " +
+                                        "You can select skills manually.";
+                    }
+
+                    profileDescription.setText(message);
+
+                    Toast.makeText(
+                            this,
+                            "PDF import completed",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                });
+
+            } catch (IOException | SecurityException e) {
+
+                showPdfError(
+                        "Unable to read this PDF. " +
+                                "It may be damaged, protected, " +
+                                "or inaccessible. Try another PDF."
+                );
+
+            } catch (RuntimeException e) {
+
+                showPdfError(
+                        "PDF processing failed. " +
+                                "Please try another PDF or " +
+                                "enter your details manually."
+                );
+            }
+
+        }).start();
+    }
+
+    // ==========================================
+    // DISPLAY PDF ERROR
+    // ==========================================
+
+    private void showPdfError(String message) {
+
+        runOnUiThread(() -> {
+
+            if (isFinishing() || isDestroyed()) {
+                return;
+            }
+
+            importCvButton.setEnabled(true);
+            profileDescription.setText(message);
+
+            Toast.makeText(
+                    this,
+                    message,
+                    Toast.LENGTH_LONG
+            ).show();
+        });
+    }
+
+    // ==========================================
+    // ADD EXTRACTED SKILLS
+    // ==========================================
+
+    private int addExtractedSkills(
+            List<String> extractedSkills) {
+
+        int added = 0;
+
+        if (extractedSkills == null) {
+            return 0;
+        }
+
+        for (String extracted : extractedSkills) {
+
+            for (String available : availableSkills) {
+
+                if (available.equalsIgnoreCase(extracted)) {
+
+                    if (selectedSkills.add(available)) {
+                        added++;
+                    }
+
+                    break;
+                }
+            }
+        }
+
+        return added;
+    }
+
+    // ==========================================
+    // SUPPORT EXISTING CV INTENT DATA
+    // ==========================================
+
+    private void loadCVInformationFromIntent() {
+
+        String source =
+                getIntent().getStringExtra("PROFILE_SOURCE");
+
+        if (!"CV".equals(source)) {
+            return;
+        }
+
+        int year =
+                getIntent().getIntExtra("YEAR_LEVEL", 0);
+
+        if (year >= 1 && year <= 4) {
+
+            yearSpinner.setSelection(year - 1);
+        }
+
+        ArrayList<String> extractedSkills =
+                getIntent().getStringArrayListExtra("SKILLS");
+
+        addExtractedSkills(extractedSkills);
+
+        profileDescription.setText(
+                "Review your imported CV details, " +
+                        "then select your career interests " +
+                        "before continuing."
+        );
+    }
+
+    // ==========================================
+    // SPINNER ADAPTER
+    // ==========================================
+
+    private ArrayAdapter<String> createSpinnerAdapter(
+            String[] options) {
+
+        ArrayAdapter<String> adapter =
+                new ArrayAdapter<String>(
+                        this,
+                        android.R.layout.simple_spinner_item,
+                        options
+                ) {
+
+                    @Override
+                    public View getView(
+                            int position,
+                            View convertView,
+                            ViewGroup parent) {
+
+                        TextView view = (TextView)
+                                super.getView(
+                                        position,
+                                        convertView,
+                                        parent
+                                );
+
+                        view.setTextColor(
+                                Color.parseColor("#F0F7F7")
+                        );
+
+                        view.setTextSize(13);
+
+                        return view;
+                    }
+
+                    @Override
+                    public View getDropDownView(
+                            int position,
+                            View convertView,
+                            ViewGroup parent) {
+
+                        TextView view = (TextView)
+                                super.getDropDownView(
+                                        position,
+                                        convertView,
+                                        parent
+                                );
+
+                        view.setTextColor(
+                                Color.parseColor("#102029")
+                        );
+
+                        view.setTextSize(15);
+
+                        return view;
+                    }
+                };
+
+        adapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        return adapter;
+    }
+
+    // ==========================================
+    // LOAD SKILLS AND INTERESTS
+    // ==========================================
+
     private void loadAvailableOptions() {
 
-        LinkedHashSet<String> skillSet = new LinkedHashSet<>();
-        LinkedHashSet<String> interestSet = new LinkedHashSet<>();
+        LinkedHashSet<String> skillSet =
+                new LinkedHashSet<>();
+
+        LinkedHashSet<String> interestSet =
+                new LinkedHashSet<>();
 
         for (Internship internship :
                 InternshipRepository.getAllInternships()) {
 
-            skillSet.addAll(internship.getRequiredSkills());
+            skillSet.addAll(
+                    internship.getRequiredSkills()
+            );
 
-            interestSet.addAll(internship.getRelatedInterests());
+            interestSet.addAll(
+                    internship.getRelatedInterests()
+            );
         }
+
+        availableSkills.clear();
+        availableInterests.clear();
 
         availableSkills.addAll(skillSet);
         availableInterests.addAll(interestSet);
 
-        // Arrange options alphabetically
         Collections.sort(
                 availableSkills,
                 String.CASE_INSENSITIVE_ORDER
@@ -140,296 +624,262 @@ public class StudentProfileActivity extends AppCompatActivity {
         );
     }
 
-    // Automatically fill in CV-extracted information
-    private void loadStudentInformation() {
+    // ==========================================
+    // CREATE SEARCH LISTENER
+    // ==========================================
 
-        String profileSource =
-                getIntent().getStringExtra("PROFILE_SOURCE");
+    private TextWatcher createTextWatcher(
+            Runnable action) {
 
-        // Manual users start with an empty form
-        if (!"CV".equals(profileSource)) {
-            updateSelectedChips(
-                    selectedSkills,
-                    chipGroupSkills,
-                    tvSkillsCount,
-                    "skills"
-            );
+        return new TextWatcher() {
 
-            updateSelectedChips(
-                    selectedInterests,
-                    chipGroupInterests,
-                    tvInterestsCount,
-                    "interests"
-            );
+            @Override
+            public void beforeTextChanged(
+                    CharSequence s,
+                    int start,
+                    int count,
+                    int after) {
+            }
 
-            return;
-        }
+            @Override
+            public void onTextChanged(
+                    CharSequence s,
+                    int start,
+                    int before,
+                    int count) {
 
-        // Get the information sent from ProfileMethodActivity
-        String extractedName =
-                getIntent().getStringExtra("STUDENT_NAME");
+                action.run();
+            }
 
-        int extractedYear =
-                getIntent().getIntExtra("YEAR_LEVEL", 0);
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        };
+    }
 
-        ArrayList<String> extractedSkills =
-                getIntent().getStringArrayListExtra("SKILLS");
+    // ==========================================
+    // DISPLAY SKILLS
+    // ==========================================
 
-        // Prefill name
-        if (extractedName != null) {
-            etStudentName.setText(extractedName);
-        }
+    private void renderSkills() {
 
-        // Select corresponding year-level radio button
-        switch (extractedYear) {
-            case 1:
-                rgYearLevel.check(R.id.rbYear1);
-                break;
+        renderOptions(
+                availableSkills,
+                selectedSkills,
+                skillsGroup,
+                skillsSearch,
+                skillsCount,
+                skillsToggle,
+                showAllSkills
+        );
+    }
 
-            case 2:
-                rgYearLevel.check(R.id.rbYear2);
-                break;
+    // ==========================================
+    // DISPLAY INTERESTS
+    // ==========================================
 
-            case 3:
-                rgYearLevel.check(R.id.rbYear3);
-                break;
+    private void renderInterests() {
 
-            case 4:
-                rgYearLevel.check(R.id.rbYear4);
-                break;
-        }
+        renderOptions(
+                availableInterests,
+                selectedInterests,
+                interestsGroup,
+                interestsSearch,
+                interestsCount,
+                interestsToggle,
+                showAllInterests
+        );
+    }
 
-        // Preselect skills recognized by our repository
-        if (extractedSkills != null) {
+    // ==========================================
+    // RENDER SEARCHABLE CHIPS
+    // ==========================================
 
-            for (String extractedSkill : extractedSkills) {
+    private void renderOptions(
+            List<String> options,
+            LinkedHashSet<String> selected,
+            ChipGroup chipGroup,
+            EditText searchField,
+            TextView counter,
+            Button toggleButton,
+            boolean showAll) {
 
-                for (String availableSkill : availableSkills) {
+        chipGroup.removeAllViews();
 
-                    if (availableSkill.equalsIgnoreCase(
-                            extractedSkill)) {
+        String query =
+                searchField.getText()
+                        .toString()
+                        .toLowerCase(Locale.ROOT)
+                        .trim();
 
-                        selectedSkills.add(availableSkill);
-                        break;
-                    }
+        ArrayList<String> visibleOptions =
+                new ArrayList<>();
+
+        final int compactLimit = 12;
+
+        // KEEP SELECTED OPTIONS VISIBLE
+
+        if (query.isEmpty() && !showAll) {
+
+            for (String item : options) {
+
+                if (selected.contains(item)) {
+                    visibleOptions.add(item);
                 }
             }
         }
 
-        // Skills are prefilled, interests remain empty
-        updateSelectedChips(
-                selectedSkills,
-                chipGroupSkills,
-                tvSkillsCount,
-                "skills"
-        );
+        // FILTER AVAILABLE OPTIONS
 
-        updateSelectedChips(
-                selectedInterests,
-                chipGroupInterests,
-                tvInterestsCount,
-                "interests"
-        );
+        for (String item : options) {
 
-        TextView description =
-                findViewById(R.id.tvProfileDescription);
+            if (!item.toLowerCase(Locale.ROOT)
+                    .contains(query)) {
+                continue;
+            }
 
-        description.setText(
-                "Review your CV information and complete your profile."
-        );
-    }
+            if (visibleOptions.contains(item)) {
+                continue;
+            }
 
-    // Configure the two selectors and Submit button
-    private void initializeButtons() {
+            if (query.isEmpty()
+                    && !showAll
+                    && visibleOptions.size() >= compactLimit) {
+                break;
+            }
 
-        Button btnSelectSkills =
-                findViewById(R.id.btnSelectSkills);
-
-        Button btnSelectInterests =
-                findViewById(R.id.btnSelectInterests);
-
-        Button btnSubmit =
-                findViewById(R.id.btnSubmitProfile);
-
-        btnSelectSkills.setOnClickListener(v -> {
-
-            showSelectionDialog(
-                    "Select Your Skills",
-                    availableSkills,
-                    selectedSkills,
-                    chipGroupSkills,
-                    tvSkillsCount,
-                    "skills"
-            );
-        });
-
-        btnSelectInterests.setOnClickListener(v -> {
-
-            showSelectionDialog(
-                    "Select Your Interests",
-                    availableInterests,
-                    selectedInterests,
-                    chipGroupInterests,
-                    tvInterestsCount,
-                    "interests"
-            );
-        });
-
-        btnSubmit.setOnClickListener(v -> submitProfile());
-    }
-
-    // Show a dialog with multiple selectable options
-    private void showSelectionDialog(
-            String title,
-            List<String> availableOptions,
-            LinkedHashSet<String> currentSelections,
-            ChipGroup chipGroup,
-            TextView countView,
-            String itemType) {
-
-        String[] items =
-                availableOptions.toArray(new String[0]);
-
-        boolean[] checkedItems =
-                new boolean[items.length];
-
-        // Work with a temporary copy until Apply is tapped
-        LinkedHashSet<String> temporarySelections =
-                new LinkedHashSet<>(currentSelections);
-
-        for (int i = 0; i < items.length; i++) {
-            checkedItems[i] =
-                    temporarySelections.contains(items[i]);
+            visibleOptions.add(item);
         }
 
-        new AlertDialog.Builder(this)
-                .setTitle(title)
+        // GENERATE SELECTABLE CHIPS
 
-                .setMultiChoiceItems(
-                        items,
-                        checkedItems,
-                        (dialog, which, isChecked) -> {
-
-                            String selectedItem = items[which];
-
-                            if (isChecked) {
-                                temporarySelections.add(selectedItem);
-                            } else {
-                                temporarySelections.remove(selectedItem);
-                            }
-                        }
-                )
-
-                .setPositiveButton("Apply", (dialog, which) -> {
-
-                    currentSelections.clear();
-                    currentSelections.addAll(temporarySelections);
-
-                    updateSelectedChips(
-                            currentSelections,
-                            chipGroup,
-                            countView,
-                            itemType
-                    );
-                })
-
-                .setNegativeButton("Cancel", null)
-                .show();
-    }
-
-    // Display selected items as removable chips
-    private void updateSelectedChips(
-            LinkedHashSet<String> selections,
-            ChipGroup chipGroup,
-            TextView countView,
-            String itemType) {
-
-        chipGroup.removeAllViews();
-
-        if (selections.isEmpty()) {
-
-            countView.setText("No " + itemType + " selected");
-            chipGroup.setVisibility(View.GONE);
-            return;
-        }
-
-        countView.setText(
-                selections.size() + " " + itemType + " selected"
-        );
-
-        chipGroup.setVisibility(View.VISIBLE);
-
-        // Create a chip for each selected item
-        for (String item : new ArrayList<>(selections)) {
+        for (String item : visibleOptions) {
 
             Chip chip = new Chip(this);
 
             chip.setText(item);
-            chip.setCheckable(false);
+            chip.setCheckable(true);
 
-            chip.setTextColor(Color.WHITE);
+            boolean isSelected =
+                    selected.contains(item);
 
-            chip.setChipBackgroundColor(
-                    ColorStateList.valueOf(
-                            Color.parseColor("#314461")
-                    )
-            );
+            chip.setChecked(isSelected);
+            chip.setCheckedIconVisible(true);
 
-            // Display the X icon to remove an item
-            chip.setCloseIconVisible(true);
+            chip.setTextSize(12);
 
-            chip.setCloseIconTint(
-                    ColorStateList.valueOf(Color.WHITE)
-            );
+            chip.setChipCornerRadius(dp(30));
+            chip.setChipStrokeWidth(dp(1));
 
-            chip.setOnCloseIconClickListener(v -> {
+            styleChip(chip, isSelected);
 
-                selections.remove(item);
+            chip.setOnClickListener(v -> {
 
-                updateSelectedChips(
-                        selections,
-                        chipGroup,
-                        countView,
-                        itemType
-                );
+                if (chip.isChecked()) {
+
+                    selected.add(item);
+
+                } else {
+
+                    selected.remove(item);
+                }
+
+                if (selected == selectedSkills) {
+
+                    renderSkills();
+
+                } else {
+
+                    renderInterests();
+                }
             });
 
             chipGroup.addView(chip);
         }
+
+        // UPDATE COUNTER
+
+        counter.setText(
+                selected.size() +
+                        " SELECTED · " +
+                        options.size() +
+                        " AVAILABLE"
+        );
+
+        // SHOW OR HIDE VIEW ALL BUTTON
+
+        toggleButton.setVisibility(
+                query.isEmpty()
+                        ? View.VISIBLE
+                        : View.GONE
+        );
+
+        toggleButton.setText(
+                showAll
+                        ? "Show fewer options"
+                        : "View all " + options.size() + " options"
+        );
     }
 
-    // Validate and collect the student profile
-    private void submitProfile() {
+    // ==========================================
+    // STYLE SELECTION CHIPS
+    // ==========================================
 
-        String fullName =
-                etStudentName.getText().toString().trim();
+    private void styleChip(
+            Chip chip,
+            boolean selected) {
 
-        String durationText =
-                etDuration.getText().toString().trim();
+        int textColor = Color.parseColor(
+                selected ? "#75ECC2" : "#93A7AF"
+        );
 
-        // Validate full name
-        if (fullName.isEmpty()) {
+        int backgroundColor = Color.parseColor(
+                selected ? "#17362F" : "#14242D"
+        );
 
-            etStudentName.setError("Please enter your name.");
-            etStudentName.requestFocus();
-            return;
-        }
+        int borderColor = Color.parseColor(
+                selected ? "#75ECC2" : "#2B414A"
+        );
 
-        // Validate year level
-        int yearLevel = getSelectedYearLevel();
+        chip.setTextColor(textColor);
 
-        if (yearLevel == 0) {
+        chip.setChipBackgroundColor(
+                ColorStateList.valueOf(backgroundColor)
+        );
 
-            Toast.makeText(
-                    this,
-                    "Please select your year level.",
-                    Toast.LENGTH_SHORT
-            ).show();
+        chip.setChipStrokeColor(
+                ColorStateList.valueOf(borderColor)
+        );
 
-            return;
-        }
+        chip.setCheckedIconTint(
+                ColorStateList.valueOf(
+                        Color.parseColor("#75ECC2")
+                )
+        );
+    }
 
-        // Validate selected skills
+    // ==========================================
+    // DP CONVERSION
+    // ==========================================
+
+    private int dp(float value) {
+
+        return (int) (
+                value *
+                        getResources()
+                                .getDisplayMetrics().density
+                        + 0.5f
+        );
+    }
+
+    // ==========================================
+    // SUBMIT MATCHING DETAILS
+    // ==========================================
+
+    private void submitDetails() {
+
+        // VALIDATE SKILLS
+
         if (selectedSkills.isEmpty()) {
 
             Toast.makeText(
@@ -438,116 +888,80 @@ public class StudentProfileActivity extends AppCompatActivity {
                     Toast.LENGTH_SHORT
             ).show();
 
+            skillsSearch.requestFocus();
             return;
         }
 
-        // Validate selected interests
+        // VALIDATE INTERESTS
+
         if (selectedInterests.isEmpty()) {
 
             Toast.makeText(
                     this,
-                    "Please select at least one interest.",
+                    "Please select at least one career interest.",
                     Toast.LENGTH_SHORT
             ).show();
 
+            interestsSearch.requestFocus();
             return;
         }
 
-        // Validate internship duration
-        int duration;
+        // COLLECT USER DETAILS
 
-        try {
-            duration = Integer.parseInt(durationText);
-        } catch (NumberFormatException e) {
+        int yearLevel =
+                yearSpinner.getSelectedItemPosition() + 1;
 
-            etDuration.setError("Enter a valid number of months.");
-            etDuration.requestFocus();
-            return;
-        }
+        int availableMonths =
+                monthsSpinner.getSelectedItemPosition() + 1;
 
-        if (duration <= 0) {
+        String name = "Guest";
 
-            etDuration.setError(
-                    "Duration must be greater than zero."
-            );
+        // SELECT DESTINATION
 
-            etDuration.requestFocus();
-            return;
-        }
+        Intent next;
 
-        // Convert selected sets into ArrayLists
-
-        // STEP 1: Convert selected sets into ArrayLists
-        ArrayList<String> studentSkills =
-                new ArrayList<>(selectedSkills);
-
-        ArrayList<String> studentInterests =
-                new ArrayList<>(selectedInterests);
-
-        // STEP 2: Navigate based on the selected mode
         if ("DISCOVERY".equals(selectedMode)) {
 
-            Intent intent = new Intent(
-                    StudentProfileActivity.this,
+            next = new Intent(
+                    this,
                     DiscoveryResultsActivity.class
             );
 
-            // STEP 3: Pass the validated student information
-            intent.putExtra("STUDENT_NAME", fullName);
+        } else {
 
-            intent.putExtra("YEAR_LEVEL", yearLevel);
-
-            intent.putExtra("DURATION", duration);
-
-            intent.putStringArrayListExtra(
-                    "SKILLS",
-                    studentSkills
-            );
-
-            intent.putStringArrayListExtra(
-                    "INTERESTS",
-                    studentInterests
-            );
-
-            // STEP 4: Open the actual matching results
-            startActivity(intent);
-
-        } else if ("MATCHING".equals(selectedMode)) {
-
-            Intent intent = new Intent(
-                    StudentProfileActivity.this,
+            next = new Intent(
+                    this,
                     InternshipSelectionActivity.class
             );
-
-            // Send the validated student profile
-            intent.putExtra("STUDENT_NAME", fullName);
-            intent.putExtra("YEAR_LEVEL", yearLevel);
-            intent.putExtra("DURATION", duration);
-
-            intent.putStringArrayListExtra(
-                    "SKILLS",
-                    studentSkills
-            );
-
-            intent.putStringArrayListExtra(
-                    "INTERESTS",
-                    studentInterests
-            );
-
-            startActivity(intent);
         }
-    }
 
-    // Get the numerical value of the checked radio button
-    private int getSelectedYearLevel() {
+        // PASS DETAILS TO EXISTING MATCHING FLOW
 
-        int checkedId = rgYearLevel.getCheckedRadioButtonId();
+        next.putExtra(
+                "STUDENT_NAME",
+                name
+        );
 
-        if (checkedId == R.id.rbYear1) return 1;
-        if (checkedId == R.id.rbYear2) return 2;
-        if (checkedId == R.id.rbYear3) return 3;
-        if (checkedId == R.id.rbYear4) return 4;
+        next.putExtra(
+                "YEAR_LEVEL",
+                yearLevel
+        );
 
-        return 0;
+        next.putExtra(
+                "DURATION",
+                availableMonths
+        );
+
+        next.putStringArrayListExtra(
+                "SKILLS",
+                new ArrayList<>(selectedSkills)
+        );
+
+        next.putStringArrayListExtra(
+                "INTERESTS",
+                new ArrayList<>(selectedInterests)
+        );
+
+        startActivity(next);
     }
 }
