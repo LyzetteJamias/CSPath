@@ -2,15 +2,16 @@
 
 ## Project Description
 
-CSPath is a Java-based Android application that helps Computer Science students find internships that fits their skills and qualifications. The system compares a student's profile against available internship positions, calculates a compatibility score, identifies matched and missing skills and recommends a personalized learning map using resources from roadmap.sh
+CSPath is a Java-based Android application that helps Computer Science students find internships that fits their skills and qualifications. The system compares a student's profile against available internship positions, calculates a compatibility score, identifies matched and missing skills and recommends a personalized learning roadmap using resources from roadmap.sh
 
-The internship has two modes:
+The app has two modes:
 
-**1**) Internship Discovery - For students who do do not yet know what position they want. The system analyzes the student's profile and recommends the top internships and are separated into eligible and ineligible results.
+| Mode | Who it is for | What happens |
+|------|---------------|--------------|
+| **Internship Discovery** | Students who do not yet know what position they want | The system analyzes the student's profile and recommends the top internships, which is separated into **eligible** and **ineligible** results |
+| **Internship Matching** | Students who already have a specific internship in mind | The student selects a position from the list and the system compares the profile against that position's requirements |
 
-**2**) Internship Matching - For students who already have specific internship in mind. The student selects a position by list and the system compares the student's profile against that position's requirements.
-
-In both modes, the student can view a Personalized Learning Map containing a career roadmap and skill roadmaps for each missing skill.
+In both modes, the student can view a Personalized Learning Roadmap containing a career roadmap and skill roadmaps for each missing skill.
 
 ## Problem being Addressed
 
@@ -54,7 +55,7 @@ Many Computer Science students struggle to find even one internship that matches
 
 **Personalized Learning Map for Both Modes**
 
-This is shown directly on the results screens under "Your Learning Map".
+This is shown directly on the results screens under "Your Learning Roadmap".
 - Career roadmap based on the target internship
 - Skill roadmaps for each missing skill
 - Duplicate roadmap links are removed
@@ -137,12 +138,16 @@ testing/Main.java    Early console prototype to test the matching logic, not par
 - A recent version of [Android Studio](https://developer.android.com/studio) that supports the Android Gradle Plugin version listed in `gradle/libs.versions.toml`
 - An internet connection to open the roadmap.sh links
 
-1. Clone or download this repository
+1. Clone or download this repository. Extract it first if you downloaded a ZIP.
 
-2. Open Android Studio and select **File > Open**, then choose the project folder.
-3. Wait for Gradle to finish syncing.
-4. Start an emulator. Select **Tools > Device Manager**
-5. Click **Run ▶** or press `Shift + F10`.
+   ```
+   https://github.com/LyzetteJamias/CSPath.git
+   ```
+
+3. Open Android Studio and select **File > Open**, then choose the project folder.
+4. Wait for Gradle to finish syncing.
+5. Start an emulator. Select **Tools > Device Manager**
+6. Click **Run ▶** or press `Shift + F10`.
 
 **Using the app**
 1. On the main screen, choose **Internship Discovery** or **Internship Matching**.
@@ -151,7 +156,7 @@ testing/Main.java    Early console prototype to test the matching logic, not par
 5. Review your name, year level, available months, skills, and interests.
 6. Submit
 7. **Internship Discovery**: Browse the eligible and ineligible results. **Internship Matching**: Pick an internship and view how you compare.
-8. Scroll to **Your Learning Map** on the results screen to open your career roadmap and skill roadmaps.
+8. Scroll to **Your Learning Roadmap** on the results screen to open your career roadmap and skill roadmaps.
 
 ## Sample Screenshots
 
