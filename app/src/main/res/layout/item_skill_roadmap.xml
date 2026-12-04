@@ -4,56 +4,76 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    app:cardBackgroundColor="#172238"
-    app:cardCornerRadius="16dp"
-    app:strokeColor="#314461"
+    android:layout_marginBottom="14dp"
+    app:cardBackgroundColor="#182D32"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="0dp"
+    app:strokeColor="#30494D"
     app:strokeWidth="1dp">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
         android:padding="16dp">
 
-        <!-- ROADMAP NAME -->
-        <TextView
-            android:id="@+id/tvSkillRoadmapName"
+        <!-- LEARNING ICON -->
+        <ImageView
+            android:layout_width="47dp"
+            android:layout_height="47dp"
+            android:layout_marginEnd="13dp"
+            android:background="@drawable/bg_v4_learning_icon"
+            android:padding="12dp"
+            android:src="@drawable/ic_v4_map"
+            android:contentDescription="@null" />
+
+        <!-- SKILL INFORMATION -->
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:textColor="#FFFFFF"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-        <!-- ROADMAP DESCRIPTION -->
-        <TextView
-            android:id="@+id/tvSkillRoadmapDescription"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textColor="#B4C0D3"
-            android:textSize="14sp"
-            app:layout_constraintTop_toBottomOf="@id/tvSkillRoadmapName"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            <TextView
+                android:id="@+id/tvSkillRoadmapName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/v4_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
 
-        <!-- OPEN ROADMAP -->
-        <Button
+            <TextView
+                android:id="@+id/tvSkillRoadmapSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/v4_muted"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvSkillRoadmapDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="9dp"
+                android:textColor="#C0D0D1"
+                android:textSize="13sp"
+                android:lineSpacingExtra="4dp" />
+
+        </LinearLayout>
+
+        <!-- OPEN LEARNING RESOURCE -->
+        <ImageButton
             android:id="@+id/btnOpenSkillRoadmap"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_marginTop="14dp"
-            android:backgroundTint="#314461"
-            android:text="Open Roadmap"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            app:layout_constraintTop_toBottomOf="@id/tvSkillRoadmapDescription"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_v4_learning_icon"
+            android:padding="11dp"
+            android:src="@drawable/ic_v4_external"
+            android:scaleType="centerInside"
+            android:contentDescription="Open learning resource" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>

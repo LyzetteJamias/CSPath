@@ -1,37 +1,51 @@
+
 package com.example.cs_path_draft;
 
+import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.cs_path_draft.models.Internship;
 import com.example.cs_path_draft.models.MatchResult;
 
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
+
 import java.util.List;
-import java.util.Locale;
 
 public class InternshipCardAdapter
         extends RecyclerView.Adapter<InternshipCardAdapter.CardHolder> {
 
-    // Store the actual results from our matching engine
+    // ==========================================
+    // DATA
+    // ==========================================
+
     private final List<MatchResult> matches;
 
-    // Track which cards are expanded
     private final boolean[] expandedCards;
 
-    // Constructor
-    public InternshipCardAdapter(List<MatchResult> matches) {
+    public InternshipCardAdapter(
+            List<MatchResult> matches) {
+
         this.matches = matches;
-        this.expandedCards = new boolean[matches.size()];
+
+        this.expandedCards =
+                new boolean[matches.size()];
     }
+
+    // ==========================================
+    // CREATE CARD VIEW
+    // ==========================================
 
     @NonNull
     @Override
@@ -39,174 +53,567 @@ public class InternshipCardAdapter
             @NonNull ViewGroup parent,
             int viewType) {
 
-        // Connect our card XML layout
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(
-                        R.layout.item_internship_card,
-                        parent,
-                        false
-                );
+        View view = LayoutInflater.from(
+                parent.getContext()
+        ).inflate(
+                R.layout.item_internship_card,
+                parent,
+                false
+        );
 
         return new CardHolder(view);
     }
+
+    // ==========================================
+    // BIND INTERNSHIP DATA
+    // ==========================================
 
     @Override
     public void onBindViewHolder(
             @NonNull CardHolder holder,
             int position) {
 
-        // STEP 1: Get the matching result
-        MatchResult result = matches.get(position);
+        MatchResult result =
+                matches.get(position);
 
-        // Get the internship inside the result
-        Internship internship = result.getInternship();
+        Internship internship =
+                result.getInternship();
 
-        // STEP 2: Display internship information
-        holder.title.setText(internship.getTitle());
-        holder.company.setText(internship.getCompany());
-        holder.description.setText(internship.getDescription());
+        // ======================================
+        // INTERNSHIP INFORMATION
+        // ======================================
 
-        // STEP 3: Display actual compatibility score
-        String score = String.format(
-                Locale.US,
-                "%.1f%%",
+        holder.title.setText(
+                internship.getTitle()
+        );
+
+        holder.company.setText(
+                internship.getCompany() +
+                        " · " +
+                        internship.getDuration() +
+                        " months"
+        );
+
+        holder.description.setText(
+                internship.getDescription()
+        );
+
+        // ======================================
+        // ELIGIBILITY STATUS
+        // ======================================
+
+        boolean eligible =
+                result.isEligible();
+
+        if (eligible) {
+
+            holder.status.setText(
+                    "✓ Eligible by year level"
+            );
+
+        } else {
+
+            holder.status.setText(
+                    "Year-level requirement not met"
+            );
+        }
+
+        styleStatusBadge(
+                holder.status,
+                eligible
+        );
+
+        // ======================================
+        // ACTUAL COMPATIBILITY SCORE
+        // ======================================
+
+        holder.scoreRing.setScore(
                 result.getCompatibilityScore()
         );
 
-        String eligibility;
+        int matchedCount =
+                result.getMatchedSkills().size();
 
-        if (result.isEligible()) {
-            eligibility = "Eligible";
-        } else {
-            eligibility = "Not Yet Eligible";
-        }
+        int requiredCount =
+                internship.getRequiredSkills().size();
+
+        holder.skillCount.setText(
+                matchedCount +
+                        " of " +
+                        requiredCount +
+                        " skills matched"
+        );
 
         holder.compatibility.setText(
-                "Compatibility: " + score +
-                        "\nStatus: " + eligibility
+                "70% skills · 30% interests"
         );
 
-        // Green for eligible, orange for ineligible
-        if (result.isEligible()) {
-            holder.compatibility.setTextColor(
-                    Color.parseColor("#66E0BD")
-            );
-        } else {
-            holder.compatibility.setTextColor(
-                    Color.parseColor("#FDBA74")
-            );
-        }
+        // ======================================
+        // MATCHED SKILLS - GREEN CHIPS
+        // ======================================
 
-        // STEP 4: Display required skills
-        holder.requiredSkills.setText(
-                formatList(internship.getRequiredSkills())
-        );
-
-        // STEP 5: Display matched skills
-        String matchedSkills = formatList(
+        renderMatchedSkills(
+                holder,
                 result.getMatchedSkills()
         );
 
-        // STEP 6: Display missing skills
-        String missingSkills = formatList(
+        // ======================================
+        // MISSING SKILLS - AMBER CHIPS
+        // ======================================
+
+        renderMissingSkills(
+                holder,
                 result.getMissingSkills()
         );
 
-        // STEP 7: Prepare expanded details
-        String details =
-                "Matched Skills:\n" +
-                        matchedSkills +
+        // ======================================
+        // ELIGIBILITY NOTES
+        // ======================================
 
-                        "\n\nMissing Skills:\n" +
-                        missingSkills +
+        if (eligible) {
 
-                        "\n\nInternship Duration: " +
-                        internship.getDuration() + " months" +
-
-                        "\nMinimum Year Level: " +
-                        internship.getMinYearLevel();
-
-        // Include eligibility issues if not eligible
-        if (!result.isEligible()) {
-
-            String issues = formatList(
-                    result.getEligibilityIssues()
+            holder.eligibilityNotes.setText(
+                    "You meet the minimum " +
+                            "year-level requirement."
             );
 
-            details +=
-                    "\n\nEligibility Issues:\n" + issues;
+        } else if (
+                result.getEligibilityIssues() != null
+                        && !result.getEligibilityIssues().isEmpty()) {
+
+            holder.eligibilityNotes.setText(
+                    TextUtils.join(
+                            "\n",
+                            result.getEligibilityIssues()
+                    )
+            );
+
+        } else {
+
+            holder.eligibilityNotes.setText(
+                    "You do not meet the minimum " +
+                            "year-level requirement."
+            );
         }
 
-        holder.skillMatch.setText(details);
+        // ======================================
+        // RESTORE EXPANDED STATE
+        // ======================================
 
-        // STEP 8: Restore the card's expansion state
-        setExpanded(holder, expandedCards[position]);
+        setExpanded(
+                holder,
+                expandedCards[position],
+                false
+        );
 
-        // STEP 9: Handle Learn More button
+        // ======================================
+        // LEARN MORE BUTTON
+        // ======================================
+
         holder.learnMore.setOnClickListener(v -> {
 
             int currentPosition =
                     holder.getBindingAdapterPosition();
 
-            if (currentPosition == RecyclerView.NO_POSITION) {
+            if (currentPosition ==
+                    RecyclerView.NO_POSITION) {
                 return;
             }
 
-            expandedCards[currentPosition] =
+            boolean expanding =
                     !expandedCards[currentPosition];
+
+            expandedCards[currentPosition] =
+                    expanding;
 
             setExpanded(
                     holder,
-                    expandedCards[currentPosition]
+                    expanding,
+                    true
             );
         });
     }
 
-    // Convert a list into a readable string
-    private String formatList(List<String> values) {
+    // ==========================================
+    // STYLE ELIGIBILITY BADGE
+    // ==========================================
 
-        if (values == null || values.isEmpty()) {
-            return "None";
+    private void styleStatusBadge(
+            TextView status,
+            boolean eligible) {
+
+        int backgroundColor =
+                Color.parseColor(
+                        eligible
+                                ? "#193B32"
+                                : "#403328"
+                );
+
+        int textColor =
+                Color.parseColor(
+                        eligible
+                                ? "#75ECC2"
+                                : "#FFBE83"
+                );
+
+        GradientDrawable badge =
+                new GradientDrawable();
+
+        badge.setShape(
+                GradientDrawable.RECTANGLE
+        );
+
+        badge.setColor(backgroundColor);
+
+        badge.setCornerRadius(
+                dp(status, 9)
+        );
+
+        status.setBackground(badge);
+
+        status.setTextColor(textColor);
+    }
+
+    // ==========================================
+    // DISPLAY MATCHED SKILLS AS GREEN CHIPS
+    // ==========================================
+
+    private void renderMatchedSkills(
+            CardHolder holder,
+            List<String> skills) {
+
+        holder.matchedChips.removeAllViews();
+
+        if (skills == null
+                || skills.isEmpty()) {
+
+            holder.matchedChips.setVisibility(
+                    View.GONE
+            );
+
+            holder.matchedEmpty.setVisibility(
+                    View.VISIBLE
+            );
+
+            return;
         }
 
-        return TextUtils.join(", ", values).toString();
+        holder.matchedChips.setVisibility(
+                View.VISIBLE
+        );
+
+        holder.matchedEmpty.setVisibility(
+                View.GONE
+        );
+
+        for (String skill : skills) {
+
+            Chip chip = new Chip(
+                    holder.itemView.getContext()
+            );
+
+            // Checkmark means skill already acquired
+            chip.setText("✓ " + skill);
+
+            chip.setCheckable(false);
+            chip.setClickable(false);
+
+            chip.setCloseIconVisible(false);
+            chip.setCheckedIconVisible(false);
+
+            chip.setTextSize(12);
+
+            // Mint text
+            chip.setTextColor(
+                    Color.parseColor("#B5EAD5")
+            );
+
+            // Green background
+            chip.setChipBackgroundColor(
+                    ColorStateList.valueOf(
+                            Color.parseColor("#25453E")
+                    )
+            );
+
+            // Green outline
+            chip.setChipStrokeColor(
+                    ColorStateList.valueOf(
+                            Color.parseColor("#477766")
+                    )
+            );
+
+            chip.setChipStrokeWidth(
+                    dp(holder.itemView, 1)
+            );
+
+            // Rounded shape
+            chip.setChipCornerRadius(
+                    dp(holder.itemView, 40)
+            );
+
+            chip.setChipMinHeight(
+                    dp(holder.itemView, 34)
+            );
+
+            holder.matchedChips.addView(chip);
+        }
     }
 
-    // Expand or collapse the internship card
+    // ==========================================
+    // DISPLAY MISSING SKILLS AS AMBER CHIPS
+    // ==========================================
+
+    private void renderMissingSkills(
+            CardHolder holder,
+            List<String> skills) {
+
+        holder.missingChips.removeAllViews();
+
+        // ======================================
+        // NO MISSING SKILLS
+        // ======================================
+
+        if (skills == null
+                || skills.isEmpty()) {
+
+            holder.missingChips.setVisibility(
+                    View.GONE
+            );
+
+            holder.missingEmpty.setVisibility(
+                    View.VISIBLE
+            );
+
+            return;
+        }
+
+        holder.missingChips.setVisibility(
+                View.VISIBLE
+        );
+
+        holder.missingEmpty.setVisibility(
+                View.GONE
+        );
+
+        // ======================================
+        // GENERATE MISSING SKILL CHIPS
+        // ======================================
+
+        for (String skill : skills) {
+
+            Chip chip = new Chip(
+                    holder.itemView.getContext()
+            );
+
+            // Plus sign indicates skill to develop
+            chip.setText("+ " + skill);
+
+            chip.setCheckable(false);
+            chip.setClickable(false);
+
+            chip.setCloseIconVisible(false);
+            chip.setCheckedIconVisible(false);
+
+            chip.setTextSize(12);
+
+            // Amber text
+            chip.setTextColor(
+                    Color.parseColor("#FFD3A8")
+            );
+
+            // Dark amber background
+            chip.setChipBackgroundColor(
+                    ColorStateList.valueOf(
+                            Color.parseColor("#403329")
+                    )
+            );
+
+            // Amber outline
+            chip.setChipStrokeColor(
+                    ColorStateList.valueOf(
+                            Color.parseColor("#866344")
+                    )
+            );
+
+            chip.setChipStrokeWidth(
+                    dp(holder.itemView, 1)
+            );
+
+            // Rounded pill shape
+            chip.setChipCornerRadius(
+                    dp(holder.itemView, 40)
+            );
+
+            chip.setChipMinHeight(
+                    dp(holder.itemView, 34)
+            );
+
+            holder.missingChips.addView(chip);
+        }
+    }
+
+    // ==========================================
+    // EXPAND / COLLAPSE CARD
+    // ==========================================
+
     private void setExpanded(
             CardHolder holder,
-            boolean expanded) {
+            boolean expanded,
+            boolean animate) {
 
-        holder.details.setVisibility(
-                expanded ? View.VISIBLE : View.GONE
+        // Stop previous animations
+        holder.details.animate().cancel();
+        holder.arrow.animate().cancel();
+
+        // Update link label
+        holder.learnMoreLabel.setText(
+                expanded
+                        ? "Hide role details"
+                        : "Learn more about this role"
         );
 
-        holder.learnMore.setText(
-                expanded ? "Show Less ▲" : "Learn More ▼"
+        if (expanded) {
+
+            // ==================================
+            // EXPAND CARD DETAILS
+            // ==================================
+
+            holder.details.setVisibility(
+                    View.VISIBLE
+            );
+
+            if (animate) {
+
+                // Fade in description and skill chips
+                holder.details.setAlpha(0f);
+
+                holder.details.animate()
+                        .alpha(1f)
+                        .setDuration(220)
+                        .start();
+
+                // Rotate arrow down
+                holder.arrow.animate()
+                        .rotation(90f)
+                        .setDuration(180)
+                        .start();
+
+                // Scroll inside the card
+                holder.cardScroll.post(() -> {
+
+                    holder.cardScroll.smoothScrollBy(
+                            0,
+                            dp(holder.itemView, 90)
+                    );
+                });
+
+            } else {
+
+                holder.details.setAlpha(1f);
+                holder.arrow.setRotation(90f);
+            }
+
+        } else {
+
+            // ==================================
+            // COLLAPSE CARD DETAILS
+            // ==================================
+
+            holder.details.setVisibility(
+                    View.GONE
+            );
+
+            holder.details.setAlpha(1f);
+
+            if (animate) {
+
+                holder.arrow.animate()
+                        .rotation(0f)
+                        .setDuration(180)
+                        .start();
+
+                holder.cardScroll.smoothScrollTo(
+                        0,
+                        0
+                );
+
+            } else {
+
+                holder.arrow.setRotation(0f);
+            }
+        }
+    }
+
+    // ==========================================
+    // CONVERT DP TO PIXELS
+    // ==========================================
+
+    private int dp(
+            View view,
+            float value) {
+
+        return (int) (
+                value *
+                        view.getResources()
+                                .getDisplayMetrics().density
+                        + 0.5f
         );
     }
+
+    // ==========================================
+    // GET NUMBER OF INTERNSHIP CARDS
+    // ==========================================
 
     @Override
     public int getItemCount() {
+
         return matches.size();
     }
 
-    // ViewHolder connects Java with XML components
-    static class CardHolder extends RecyclerView.ViewHolder {
+    // ==========================================
+    // VIEW HOLDER
+    // ==========================================
 
+    static class CardHolder
+            extends RecyclerView.ViewHolder {
+
+        // Internship information
         TextView title;
         TextView company;
-        TextView compatibility;
+        TextView status;
         TextView description;
-        TextView requiredSkills;
-        TextView skillMatch;
 
-        Button learnMore;
+        // Compatibility
+        TextView skillCount;
+        TextView compatibility;
+        ScoreRingView scoreRing;
 
-        ConstraintLayout details;
+        // Matched skills
+        ChipGroup matchedChips;
+        TextView matchedEmpty;
+
+        // Missing skills
+        ChipGroup missingChips;
+        TextView missingEmpty;
+
+        // Eligibility explanation
+        TextView eligibilityNotes;
+
+        // Expand / collapse
+        View learnMore;
+        View details;
+
+        TextView learnMoreLabel;
+        ImageView arrow;
+
+        NestedScrollView cardScroll;
 
         CardHolder(@NonNull View itemView) {
             super(itemView);
+
+            // ==================================
+            // INTERNSHIP INFORMATION
+            // ==================================
 
             title = itemView.findViewById(
                     R.id.tvInternshipTitle
@@ -216,31 +623,85 @@ public class InternshipCardAdapter
                     R.id.tvCompany
             );
 
-            compatibility = itemView.findViewById(
-                    R.id.tvCompatibility
+            status = itemView.findViewById(
+                    R.id.tvCardStatus
             );
 
             description = itemView.findViewById(
                     R.id.tvDescription
             );
 
-            requiredSkills = itemView.findViewById(
-                    R.id.tvRequiredSkills
+            // ==================================
+            // COMPATIBILITY
+            // ==================================
+
+            skillCount = itemView.findViewById(
+                    R.id.tvSkillCount
             );
 
-            skillMatch = itemView.findViewById(
-                    R.id.tvSkillMatch
+            compatibility = itemView.findViewById(
+                    R.id.tvCompatibility
             );
+
+            scoreRing = itemView.findViewById(
+                    R.id.ringCompatibility
+            );
+
+            // ==================================
+            // MATCHED SKILLS
+            // ==================================
+
+            matchedChips = itemView.findViewById(
+                    R.id.chipGroupMatchedSkills
+            );
+
+            matchedEmpty = itemView.findViewById(
+                    R.id.tvMatchedEmpty
+            );
+
+            // ==================================
+            // MISSING SKILLS
+            // ==================================
+
+            missingChips = itemView.findViewById(
+                    R.id.chipGroupMissingSkills
+            );
+
+            missingEmpty = itemView.findViewById(
+                    R.id.tvMissingEmpty
+            );
+
+            // ==================================
+            // ELIGIBILITY NOTES
+            // ==================================
+
+            eligibilityNotes = itemView.findViewById(
+                    R.id.tvEligibilityNotes
+            );
+
+            // ==================================
+            // EXPAND / COLLAPSE
+            // ==================================
 
             learnMore = itemView.findViewById(
                     R.id.btnLearnMore
             );
 
+            learnMoreLabel = itemView.findViewById(
+                    R.id.tvLearnMoreLabel
+            );
+
+            arrow = itemView.findViewById(
+                    R.id.ivLearnMoreArrow
+            );
+
             details = itemView.findViewById(
                     R.id.layoutDetails
+            );
+
+            cardScroll = itemView.findViewById(
+                    R.id.cardScrollView
             );
         }
     }
 }
-
-
