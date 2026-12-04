@@ -147,7 +147,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:layout_marginTop="15dp"
-                    android:text="↑  Import details from CV" />
+                    android:text="Import details from CV" />
 
             </LinearLayout>
 
