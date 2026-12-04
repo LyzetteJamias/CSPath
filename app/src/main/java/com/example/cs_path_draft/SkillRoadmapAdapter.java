@@ -3,7 +3,7 @@ package com.example.cs_path_draft;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -16,20 +16,35 @@ import java.util.List;
 public class SkillRoadmapAdapter
         extends RecyclerView.Adapter<SkillRoadmapAdapter.RoadmapHolder> {
 
-    // Interface for opening a selected roadmap
     public interface OnRoadmapClickListener {
-        void onOpen(Roadmap roadmap);
+        void onRoadmapClick(Roadmap roadmap);
     }
 
     private final List<Roadmap> roadmaps;
     private final OnRoadmapClickListener listener;
+    private final String roadmapSubtitle;
 
+    // Original constructor.
+    // Keeps existing Matching Mode code compatible.
     public SkillRoadmapAdapter(
             List<Roadmap> roadmaps,
             OnRoadmapClickListener listener) {
 
+        this(roadmaps, listener, "Skill learning roadmap");
+    }
+
+    // Additional constructor for Discovery Mode.
+    public SkillRoadmapAdapter(
+            List<Roadmap> roadmaps,
+            OnRoadmapClickListener listener,
+            String roadmapSubtitle) {
+
         this.roadmaps = roadmaps;
         this.listener = listener;
+        this.roadmapSubtitle =
+                roadmapSubtitle == null
+                        ? "Skill learning roadmap"
+                        : roadmapSubtitle;
     }
 
     @NonNull
@@ -38,12 +53,13 @@ public class SkillRoadmapAdapter
             @NonNull ViewGroup parent,
             int viewType) {
 
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(
-                        R.layout.item_skill_roadmap,
-                        parent,
-                        false
-                );
+        View view = LayoutInflater.from(
+                parent.getContext()
+        ).inflate(
+                R.layout.item_skill_roadmap,
+                parent,
+                false
+        );
 
         return new RoadmapHolder(view);
     }
@@ -55,14 +71,35 @@ public class SkillRoadmapAdapter
 
         Roadmap roadmap = roadmaps.get(position);
 
-        holder.name.setText(roadmap.getName());
+        // Skill name
+        holder.name.setText(
+                roadmap.getName()
+        );
 
+        // Related career roadmap label
+        holder.subtitle.setText(
+                roadmapSubtitle
+        );
+
+        // Actual skill description from CSPath
         holder.description.setText(
                 roadmap.getDescription()
         );
 
+        // Open the learning resource
         holder.openButton.setOnClickListener(v -> {
-            listener.onOpen(roadmap);
+
+            if (listener != null) {
+                listener.onRoadmapClick(roadmap);
+            }
+        });
+
+        // Entire card is also clickable
+        holder.itemView.setOnClickListener(v -> {
+
+            if (listener != null) {
+                listener.onRoadmapClick(roadmap);
+            }
         });
     }
 
@@ -71,17 +108,24 @@ public class SkillRoadmapAdapter
         return roadmaps.size();
     }
 
-    static class RoadmapHolder extends RecyclerView.ViewHolder {
+    static class RoadmapHolder
+            extends RecyclerView.ViewHolder {
 
         TextView name;
+        TextView subtitle;
         TextView description;
-        Button openButton;
+
+        ImageButton openButton;
 
         RoadmapHolder(@NonNull View itemView) {
             super(itemView);
 
             name = itemView.findViewById(
                     R.id.tvSkillRoadmapName
+            );
+
+            subtitle = itemView.findViewById(
+                    R.id.tvSkillRoadmapSubtitle
             );
 
             description = itemView.findViewById(

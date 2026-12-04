@@ -4,396 +4,644 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0D1526"
+    android:background="@color/v4_screen"
     android:fitsSystemWindows="true"
     android:fillViewport="true">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="20dp">
+        android:orientation="vertical"
+        android:padding="21dp">
 
-        <Button
-            android:id="@+id/btnBack"
-            android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:layout_marginTop="28dp"
-            android:backgroundTint="#314461"
-            android:text="← Back"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+        <!-- NAVIGATION -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="19dp"
+            android:layout_marginBottom="28dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <LinearLayout
+                android:id="@+id/btnBack"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Go back">
 
-        <!-- HOME BUTTON -->
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:src="@drawable/ic_v4_back"
+                    android:contentDescription="@null" />
 
-        <Button
-            android:id="@+id/btnHome"
-            android:layout_width="wrap_content"
-            android:layout_height="44dp"
-            android:layout_marginTop="28dp"
-            android:backgroundTint="#314461"
-            android:text="⌂ Home"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Back"
+                    android:textColor="@color/v4_text"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <LinearLayout
+                android:id="@+id/btnHome"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Go home">
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:src="@drawable/ic_v4_home"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="Home"
+                    android:textColor="@color/v4_accent"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- REPORT INTRODUCTION -->
+        <TextView
+            style="@style/V4.Eyebrow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="YOUR COMPATIBILITY REPORT" />
 
         <TextView
             android:id="@+id/tvMatchingTitle"
-            android:layout_width="0dp"
+            style="@style/V4.Title"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="76dp"
-            android:text="Your Compatibility Result"
-            android:textColor="#66E0BD"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            android:layout_marginTop="9dp"
+            android:text="Here's where you stand." />
 
         <TextView
             android:id="@+id/tvMatchingSubtitle"
-            android:layout_width="0dp"
+            style="@style/V4.Subtitle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Your evaluation for the selected internship"
-            android:textColor="#B4C0D3"
-            android:textSize="14sp"
-            app:layout_constraintTop_toBottomOf="@id/tvMatchingTitle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:text="Your skills and interests compared with the selected internship." />
 
-        <!-- INTERNSHIP SUMMARY CARD -->
+        <!-- MAIN COMPATIBILITY CARD -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardMatchSummary"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            app:cardBackgroundColor="#172238"
-            app:cardCornerRadius="20dp"
-            app:strokeColor="#314461"
-            app:strokeWidth="1dp"
-            app:layout_constraintTop_toBottomOf="@id/tvMatchingSubtitle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+            android:layout_marginTop="22dp"
+            app:cardBackgroundColor="#193D35"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#325B52"
+            app:strokeWidth="1dp">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="18dp">
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:padding="20dp">
+
+                <!-- YEAR-LEVEL ELIGIBILITY -->
+                <TextView
+                    android:id="@+id/tvEligibilityStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_v4_chip"
+                    android:paddingHorizontal="13dp"
+                    android:paddingVertical="8dp"
+                    android:textColor="@color/v4_accent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <!-- ANIMATED COMPATIBILITY RING -->
+                <com.example.cs_path_draft.ScoreRingView
+                    android:id="@+id/ringCompatibility"
+                    android:layout_width="182dp"
+                    android:layout_height="182dp"
+                    android:layout_marginTop="14dp"
+                    android:contentDescription="Compatibility percentage" />
 
                 <TextView
                     android:id="@+id/tvInternshipTitle"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="#FFFFFF"
-                    android:textSize="21sp"
-                    android:textStyle="bold"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent" />
+                    android:layout_marginTop="9dp"
+                    android:gravity="center"
+                    android:textColor="@color/v4_text"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvInternshipCompany"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:textColor="#B4C0D3"
-                    android:textSize="15sp"
-                    app:layout_constraintTop_toBottomOf="@id/tvInternshipTitle"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent" />
+                    android:layout_marginTop="5dp"
+                    android:gravity="center"
+                    android:textColor="@color/v4_muted"
+                    android:textSize="13sp" />
+
+                <!-- SCORING EXPLANATION TOGGLE -->
+                <TextView
+                    android:id="@+id/btnScoreExplanation"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:text="How is this score calculated?  +"
+                    android:textColor="@color/v4_accent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvScoreExplanation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="70% of your compatibility score comes from required skills and 30% from related interests. Year level determines eligibility. Available months are used only for schedule advisories."
+                    android:textColor="#C3DCD2"
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="4dp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- MATCH SUMMARY TILES -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="5dp"
+                app:cardBackgroundColor="#182D32"
+                app:cardCornerRadius="17dp"
+                app:strokeColor="#30494D"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="15dp">
+
+                    <TextView
+                        android:id="@+id/tvMatchedCount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/v4_text"
+                        android:textSize="25sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="matched skills"
+                        android:textColor="@color/v4_muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="5dp"
+                app:cardBackgroundColor="#182D32"
+                app:cardCornerRadius="17dp"
+                app:strokeColor="#30494D"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="15dp">
+
+                    <TextView
+                        android:id="@+id/tvMissingCount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/v4_text"
+                        android:textSize="25sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="skills to develop"
+                        android:textColor="@color/v4_muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- NON-BLOCKING AVAILABILITY WARNING -->
+        <TextView
+            android:id="@+id/tvDurationWarning"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:background="@drawable/bg_v4_warning"
+            android:padding="17dp"
+            android:textColor="@color/v4_warning"
+            android:textSize="13sp"
+            android:lineSpacingExtra="4dp"
+            android:visibility="gone" />
+
+        <!-- ROLE OVERVIEW -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Role overview"
+                android:textColor="@color/v4_text"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="REQUIREMENTS"
+                android:textColor="@color/v4_accent"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="13dp"
+            app:cardBackgroundColor="#182D32"
+            app:cardCornerRadius="18dp"
+            app:strokeColor="#30494D"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="17dp">
 
                 <TextView
                     android:id="@+id/tvInternshipDescription"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#C0D0D1"
+                    android:textSize="14sp"
+                    android:lineSpacingExtra="4dp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="13dp"
+                    android:background="#30494D" />
+
+                <TextView
+                    android:id="@+id/tvInternshipRequirements"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/v4_text"
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="8dp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="13dp"
+                    android:background="#30494D" />
+
+                <TextView
+                    android:id="@+id/tvRelatedInterests"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#C0D0D1"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvRequiredSkills"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:textColor="#B4C0D3"
-                    android:textSize="14sp"
-                    app:layout_constraintTop_toBottomOf="@id/tvInternshipCompany"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvCompatibilityScore"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:textColor="#66E0BD"
-                    android:textSize="30sp"
-                    android:textStyle="bold"
-                    app:layout_constraintTop_toBottomOf="@id/tvInternshipDescription"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent" />
-
-                <TextView
-                    android:id="@+id/tvEligibilityStatus"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    app:layout_constraintTop_toBottomOf="@id/tvCompatibilityScore"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
+                    android:textColor="@color/v4_muted"
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="3dp" />
+            </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- INTERNSHIP REQUIREMENTS -->
-        <TextView
-            android:id="@+id/tvRequirementsTitle"
-            android:layout_width="0dp"
+        <!-- MATCHED SKILLS PANEL -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Internship Requirements"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintTop_toBottomOf="@id/cardMatchSummary"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_marginTop="15dp"
+            app:cardBackgroundColor="#182D32"
+            app:cardCornerRadius="18dp"
+            app:strokeColor="#30494D"
+            app:strokeWidth="1dp">
 
-        <TextView
-            android:id="@+id/tvInternshipRequirements"
-            android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="17dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="✓ Matched skills"
+                    android:textColor="@color/v4_accent"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupMatchedSkills"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    app:singleLine="false"
+                    app:chipSpacingHorizontal="6dp"
+                    app:chipSpacingVertical="5dp" />
+
+                <TextView
+                    android:id="@+id/tvMatchedSkills"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="None"
+                    android:textColor="@color/v4_muted"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- MISSING SKILLS PANEL -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textColor="#B4C0D3"
-            android:textSize="14sp"
-            app:layout_constraintTop_toBottomOf="@id/tvRequirementsTitle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_marginTop="15dp"
+            app:cardBackgroundColor="#182D32"
+            app:cardCornerRadius="18dp"
+            app:strokeColor="#30494D"
+            app:strokeWidth="1dp">
 
-        <TextView
-            android:id="@+id/tvRequiredSkills"
-            android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="17dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="+ Missing skills"
+                    android:textColor="#FFBE83"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupMissingSkills"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    app:singleLine="false"
+                    app:chipSpacingHorizontal="6dp"
+                    app:chipSpacingVertical="5dp" />
+
+                <TextView
+                    android:id="@+id/tvMissingSkills"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="None"
+                    android:textColor="@color/v4_muted"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ELIGIBILITY EXPLANATION -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:textColor="#B4C0D3"
-            android:textSize="14sp"
-            app:layout_constraintTop_toBottomOf="@id/tvInternshipRequirements"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_marginTop="15dp"
+            app:cardBackgroundColor="#182D32"
+            app:cardCornerRadius="18dp"
+            app:strokeColor="#30494D"
+            app:strokeWidth="1dp">
 
-        <TextView
-            android:id="@+id/tvRelatedInterests"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textColor="#B4C0D3"
-            android:textSize="14sp"
-            app:layout_constraintTop_toBottomOf="@id/tvRequiredSkills"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="17dp">
 
-        <!-- MATCHED SKILLS -->
-        <TextView
-            android:id="@+id/tvMatchedTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Matched Skills"
-            android:textColor="#66E0BD"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintTop_toBottomOf="@id/tvRelatedInterests"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+                <TextView
+                    android:id="@+id/tvEligibilityIssuesTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Eligibility explanation"
+                    android:textColor="@color/v4_text"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/tvMatchedSkills"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textColor="#B4C0D3"
-            android:textSize="14sp"
-            app:layout_constraintTop_toBottomOf="@id/tvMatchedTitle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+                <TextView
+                    android:id="@+id/tvEligibilityIssues"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="9dp"
+                    android:textColor="@color/v4_muted"
+                    android:textSize="13sp"
+                    android:lineSpacingExtra="4dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
-        <!-- MISSING SKILLS -->
-        <TextView
-            android:id="@+id/tvMissingTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Missing Skills"
-            android:textColor="#FDBA74"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintTop_toBottomOf="@id/tvMatchedSkills"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <TextView
-            android:id="@+id/tvMissingSkills"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textColor="#B4C0D3"
-            android:textSize="14sp"
-            app:layout_constraintTop_toBottomOf="@id/tvMissingTitle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <!-- ELIGIBILITY ISSUES -->
-        <TextView
-            android:id="@+id/tvEligibilityIssuesTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Eligibility Explanation"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintTop_toBottomOf="@id/tvMissingSkills"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <TextView
-            android:id="@+id/tvEligibilityIssues"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textColor="#B4C0D3"
-            android:textSize="14sp"
-            app:layout_constraintTop_toBottomOf="@id/tvEligibilityIssuesTitle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
-
-        <!-- LEARNING ROADMAP HEADING -->
+        <!-- LEARNING PATH -->
         <TextView
             android:id="@+id/tvRoadmapHeading"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:text="Your Learning Roadmap"
-            android:textColor="#66E0BD"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            app:layout_constraintTop_toBottomOf="@id/tvEligibilityIssues"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_marginTop="30dp"
+            android:text="Your learning path"
+            android:textColor="@color/v4_text"
+            android:textSize="23sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvRoadmapSubtitle"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Recommended resources based on your selected internship and missing skills."
-            android:textColor="#B4C0D3"
+            android:layout_marginTop="10dp"
+            android:text="Resources tailored to this internship and the skills you can develop."
+            android:textColor="@color/v4_muted"
             android:textSize="14sp"
-            app:layout_constraintTop_toBottomOf="@id/tvRoadmapHeading"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:lineSpacingExtra="4dp" />
 
         <!-- CAREER ROADMAP CARD -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardCareerRoadmap"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="#172238"
-            app:cardCornerRadius="18dp"
-            app:strokeColor="#314461"
-            app:strokeWidth="1dp"
-            app:layout_constraintTop_toBottomOf="@id/tvRoadmapSubtitle"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+            android:layout_marginTop="19dp"
+            app:cardBackgroundColor="#182D32"
+            app:cardCornerRadius="23dp"
+            app:strokeColor="#30494D"
+            app:strokeWidth="1dp">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="18dp">
+                android:orientation="vertical"
+                android:padding="19dp">
 
-                <TextView
-                    android:id="@+id/tvCareerName"
-                    android:layout_width="0dp"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="#66E0BD"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent" />
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
 
-                <TextView
-                    android:id="@+id/tvCareerDescription"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:textColor="#B4C0D3"
-                    android:textSize="14sp"
-                    app:layout_constraintTop_toBottomOf="@id/tvCareerName"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent" />
+                    <ImageView
+                        android:layout_width="49dp"
+                        android:layout_height="49dp"
+                        android:layout_gravity="top"
+                        android:background="@drawable/bg_v4_learning_icon"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_v4_map"
+                        android:contentDescription="@null" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="14dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvCareerName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/v4_text"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvCareerDescription"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:textColor="@color/v4_muted"
+                            android:textSize="13sp"
+                            android:lineSpacingExtra="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
 
                 <Button
                     android:id="@+id/btnCareerRoadmap"
-                    android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_marginTop="16dp"
-                    android:backgroundTint="#314461"
-                    android:text="Open Career Roadmap"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:layout_marginTop="18dp"
+                    android:backgroundTint="#25453E"
+                    android:drawableEnd="@drawable/ic_v4_external"
+                    android:drawablePadding="10dp"
+                    android:text="Explore career roadmap"
                     android:textAllCaps="false"
-                    android:textColor="#FFFFFF"
-                    app:layout_constraintTop_toBottomOf="@id/tvCareerDescription"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
+                    android:textColor="@color/v4_accent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- SKILL ROADMAPS -->
-        <TextView
-            android:id="@+id/tvSkillHeading"
-            android:layout_width="0dp"
+        <!-- SKILLS TO DEVELOP -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Skills to Develop"
-            android:textColor="#FFFFFF"
-            android:textSize="19sp"
-            android:textStyle="bold"
-            app:layout_constraintTop_toBottomOf="@id/cardCareerRoadmap"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:layout_marginTop="28dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvSkillHeading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Skills to develop"
+                android:textColor="@color/v4_text"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvRoadmapMissingCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 MISSING"
+                android:textColor="@color/v4_accent"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvSkillRoadmaps"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="15dp"
             android:clipToPadding="false"
-            android:paddingBottom="12dp"
-            app:layout_constraintTop_toBottomOf="@id/tvSkillHeading"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:nestedScrollingEnabled="false" />
 
         <TextView
             android:id="@+id/tvNoSkillRoadmaps"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="12dp"
-            android:textColor="#B4C0D3"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/v4_muted"
             android:textSize="14sp"
-            android:visibility="gone"
-            app:layout_constraintTop_toBottomOf="@id/rvSkillRoadmaps"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" />
+            android:visibility="gone" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- RETURN TO INTERNSHIP SELECTION -->
+        <Button
+            android:id="@+id/btnExploreAnother"
+            style="@style/V4.OutlineButton"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            android:text="Explore a different internship" />
+
+    </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>

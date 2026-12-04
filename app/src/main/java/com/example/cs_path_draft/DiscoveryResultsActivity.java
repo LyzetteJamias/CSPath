@@ -15,37 +15,67 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
-import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.example.cs_path_draft.models.Student;
 import com.example.cs_path_draft.models.MatchResult;
 import com.example.cs_path_draft.models.InternshipMatchResult;
 import com.example.cs_path_draft.models.Roadmap;
+
 import com.example.cs_path_draft.modes.DiscoveryMode;
+
 import com.example.cs_path_draft.services.LearningMapService;
+import com.example.cs_path_draft.services.AvailabilityWarningService;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class DiscoveryResultsActivity extends AppCompatActivity {
+public class DiscoveryResultsActivity
+        extends AppCompatActivity {
 
-    // Internship matching UI
+    // ======================================
+    // INTERNSHIP CARD COMPONENTS
+    // ======================================
+
     private ViewPager2 pager;
+
     private TextView pageCount;
     private TextView emptyState;
+
     private Button btnEligible;
     private Button btnIneligible;
 
-    // Roadmap UI
-    private ConstraintLayout layoutRoadmapSection;
+    private View btnPreviousCard;
+    private View btnNextCard;
+
+    // ======================================
+    // AVAILABILITY WARNING
+    // ======================================
+
+    private TextView tvDurationWarning;
+
+    private Student student;
+
+    // ======================================
+    // LEARNING ROADMAP COMPONENTS
+    // ======================================
+
+    private View layoutRoadmapSection;
+
     private TextView tvRoadmapSubtitle;
     private TextView tvCareerName;
     private TextView tvCareerDescription;
     private TextView tvNoSkillRoadmaps;
+    private TextView tvMissingCount;
+
     private Button btnCareerRoadmap;
+    private View btnEditDetails;
+
     private RecyclerView rvSkillRoadmaps;
 
-    // Matching results
+    // ======================================
+    // MATCHING RESULTS
+    // ======================================
+
     private List<MatchResult> eligibleMatches;
     private List<MatchResult> ineligibleMatches;
     private List<MatchResult> currentMatches;
@@ -55,25 +85,33 @@ public class DiscoveryResultsActivity extends AppCompatActivity {
 
     private boolean showingEligible = true;
 
+    // ======================================
+    // ON CREATE
+    // ======================================
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.activity_discovery_results);
-
-        Button backButton = findViewById(R.id.btnBack);
-
-        backButton.setOnClickListener(v -> finish());
+        setContentView(
+                R.layout.activity_discovery_results
+        );
 
         initializeViews();
+        initializeNavigation();
+        initializeCardAnimations();
 
-        // STEP 1: Receive student information
-        String name = getIntent().getStringExtra("STUDENT_NAME");
+        // ======================================
+        // RECEIVE STUDENT DETAILS
+        // ======================================
+
+        String name =
+                getIntent().getStringExtra("STUDENT_NAME");
 
         int yearLevel =
                 getIntent().getIntExtra("YEAR_LEVEL", 0);
 
-        int duration =
+        int availableMonths =
                 getIntent().getIntExtra("DURATION", 0);
 
         ArrayList<String> skills =
@@ -82,59 +120,84 @@ public class DiscoveryResultsActivity extends AppCompatActivity {
         ArrayList<String> interests =
                 getIntent().getStringArrayListExtra("INTERESTS");
 
-        // STEP 2: Validate received profile
+        // ======================================
+        // VALIDATE DETAILS
+        // ======================================
+
         if (name == null || name.trim().isEmpty()
                 || yearLevel < 1 || yearLevel > 4
-                || duration <= 0
+                || availableMonths <= 0
                 || skills == null || skills.isEmpty()
                 || interests == null || interests.isEmpty()) {
 
-            showError("Invalid student profile.");
+            showError("Invalid matching details.");
             return;
         }
 
-        // STEP 3: Create Student object
-        Student student = new Student(
+        // ======================================
+        // CREATE STUDENT
+        // ======================================
+
+        student = new Student(
                 name,
                 skills,
                 interests,
                 yearLevel,
-                duration
+                availableMonths
         );
 
-        // STEP 4: Run internship discovery
-        DiscoveryMode discoveryMode = new DiscoveryMode();
+        // ======================================
+        // EXECUTE DISCOVERY MODE
+        // ======================================
+
+        DiscoveryMode discoveryMode =
+                new DiscoveryMode();
 
         InternshipMatchResult discoveryResult =
                 discoveryMode.execute(student);
 
-        // STEP 5: Store matching results
         eligibleMatches =
                 discoveryResult.getEligibleInternships();
 
         ineligibleMatches =
                 discoveryResult.getIneligibleInternships();
 
-        // STEP 6: Create internship card adapters
+        // ======================================
+        // CREATE INTERNSHIP CARD ADAPTERS
+        // ======================================
+
         eligibleAdapter =
                 new InternshipCardAdapter(eligibleMatches);
 
         ineligibleAdapter =
                 new InternshipCardAdapter(ineligibleMatches);
 
-        // STEP 7: Prepare the skill roadmap list
+        // ======================================
+        // INITIALIZE SKILL ROADMAP LIST
+        // ======================================
+
         rvSkillRoadmaps.setLayoutManager(
                 new LinearLayoutManager(this)
         );
 
         rvSkillRoadmaps.setNestedScrollingEnabled(false);
 
-        // STEP 8: Set up category buttons
-        btnEligible.setOnClickListener(v -> showCategory(true));
+        // ======================================
+        // CATEGORY BUTTON LISTENERS
+        // ======================================
 
-        btnIneligible.setOnClickListener(v -> showCategory(false));
+        btnEligible.setOnClickListener(
+                v -> showCategory(true)
+        );
 
-        // STEP 9: Detect when the student swipes cards
+        btnIneligible.setOnClickListener(
+                v -> showCategory(false)
+        );
+
+        // ======================================
+        // CARD SWIPE LISTENER
+        // ======================================
+
         pager.registerOnPageChangeCallback(
                 new ViewPager2.OnPageChangeCallback() {
 
@@ -143,30 +206,48 @@ public class DiscoveryResultsActivity extends AppCompatActivity {
                         super.onPageSelected(position);
 
                         updatePageCounter(position);
-
-                        // Update the roadmap below the cards
                         updateRoadmap(position);
                     }
                 }
         );
 
-        // STEP 10: Show eligible recommendations first
+        // ======================================
+        // DISPLAY FIRST CATEGORY
+        // ======================================
+
         showCategory(true);
     }
 
+    // ======================================
+    // INITIALIZE VIEWS
+    // ======================================
+
     private void initializeViews() {
 
-        pager = findViewById(R.id.pagerInternships);
+        pager =
+                findViewById(R.id.pagerInternships);
 
-        pageCount = findViewById(R.id.tvPageCount);
+        pageCount =
+                findViewById(R.id.tvPageCount);
 
-        emptyState = findViewById(R.id.tvEmptyState);
+        emptyState =
+                findViewById(R.id.tvEmptyState);
 
-        btnEligible = findViewById(R.id.btnEligible);
+        btnEligible =
+                findViewById(R.id.btnEligible);
 
-        btnIneligible = findViewById(R.id.btnIneligible);
+        btnIneligible =
+                findViewById(R.id.btnIneligible);
 
-        // Roadmap components
+        btnPreviousCard =
+                findViewById(R.id.btnPreviousCard);
+
+        btnNextCard =
+                findViewById(R.id.btnNextCard);
+
+        tvDurationWarning =
+                findViewById(R.id.tvDurationWarning);
+
         layoutRoadmapSection =
                 findViewById(R.id.layoutRoadmapSection);
 
@@ -182,14 +263,107 @@ public class DiscoveryResultsActivity extends AppCompatActivity {
         tvNoSkillRoadmaps =
                 findViewById(R.id.tvNoSkillRoadmaps);
 
+        tvMissingCount =
+                findViewById(R.id.tvMissingCount);
+
         btnCareerRoadmap =
                 findViewById(R.id.btnCareerRoadmap);
+
+        btnEditDetails =
+                findViewById(R.id.btnEditDetails);
 
         rvSkillRoadmaps =
                 findViewById(R.id.rvSkillRoadmaps);
     }
 
-    // Switch between recommended and other opportunities
+    // ======================================
+    // NAVIGATION
+    // ======================================
+
+    private void initializeNavigation() {
+
+        // Return to Matching Details
+        findViewById(R.id.btnBack)
+                .setOnClickListener(v -> finish());
+
+        // Edit the details entered previously
+        btnEditDetails.setOnClickListener(v -> finish());
+
+        // Return to CSPath Welcome Screen
+        findViewById(R.id.btnHome)
+                .setOnClickListener(v -> {
+
+                    Intent home = new Intent(
+                            this,
+                            MainActivity.class
+                    );
+
+                    home.addFlags(
+                            Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    );
+
+                    startActivity(home);
+                });
+    }
+
+    // ======================================
+    // ANIMATED INTERNSHIP CARDS
+    // ======================================
+
+    private void initializeCardAnimations() {
+
+        pager.setPageTransformer((page, position) -> {
+
+            float distance =
+                    Math.min(1f, Math.abs(position));
+
+            float scale =
+                    1f - (0.08f * distance);
+
+            float alpha =
+                    1f - (0.28f * distance);
+
+            page.setScaleY(scale);
+            page.setAlpha(alpha);
+        });
+
+        // Previous internship
+        btnPreviousCard.setOnClickListener(v -> {
+
+            int current =
+                    pager.getCurrentItem();
+
+            if (current > 0) {
+
+                pager.setCurrentItem(
+                        current - 1,
+                        true
+                );
+            }
+        });
+
+        // Next internship
+        btnNextCard.setOnClickListener(v -> {
+
+            int current =
+                    pager.getCurrentItem();
+
+            if (currentMatches != null
+                    && current + 1 < currentMatches.size()) {
+
+                pager.setCurrentItem(
+                        current + 1,
+                        true
+                );
+            }
+        });
+    }
+
+    // ======================================
+    // SWITCH INTERNSHIP CATEGORY
+    // ======================================
+
     private void showCategory(boolean eligible) {
 
         showingEligible = eligible;
@@ -204,56 +378,103 @@ public class DiscoveryResultsActivity extends AppCompatActivity {
 
         updateCategoryButtons();
 
-        if (currentMatches.isEmpty()) {
+        // Empty results
+        if (currentMatches == null
+                || currentMatches.isEmpty()) {
 
             pager.setAdapter(null);
-            pager.setVisibility(View.INVISIBLE);
+            pager.setVisibility(View.GONE);
 
             emptyState.setVisibility(View.VISIBLE);
 
             emptyState.setText(
                     eligible
-                            ? "No eligible internships found."
+                            ? "No recommended internships found."
                             : "No other opportunities found."
             );
 
-            pageCount.setText("0 matches");
+            pageCount.setText("0 internships");
 
             layoutRoadmapSection.setVisibility(View.GONE);
+            tvDurationWarning.setVisibility(View.GONE);
 
+            updateArrowButtons(0);
             return;
         }
 
-        // Display the internship cards
+        // Display internship cards
         emptyState.setVisibility(View.GONE);
         pager.setVisibility(View.VISIBLE);
 
         pager.setAdapter(selectedAdapter);
         pager.setCurrentItem(0, false);
 
-        // Show the first internship and its roadmap
         updatePageCounter(0);
         updateRoadmap(0);
     }
+
+    // ======================================
+    // UPDATE PAGE COUNTER
+    // ======================================
 
     private void updatePageCounter(int position) {
 
         if (currentMatches == null
                 || currentMatches.isEmpty()) {
-            pageCount.setText("0 matches");
+
+            pageCount.setText("0 internships");
+            updateArrowButtons(0);
             return;
         }
 
-        if (position >= 0 && position < currentMatches.size()) {
-
-            pageCount.setText(
-                    "Match " + (position + 1) +
-                            " of " + currentMatches.size()
-            );
+        if (position < 0
+                || position >= currentMatches.size()) {
+            return;
         }
+
+        pageCount.setText(
+                (position + 1) +
+                        " of " +
+                        currentMatches.size() +
+                        " internships"
+        );
+
+        updateArrowButtons(position);
     }
 
-    // MAIN FEATURE: Update roadmap for current internship
+    // ======================================
+    // ENABLE / DISABLE ARROWS
+    // ======================================
+
+    private void updateArrowButtons(int position) {
+
+        boolean hasMatches =
+                currentMatches != null
+                        && !currentMatches.isEmpty();
+
+        boolean hasPrevious =
+                hasMatches && position > 0;
+
+        boolean hasNext =
+                hasMatches
+                        && position < currentMatches.size() - 1;
+
+        btnPreviousCard.setEnabled(hasPrevious);
+        btnNextCard.setEnabled(hasNext);
+
+        btnPreviousCard.setAlpha(
+                hasPrevious ? 1f : 0.35f
+        );
+
+        btnNextCard.setAlpha(
+                hasNext ? 1f : 0.35f
+        );
+    }
+
+    // ======================================
+    // UPDATE LEARNING PATH
+    // ======================================
+
     private void updateRoadmap(int position) {
 
         if (currentMatches == null
@@ -261,21 +482,49 @@ public class DiscoveryResultsActivity extends AppCompatActivity {
                 || position >= currentMatches.size()) {
 
             layoutRoadmapSection.setVisibility(View.GONE);
+            tvDurationWarning.setVisibility(View.GONE);
+
             return;
         }
 
         MatchResult matchResult =
                 currentMatches.get(position);
 
+        // ==================================
+        // CHECK AVAILABILITY WARNING
+        // ==================================
+
+        String warning =
+                AvailabilityWarningService.getWarning(
+                        student,
+                        matchResult.getInternship()
+                );
+
+        if (warning != null && !warning.isEmpty()) {
+
+            tvDurationWarning.setText(warning);
+            tvDurationWarning.setVisibility(View.VISIBLE);
+
+        } else {
+
+            tvDurationWarning.setVisibility(View.GONE);
+        }
+
+        // ==================================
+        // DISPLAY LEARNING PATH
+        // ==================================
+
         layoutRoadmapSection.setVisibility(View.VISIBLE);
 
-        // Show which internship the roadmap belongs to
         tvRoadmapSubtitle.setText(
-                "Learning resources for " +
-                        matchResult.getInternship().getTitle()
+                "Resources tailored to this internship " +
+                        "and the skills you can develop."
         );
 
-        // STEP 1: Get the career roadmap from our backend
+        // ==================================
+        // CAREER ROADMAP
+        // ==================================
+
         Roadmap careerRoadmap =
                 LearningMapService.recommendCareerRoadmap(
                         matchResult
@@ -283,7 +532,9 @@ public class DiscoveryResultsActivity extends AppCompatActivity {
 
         if (careerRoadmap != null) {
 
-            tvCareerName.setText(careerRoadmap.getName());
+            tvCareerName.setText(
+                    careerRoadmap.getName()
+            );
 
             tvCareerDescription.setText(
                     careerRoadmap.getDescription()
@@ -297,7 +548,9 @@ public class DiscoveryResultsActivity extends AppCompatActivity {
 
         } else {
 
-            tvCareerName.setText("No Career Roadmap");
+            tvCareerName.setText(
+                    "No Career Roadmap"
+            );
 
             tvCareerDescription.setText(
                     "No career roadmap is available."
@@ -307,13 +560,26 @@ public class DiscoveryResultsActivity extends AppCompatActivity {
             btnCareerRoadmap.setOnClickListener(null);
         }
 
-        // STEP 2: Get missing-skill roadmaps
+        // ==================================
+        // MISSING SKILLS COUNTER
+        // ==================================
+
+        int missingCount =
+                matchResult.getMissingSkills().size();
+
+        tvMissingCount.setText(
+                missingCount + " MISSING"
+        );
+
+        // ==================================
+        // SKILL LEARNING ROADMAPS
+        // ==================================
+
         ArrayList<Roadmap> skillRoadmaps =
                 LearningMapService.recommendSkillRoadmaps(
                         matchResult
                 );
 
-        // STEP 3: Display them below the career roadmap
         if (skillRoadmaps.isEmpty()) {
 
             rvSkillRoadmaps.setAdapter(null);
@@ -322,11 +588,14 @@ public class DiscoveryResultsActivity extends AppCompatActivity {
             tvNoSkillRoadmaps.setVisibility(View.VISIBLE);
 
             if (matchResult.getMissingSkills().isEmpty()) {
+
                 tvNoSkillRoadmaps.setText(
-                        "You already have all the required skills " +
-                                "for this internship!"
+                        "You already have all the required " +
+                                "skills for this internship!"
                 );
+
             } else {
+
                 tvNoSkillRoadmaps.setText(
                         "No learning resources are available " +
                                 "for the missing skills."
@@ -338,20 +607,31 @@ public class DiscoveryResultsActivity extends AppCompatActivity {
             tvNoSkillRoadmaps.setVisibility(View.GONE);
             rvSkillRoadmaps.setVisibility(View.VISIBLE);
 
+            String careerLabel = careerRoadmap == null
+                    ? "Skill learning roadmap"
+                    : careerRoadmap.getName();
+
             SkillRoadmapAdapter roadmapAdapter =
                     new SkillRoadmapAdapter(
                             skillRoadmaps,
-                            roadmap -> openRoadmap(roadmap.getUrl())
+                            roadmap -> openRoadmap(
+                                    roadmap.getUrl()
+                            ),
+                            careerLabel
                     );
 
             rvSkillRoadmaps.setAdapter(roadmapAdapter);
         }
     }
 
-    // Open roadmap resource in the browser
+    // ======================================
+    // OPEN LEARNING RESOURCE
+    // ======================================
+
     private void openRoadmap(String url) {
 
-        if (url == null || !url.startsWith("https://")) {
+        if (url == null
+                || !url.startsWith("https://")) {
 
             Toast.makeText(
                     this,
@@ -368,59 +648,82 @@ public class DiscoveryResultsActivity extends AppCompatActivity {
         );
 
         try {
+
             startActivity(intent);
 
         } catch (ActivityNotFoundException e) {
 
             Toast.makeText(
                     this,
-                    "No browser is available to open the link.",
+                    "No browser available to open the link.",
                     Toast.LENGTH_SHORT
             ).show();
         }
     }
 
+    // ======================================
+    // CATEGORY BUTTON COLORS
+    // ======================================
+
     private void updateCategoryButtons() {
 
-        int activeColor = Color.parseColor("#66E0BD");
-        int inactiveColor = Color.parseColor("#314461");
-        int darkText = Color.parseColor("#0D1526");
+        int activeColor =
+                Color.parseColor("#75ECC2");
+
+        int inactiveColor =
+                Color.parseColor("#1B3038");
+
+        int darkText =
+                Color.parseColor("#0C171E");
 
         btnEligible.setBackgroundTintList(
                 ColorStateList.valueOf(
-                        showingEligible ? activeColor : inactiveColor
+                        showingEligible
+                                ? activeColor
+                                : inactiveColor
                 )
         );
 
         btnIneligible.setBackgroundTintList(
                 ColorStateList.valueOf(
-                        showingEligible ? inactiveColor : activeColor
+                        showingEligible
+                                ? inactiveColor
+                                : activeColor
                 )
         );
 
         btnEligible.setTextColor(
-                showingEligible ? darkText : Color.WHITE
+                showingEligible
+                        ? darkText
+                        : Color.WHITE
         );
 
         btnIneligible.setTextColor(
-                showingEligible ? Color.WHITE : darkText
+                showingEligible
+                        ? Color.WHITE
+                        : darkText
         );
     }
 
+    // ======================================
+    // DISPLAY ERROR
+    // ======================================
+
     private void showError(String message) {
 
-        pager.setVisibility(View.INVISIBLE);
+        pager.setVisibility(View.GONE);
 
         emptyState.setVisibility(View.VISIBLE);
         emptyState.setText(message);
 
         pageCount.setText("");
 
+        tvDurationWarning.setVisibility(View.GONE);
         layoutRoadmapSection.setVisibility(View.GONE);
 
         btnEligible.setEnabled(false);
         btnIneligible.setEnabled(false);
+
+        updateArrowButtons(0);
     }
 }
-
-

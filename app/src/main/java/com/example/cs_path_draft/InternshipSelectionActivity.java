@@ -3,7 +3,6 @@ package com.example.cs_path_draft;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
-import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.view.View;
 import android.widget.Button;
@@ -11,22 +10,18 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.cs_path_draft.models.Internship;
-import com.example.cs_path_draft.models.MatchResult;
 import com.example.cs_path_draft.models.Student;
-import com.example.cs_path_draft.modes.InternshipMatchingMode;
 import com.example.cs_path_draft.repositories.InternshipRepository;
 
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
 
-public class InternshipSelectionActivity extends AppCompatActivity {
+public class InternshipSelectionActivity
+        extends AppCompatActivity {
 
     private Student student;
     private Internship selectedInternship;
@@ -34,7 +29,6 @@ public class InternshipSelectionActivity extends AppCompatActivity {
     private InternshipSelectionAdapter adapter;
 
     private EditText etSearch;
-    private TextView tvCount;
     private TextView tvEmpty;
     private Button btnCheckCompatibility;
 
@@ -42,60 +36,73 @@ public class InternshipSelectionActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.activity_internship_selection);
+        setContentView(
+                R.layout.activity_internship_selection
+        );
 
         initializeViews();
+        initializeNavigation();
 
-        Button backButton = findViewById(R.id.btnBack);
+        // ======================================
+        // RECEIVE MATCHING DETAILS
+        // ======================================
 
-        backButton.setOnClickListener(v -> finish());
+        Intent input = getIntent();
 
-        // STEP 1: Receive the validated student profile
-        String name = getIntent().getStringExtra("STUDENT_NAME");
+        String name =
+                input.getStringExtra("STUDENT_NAME");
 
         int yearLevel =
-                getIntent().getIntExtra("YEAR_LEVEL", 0);
+                input.getIntExtra("YEAR_LEVEL", 0);
 
-        int duration =
-                getIntent().getIntExtra("DURATION", 0);
+        int availableMonths =
+                input.getIntExtra("DURATION", 0);
 
         ArrayList<String> skills =
-                getIntent().getStringArrayListExtra("SKILLS");
+                input.getStringArrayListExtra("SKILLS");
 
         ArrayList<String> interests =
-                getIntent().getStringArrayListExtra("INTERESTS");
+                input.getStringArrayListExtra("INTERESTS");
 
-        // STEP 2: Check the received information
+        // ======================================
+        // VALIDATE EXISTING INTENT DATA
+        // ======================================
+
         if (name == null || name.trim().isEmpty()
                 || yearLevel < 1 || yearLevel > 4
-                || duration <= 0
+                || availableMonths <= 0
                 || skills == null || skills.isEmpty()
                 || interests == null || interests.isEmpty()) {
 
             Toast.makeText(
                     this,
-                    "Invalid student profile.",
-                    Toast.LENGTH_SHORT
+                    "Invalid matching details.",
+                    Toast.LENGTH_LONG
             ).show();
 
             finish();
             return;
         }
 
-        // STEP 3: Create the Student object
+        // ======================================
+        // CREATE STUDENT OBJECT
+        // ======================================
+
         student = new Student(
                 name,
                 skills,
                 interests,
                 yearLevel,
-                duration
+                availableMonths
         );
 
-        // STEP 4: Load the 15 internships from our repository
+        // ======================================
+        // LOAD INTERNSHIPS
+        // ======================================
+
         ArrayList<Internship> internships =
                 InternshipRepository.getAllInternships();
 
-        // STEP 5: Create the adapter
         adapter = new InternshipSelectionAdapter(
                 internships,
                 internship -> {
@@ -107,20 +114,25 @@ public class InternshipSelectionActivity extends AppCompatActivity {
                 }
         );
 
-        RecyclerView rvInternships =
+        RecyclerView list =
                 findViewById(R.id.rvInternshipSelection);
 
-        rvInternships.setLayoutManager(
+        list.setLayoutManager(
                 new LinearLayoutManager(this)
         );
 
-        rvInternships.setAdapter(adapter);
+        list.setAdapter(adapter);
 
-        btnCheckCompatibility.setAlpha(0.5f);
+        // Keep action disabled until selection
+        btnCheckCompatibility.setEnabled(false);
+        btnCheckCompatibility.setAlpha(0.45f);
 
-        updateSearchCount();
+        updateEmptyState();
 
-        // STEP 6: Configure the search field
+        // ======================================
+        // SEARCH INTERNSHIPS
+        // ======================================
+
         etSearch.addTextChangedListener(new TextWatcher() {
 
             @Override
@@ -139,8 +151,7 @@ public class InternshipSelectionActivity extends AppCompatActivity {
                     int count) {
 
                 adapter.filter(s.toString());
-
-                updateSearchCount();
+                updateEmptyState();
             }
 
             @Override
@@ -148,12 +159,12 @@ public class InternshipSelectionActivity extends AppCompatActivity {
             }
         });
 
-        // STEP 7: Evaluate the selected internship
-        btnCheckCompatibility.setOnClickListener(v -> {
+        // ======================================
+        // OPEN COMPATIBILITY RESULTS
+        // ======================================
 
-            if (selectedInternship != null) {
-                checkCompatibility();
-            }
+        btnCheckCompatibility.setOnClickListener(v -> {
+            checkCompatibility();
         });
     }
 
@@ -161,10 +172,6 @@ public class InternshipSelectionActivity extends AppCompatActivity {
 
         etSearch = findViewById(
                 R.id.etSearchInternship
-        );
-
-        tvCount = findViewById(
-                R.id.tvInternshipCount
         );
 
         tvEmpty = findViewById(
@@ -176,24 +183,39 @@ public class InternshipSelectionActivity extends AppCompatActivity {
         );
     }
 
-    private void updateSearchCount() {
+    private void initializeNavigation() {
 
-        int count = adapter.getItemCount();
+        findViewById(R.id.btnBack)
+                .setOnClickListener(v -> finish());
 
-        tvCount.setText(
-                count + " internship(s) found"
-        );
+        findViewById(R.id.btnHome)
+                .setOnClickListener(v -> {
+
+                    Intent home = new Intent(
+                            this,
+                            MainActivity.class
+                    );
+
+                    home.addFlags(
+                            Intent.FLAG_ACTIVITY_CLEAR_TOP |
+                                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    );
+
+                    startActivity(home);
+                });
+    }
+
+    private void updateEmptyState() {
 
         tvEmpty.setVisibility(
-                count == 0 ? View.VISIBLE : View.GONE
+                adapter.getItemCount() == 0
+                        ? View.VISIBLE
+                        : View.GONE
         );
     }
 
-    // Execute our existing Internship Matching algorithm
-
     private void checkCompatibility() {
 
-        // Make sure an internship was selected
         if (selectedInternship == null || student == null) {
 
             Toast.makeText(
@@ -205,54 +227,43 @@ public class InternshipSelectionActivity extends AppCompatActivity {
             return;
         }
 
-        // Open the dedicated Matching Results screen
-        Intent intent = new Intent(
-                InternshipSelectionActivity.this,
+        Intent next = new Intent(
+                this,
                 InternshipMatchingResultsActivity.class
         );
 
-        // STEP 1: Pass the selected internship ID
-        intent.putExtra(
+        // Selected internship
+        next.putExtra(
                 "INTERNSHIP_ID",
                 selectedInternship.getId()
         );
 
-        // STEP 2: Pass the student information
-        intent.putExtra(
+        // Existing Student Intent contract
+        next.putExtra(
                 "STUDENT_NAME",
                 student.getName()
         );
 
-        intent.putExtra(
+        next.putExtra(
                 "YEAR_LEVEL",
                 student.getYearLevel()
         );
 
-        intent.putExtra(
+        next.putExtra(
                 "DURATION",
                 student.getAvailableMonths()
         );
 
-        intent.putStringArrayListExtra(
+        next.putStringArrayListExtra(
                 "SKILLS",
                 student.getSkills()
         );
 
-        intent.putStringArrayListExtra(
+        next.putStringArrayListExtra(
                 "INTERESTS",
                 student.getInterests()
         );
 
-        // STEP 3: Open the Results screen
-        startActivity(intent);
-    }
-
-    private String formatList(List<String> values) {
-
-        if (values == null || values.isEmpty()) {
-            return "None";
-        }
-
-        return TextUtils.join(", ", values).toString();
+        startActivity(next);
     }
 }

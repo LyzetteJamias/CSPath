@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Background colors -->
+    <color name="v4_screen">#0C171E</color>
+    <color name="v4_surface">#14242D</color>
+    <color name="v4_surface2">#1B3038</color>
+
+    <!-- Typography colors -->
+    <color name="v4_text">#F0F7F7</color>
+    <color name="v4_muted">#93A7AF</color>
+
+    <!-- Primary accent -->
+    <color name="v4_accent">#75ECC2</color>
+
+    <!-- Borders and warnings -->
+    <color name="v4_stroke">#2B414A</color>
+    <color name="v4_warning">#FFBE83</color>
+
+</resources>
