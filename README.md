@@ -1,6 +1,10 @@
-<h1 align="center"> ◆ CSPath: Computer Science Internship Matching and Skill Development System</h1>
+<h1 align="center">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=%E2%97%86+CSPath%3A+Computer+Science+Internship+Matching+and+Skill+Development+System&center=true&width=1000&height=80&color=89CFF0&size=22&pause=1000">
+</h1>
 
-## Project Description
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Project+Description&left=true&width=500&height=60&color=F8A1C4&size=26&pause=1000">
+</h2>
 
 CSPath is a Java-based Android application that helps Computer Science students find internships that fits their skills and qualifications. The system compares a student's profile against available internship positions, calculates a compatibility score, identifies matched and missing skills and recommends a personalized learning roadmap using resources from roadmap.sh
 
@@ -13,11 +17,15 @@ The app has two modes:
 
 In both modes, the student can view a Personalized Learning Roadmap containing a career roadmap and skill roadmaps for each missing skill.
 
-## Problem being Addressed
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Problem+Being+Addressed&left=true&width=650&height=60&color=FFD966&size=26&pause=1000">
+</h2>
 
 Many Computer Science students struggle to find even one internship that matches their current technical skills, qualifications and interests. They also find it hard to tell which skills they lack for the internships they want, which leads to an unclear career direction.
 
-## Project Objectives
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Project+Objectives&left=true&width=500&height=60&color=A8E6A3&size=26&pause=1000">
+</h2>
 
 - Match students with suitable internships based on skills, year level, and available duration.
 - Compute a compatibility score for each internship.
@@ -27,13 +35,17 @@ Many Computer Science students struggle to find even one internship that matches
 - Apply Object-Oriented Programming principles in a well-structured Java system.
 - Support SDG 4: Quality Education by guiding students toward the skills they need.
 
-## Target Users
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Target+Users&left=true&width=500&height=60&color=F8A1C4&size=26&pause=1000">
+</h2>
 
 - Computer Science students looking for internships.
 - Students who are unsure which internship or career path suits them.
 - Students who already have a target internship and want to know how ready they are.
 
-## Main Features
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Main+Features&left=true&width=500&height=60&color=FFD966&size=26&pause=1000">
+</h2>
 
 **Student Profile Input** 
 - Year level (1 - 4), available months (1 - 6), skills, and career interests
@@ -66,7 +78,9 @@ This is shown directly on the results screens under "Your learning path".
 - If the student's available months are fewer than the internship's duration, a warning is shown instead of blocking the student
 - The student can still view the result and decide whether to confirm flexible arrangements with the internship provider
 
-## How the Compatibility Score Works
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=How+the+Compatibility+Score+Works&left=true&width=850&height=60&color=A8E6A3&size=26&pause=1000">
+</h2>
 
 Each internship lists required skills and related interests, and the score is a weighted average.
 
@@ -82,11 +96,15 @@ The result is shown as a percentage from 0 to 100. Eligibility and availability 
 
 Ineligible internships are still scored and shown, along with the reason/s the students is ineligible, and internships with a score of 0% are not shown.
 
-## Available Internships
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Available+Internships&left=true&width=600&height=60&color=F8A1C4&size=26&pause=1000">
+</h2>
 
 The system currently includes 40 sample internship positions across software development, mobile development, data, AI, cybersecurity and infrastructure, testing, design, embedded systems, and IT support. Examples include Software Development, Frontend Developer, Data Science, Machine Learning, Cybersecurity, DevOps Engineering, UI/UX Design, and Technical Support Analyst internships. The company names and details are sample data.
 
-## Technologies Used
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Technologies+Used&left=true&width=600&height=60&color=FFD966&size=26&pause=1000">
+</h2>
 - **Language:** Java
 - **Platform:** Android minSdk 24
 - **Interface:** Android XML layouts with Material Components, ConstraintLayout, RecyclerView-style adapters, and custom views `ScoreRingView`, `DropdownSpinner`
@@ -98,7 +116,9 @@ The system currently includes 40 sample internship positions across software dev
     - ViewPager 2 and Material Components (Android X)
 - **Tools:** Android Studio, Gradle, Git and GitHub
 
-## Team Members and Roles
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Team+Members+and+Roles&left=true&width=700&height=60&color=A8E6A3&size=26&pause=1000">
+</h2>
 
 | Name | Role |
 |------|------|
@@ -106,7 +126,9 @@ Liam Keiji Buendia | Programmer I, Documentation II
 Lyzette Jamias | UI/UX I, Programmer II
 Kassandra Silagan | Documentation I, UI/UX II
 
-## OOP Concepts Demonstrated
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=OOP+Concepts+Demonstrated&left=true&width=750&height=60&color=F8A1C4&size=26&pause=1000">
+</h2>
 
 **Encapsulation** - The model classes `Student`, `Internship`, `MatchResult`, `InternshipMatchResult`, and `Roadmap` use private fields, constructors, and getters/setters for controlled access. Lists are defensively copied on the way in and out so outside code cannot change an object's internal state, and `Roadmap` is immutable as all fields are `final`.
 
@@ -123,7 +145,9 @@ Kassandra Silagan | Documentation I, UI/UX II
 - **Method overloading** - `LearningMapService` accepts either a `MatchResult` or raw values, such as a list of missing skills.
 - **Exception handling and validation** - Models throw `IllegalArgumentException` for invalid data and the app handles `NumberFormatException`, `IOException`, and missing internships. The profile form validates all input before continuing.
 
-## Project Structure
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Project+Structure&left=true&width=600&height=60&color=FFD966&size=26&pause=1000">
+</h2>
 
 ```
 app/src/main/java/com/example/cs_path_draft/
@@ -138,7 +162,9 @@ app/src/main/java/com/example/cs_path_draft/
 testing/Main.java                          Early console prototype to test the matching logic, not part of the Android build
 ```
 
-## Instructions for Running the Program
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Instructions+for+Running+the+Program&left=true&width=900&height=60&color=A8E6A3&size=26&pause=1000">
+</h2>
 
 **Requirements**
 - A recent version of [Android Studio](https://developer.android.com/studio) that supports the Android Gradle Plugin version listed in `gradle/libs.versions.toml`
@@ -167,7 +193,9 @@ https://github.com/LyzetteJamias/CSPath.git
 6. **Discover Internships**: Browse the Recommended and Other opportunities results. **Check Compatibility**: Pick an internship and view how you compare.
 7. Scroll to **Your learning map** on the results screen to open your career roadmap and skill roadmaps.
 
-## Sample Screenshots
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Sample+Screenshots&left=true&width=600&height=60&color=F8A1C4&size=26&pause=1000">
+</h2>
 
 **Main Menu and Student Profile**
 
@@ -182,7 +210,9 @@ https://github.com/LyzetteJamias/CSPath.git
 
 <table><tr><td align="center" width="25%"><img src="screenshots/match_choose.png" width="200"><br><sub>Choose an internship</sub></td><td align="center" width="25%"><img src="screenshots/match_result.png" width="200"><br><sub>Compatibility report</sub></td><td align="center" width="25%"><img src="screenshots/match_result(1).png" width="200"><br><sub>Role overview and skills</sub></td><td align="center" width="25%"><img src="screenshots/match_result(2).png" width="200"><br><sub>Learning path</sub></td></tr></table>
 
-## Known Limitations
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Known+Limitations&left=true&width=600&height=60&color=FFD966&size=26&pause=1000">
+</h2>
 
 - Internship and roadmap data are stored in the app's code, so changing them requires editing the source code and rebuilding.
 - The 40 internships are sample data, not live listings from real companies.
@@ -191,7 +221,9 @@ https://github.com/LyzetteJamias/CSPath.git
 - Profiles and results are not saved as they are lost when the app is closed.
 - Opening roadmaps requires an internet connection.
 
-## Future Improvements
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Future+Improvements&left=true&width=600&height=60&color=A8E6A3&size=26&pause=1000">
+</h2>
 
 - Store internships in a database or online service so listings can be updated without changing the code.
 - Save student profiles and past results on the device.
@@ -199,7 +231,9 @@ https://github.com/LyzetteJamias/CSPath.git
 - Add real internship listings from partner companies or job boards.
 - Add more automated tests for the scoring and eligibility services.
 
-## Project Contributors
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Project+Contributors&left=true&width=650&height=60&color=F8A1C4&size=26&pause=1000">
+</h2>
 <p> 
   <strong>Authors:</strong>
   <a href="https://github.com/yambaby">Liam Keiji Buendia</a>   |
