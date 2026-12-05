@@ -6,7 +6,7 @@
   <img src="https://readme-typing-svg.herokuapp.com/?lines=Project+Description&left=true&width=500&height=60&color=F8A1C4&size=26&pause=1000">
 </h2>
 
-CSPath is a Java-based Android application that helps Computer Science students find internships that fits their skills and qualifications. The system compares a student's profile against available internship positions, calculates a compatibility score, identifies matched and missing skills and recommends a personalized learning roadmap using resources from roadmap.sh
+CSPath is a Java-based Android application that helps Computer Science students find internships that fits their skills and qualifications. The system compares a student's profile against available internship positions, calculates a compatibility score, identifies matched and missing skills and recommends a personalized learning roadmap using resources from roadmap.sh.
 
 The app has two modes:
 
@@ -105,14 +105,14 @@ The system currently includes 40 sample internship positions across software dev
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com/?lines=Technologies+Used&left=true&width=600&height=60&color=FFD966&size=26&pause=1000">
 </h2>
+
 - **Language:** Java
 - **Platform:** Android minSdk 24
 - **Interface:** Android XML layouts with Material Components, ConstraintLayout, RecyclerView-style adapters, and custom views `ScoreRingView`, `DropdownSpinner`
+- **Libraries:** [roadmap.sh](https://roadmap.sh) for learning roadmaps, 
+[PdfBox-Android](https://github.com/TomRoush/PdfBox-Android) (`com.tom-roush:pdfbox-android`) for extracting text from PDF resumes
 - **Data Structure:** ArrayList, HashMap, HashSet, LinkedHashSet
 - **Java features:** Abstract classes, generics, method overloading, lambda expressions, regular expressions, `Comparator` sorting, defensive copying
-- **External Learning Resources:**
-    - [roadmap.sh](https://roadmap.sh) for learning roadmaps
-    - [PdfBox-Android](https://github.com/TomRoush/PdfBox-Android) (`com.tom-roush:pdfbox-android`) for testing text from PDF resumes
     - ViewPager 2 and Material Components (Android X)
 - **Tools:** Android Studio, Gradle, Git and GitHub
 
@@ -151,16 +151,195 @@ Kassandra Silagan | Documentation I, UI/UX II
 
 ```
 app/src/main/java/com/example/cs_path_draft/
-├── models/                                Student, Internship, MatchResult, InternshipMatchResult, Roadmap
-├── services/                             Matching, scoring, eligibility, availability warning, ranking, and learning map logic
-├── repositories/                          InternshipRepository, RoadmapRepository
-├── modes/                                 MatchingMode (abstract), DiscoveryMode, InternshipMatchingMode
-├── cv/                                    CvTextExtractor (PDF text), CvParser (name, year level, skills)
-├── ScoreRingView, DropdownSpinner         Custom UI components
-├── *Activity.java                         Android screens (main menu, profile, selection, and results with learning map)
+├── models/                 Student, Internship, MatchResult, InternshipMatchResult, Roadmap
+├── services/               Matching, scoring, eligibility, availability warning, ranking, and learning map logic
+├── repositories/           InternshipRepository, RoadmapRepository
+├── modes/                  MatchingMode (abstract), DiscoveryMode, InternshipMatchingMode
+├── cv/                     CvTextExtractor (PDF text), CvParser (name, year level, skills)
+├── ScoreRingView, DropdownSpinner   Custom UI components
+├── *Activity.java          Android screens (main menu, profile, selection, and results with learning map)
 
-testing/Main.java                          Early console prototype to test the matching logic, not part of the Android build
+testing/Main.java           Early console prototype to test the matching logic, not part of the Android build
 ```
+
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Class+Diagram&left=true&width=500&height=60&color=A8E6A3&size=26&pause=1000">
+</h2
+
+**Models**
+
+```mermaid
+classDiagram
+    direction TB
+    class Student {
+        -String name
+        -ArrayList~String~ skills
+        -ArrayList~String~ interests
+        -int yearLevel
+        -int availableMonths
+    }
+    class Internship {
+        -int id
+        -String title
+        -String company
+        -int duration
+        -int minYearLevel
+        -ArrayList~String~ requiredSkills
+        -ArrayList~String~ relatedInterests
+        +validate()
+    }
+    class MatchResult {
+        -double compatibilityScore
+        -boolean eligible
+        -ArrayList~String~ eligibilityIssues
+        -ArrayList~String~ matchedSkills
+        -ArrayList~String~ missingSkills
+    }
+    class InternshipMatchResult {
+        -ArrayList~MatchResult~ eligibleInternships
+        -ArrayList~MatchResult~ ineligibleInternships
+    }
+    class Roadmap {
+        -final String name
+        -final String url
+        -final String description
+    }
+    InternshipMatchResult "1" *-- "0..*" MatchResult
+    MatchResult "1" *-- "1" Internship
+```
+
+**Matching Modes (Abstraction, Inheritance and Polymorphism)**
+
+```mermaid
+classDiagram
+    direction TB
+    class MatchingMode~R~ {
+        <<abstract>>
+        +execute(Student) R
+    }
+    class DiscoveryMode {
+        +execute(Student) InternshipMatchResult
+    }
+    class InternshipMatchingMode {
+        -Internship selectedInternship
+        +execute(Student) MatchResult
+    }
+    MatchingMode <|-- DiscoveryMode
+    MatchingMode <|-- InternshipMatchingMode
+```
+
+**Discovery Mode Flow**
+
+```mermaid
+flowchart TB
+    DM[DiscoveryMode] --> MATCH[InternshipMatcher]
+    MATCH --> IR[(InternshipRepository)]
+    MATCH --> RANK[InternshipRankingService]
+    RANK --> ELIG[EligibilityService]
+    RANK --> COMP[CompatibilityService]
+    RANK --> SKILL[SkillMatchingService]
+    COMP --> SKILL
+    COMP --> INT[InterestMatchingService]
+```
+
+**Internship Matching Mode Flow**
+
+```mermaid
+flowchart TB
+    IMM[InternshipMatchingMode] --> EVAL[InternshipEvaluationService]
+    EVAL --> ELIG[EligibilityService]
+    EVAL --> COMP[CompatibilityService]
+    EVAL --> SKILL[SkillMatchingService]
+    COMP --> SKILL
+    COMP --> INT[InterestMatchingService]
+```
+
+**Learning Map Flow** (used by both results screens)
+
+```mermaid
+flowchart LR
+    LM[LearningMapService] --> RR[(RoadmapRepository)]
+```
+
+**Screen Flow**
+
+```mermaid
+flowchart LR
+    MAIN[MainActivity] --> PROFILE[StudentProfileActivity]
+    PROFILE -->|Discovery| DISC[DiscoveryResultsActivity]
+    PROFILE -->|Matching| SEL[InternshipSelectionActivity]
+    SEL --> MATCHRES[InternshipMatchingResultsActivity]
+```
+
+<h2 align="left">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=Class+Responsibilities&left=true&width=750&height=60&color=F8A1C4&size=26&pause=1000">
+</h2>
+
+**Models** (`models/`) hold data and validate it. They contain no matching logic.
+
+| Class | Responsibility |
+|-------|----------------|
+| `Student` | Stores the student's name, skills, interests, year level, and available months |
+| `Internship` | Stores one internship's details, required skills, related interests, duration, and minimum year level, and validates them |
+| `MatchResult` | Holds the outcome of comparing one student with one internship: score, eligibility, eligibility issues, matched skills, and missing skills |
+| `InternshipMatchResult` | Groups the Discovery results into eligible and ineligible `MatchResult` lists |
+| `Roadmap` | Immutable record of a roadmap's name, roadmap.sh link, and description |
+
+**Modes** (`modes/`) decide which kind of matching is run.
+
+| Class | Responsibility |
+|-------|----------------|
+| `MatchingMode<R>` | Abstract base class that defines the shared `execute(Student)` contract |
+| `DiscoveryMode` | Ranks all internships for a student and returns an `InternshipMatchResult` |
+| `InternshipMatchingMode` | Compares a student against one selected internship and returns a single `MatchResult` |
+
+**Services** (`services/`) each do one job and have no state.
+
+| Class | Responsibility |
+|-------|----------------|
+| `InternshipMatcher` | Entry point for Discovery. Loads all internships and builds the eligible and ineligible lists |
+| `InternshipRankingService` | Scores internships, filters out 0% results, and sorts eligible and ineligible results from highest to lowest score |
+| `InternshipEvaluationService` | Builds the full `MatchResult` for one student and one internship |
+| `CompatibilityService` | Calculates the 0 to 100 score (70% skills and 30% interests) |
+| `SkillMatchingService` | Finds the matched and missing skills |
+| `InterestMatchingService` | Finds the interests the student shares with an internship |
+| `EligibilityService` | Checks the year level requirement and lists the reasons for ineligibility |
+| `AvailabilityWarningService` | Returns a warning when the student's available months are fewer than the internship's duration |
+| `LearningMapService` | Recommends the career roadmap and the skill roadmaps for missing skills, with overloads for a `MatchResult` or raw values |
+
+**Repositories** (`repositories/`) keep the sample data away from the logic.
+
+| Class | Responsibility |
+|-------|----------------|
+| `InternshipRepository` | Provides the 40 sample internships and lookup by ID |
+| `RoadmapRepository` | Provides the career roadmap for an internship and the roadmap for a skill |
+
+**CV Import** (`cv/`)
+
+| Class | Responsibility |
+|-------|----------------|
+| `CvTextExtractor` | Reads the text out of an uploaded PDF using PdfBox-Android |
+| `CvParser` | Finds the student's name, year level, and skills in the extracted text with regular expressions |
+
+**Screens** (`*Activity.java`) extend Android's `AppCompatActivity`.
+
+| Class | Responsibility | Uses |
+|-------|----------------|------|
+| `MainActivity` | Main menu where the student picks Discovery or Matching | `StudentProfileActivity` |
+| `StudentProfileActivity` | Collects and validates the profile, handles CV upload and prefill, and opens the next screen for the chosen mode | `CvTextExtractor`, `CvParser`, `DropdownSpinner`, `InternshipRepository` |
+| `InternshipSelectionActivity` | Lists internships with search, filters, and sorting so the student can pick one | `InternshipRepository`, `InternshipSelectionAdapter` |
+| `DiscoveryResultsActivity` | Runs `DiscoveryMode` and shows the Recommended and Other Opportunities results, warnings, and learning path | `DiscoveryMode`, `InternshipCardAdapter`, `SkillRoadmapAdapter`, `LearningMapService`, `AvailabilityWarningService` |
+| `InternshipMatchingResultsActivity` | Runs `InternshipMatchingMode` and shows the compatibility report, warnings, and learning path | `InternshipRepository`, `InternshipMatchingMode`, `ScoreRingView`, `SkillRoadmapAdapter`, `LearningMapService`, `AvailabilityWarningService` |
+
+**Adapters and Custom Views**
+
+| Class | Responsibility |
+|-------|----------------|
+| `InternshipSelectionAdapter` | `RecyclerView.Adapter` that displays the selectable internship list |
+| `InternshipCardAdapter` | `RecyclerView.Adapter` that displays the internship result cards in Discovery |
+| `SkillRoadmapAdapter` | `RecyclerView.Adapter` that displays the skill roadmap links for missing skills |
+| `ScoreRingView` | Custom `View` that draws the animated compatibility score ring |
+| `DropdownSpinner` | Custom `AppCompatSpinner` used for the year level and month dropdowns |
 
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com/?lines=Instructions+for+Running+the+Program&left=true&width=900&height=60&color=A8E6A3&size=26&pause=1000">
@@ -178,11 +357,18 @@ https://github.com/LyzetteJamias/CSPath.git
 
 2. Open Android Studio and select **File > Open**, then choose the project folder.
 3. Wait for Gradle to finish syncing.
-4. Start an emulator. Select **Tools > Device Manager**.
-5. Select **Pair Devices Using Wi-Fi** and turn on **Developer Options** if using a mobile phone.
-6. Turn on **Wireless Debugging** and choose whether to pair by QR code or pairing code.
-7. Scan the QR code or input the pairing code in Android Studio.
-8. Click **Run ▶** or press `Shift + F10`.
+
+**Using an emulator**
+
+4. Select **Tools > Device Manager**, create a virtual device if you do not have one, and start it.
+5. Click **Run ▶** or press `Shift + F10`.
+
+**Using a physical phone**
+
+4. On the phone, turn on **Developer Options** (tap *Build number* seven times in **Settings > About phone**), then turn on **Wireless Debugging**.
+5. In Android Studio, select **Tools > Device Manager > Pair Devices Using Wi-Fi**, then scan the QR code or enter the pairing code.
+6. Click **Run ▶** or press `Shift + F10`.
+
 
 **Using the app**
 1. On the main screen, choose **Discover internships** or **Check compatibility**.
@@ -191,7 +377,7 @@ https://github.com/LyzetteJamias/CSPath.git
 4. Review your selection.
 5. Submit.
 6. **Discover Internships**: Browse the Recommended and Other opportunities results. **Check Compatibility**: Pick an internship and view how you compare.
-7. Scroll to **Your learning map** on the results screen to open your career roadmap and skill roadmaps.
+7. Scroll to **Your learning path** on the results screen to open your career roadmap and skill roadmaps.
 
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com/?lines=Sample+Screenshots&left=true&width=600&height=60&color=F8A1C4&size=26&pause=1000">
