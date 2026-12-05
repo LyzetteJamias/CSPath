@@ -28,8 +28,6 @@
             android:paddingEnd="21dp"
             android:paddingTop="22dp"
             android:paddingBottom="15dp">
-
-            <!-- ELIGIBILITY BADGE -->
             <TextView
                 android:id="@+id/tvCardStatus"
                 android:layout_width="wrap_content"
@@ -39,8 +37,6 @@
                 android:textColor="#75ECC2"
                 android:textSize="12sp"
                 android:textStyle="bold" />
-
-            <!-- INTERNSHIP TITLE -->
             <TextView
                 android:id="@+id/tvInternshipTitle"
                 android:layout_width="match_parent"
@@ -50,8 +46,6 @@
                 android:textSize="24sp"
                 android:textStyle="bold"
                 android:fontFamily="sans-serif-medium" />
-
-            <!-- COMPANY AND DURATION -->
             <TextView
                 android:id="@+id/tvCompany"
                 android:layout_width="match_parent"
@@ -59,23 +53,17 @@
                 android:layout_marginTop="6dp"
                 android:textColor="#93A7AF"
                 android:textSize="13sp" />
-
-            <!-- DIVIDER -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_marginTop="25dp"
                 android:layout_marginBottom="20dp"
                 android:background="#30494D" />
-
-            <!-- COMPATIBILITY SECTION -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
-
-                <!-- LEFT CONTENT -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -100,18 +88,7 @@
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:id="@+id/tvCompatibility"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="7dp"
-                        android:text="70% skills · 30% interests"
-                        android:textColor="#93A7AF"
-                        android:textSize="12sp" />
-
                 </LinearLayout>
-
-                <!-- CIRCULAR COMPATIBILITY SCORE -->
                 <com.example.cs_path_draft.ScoreRingView
                     android:id="@+id/ringCompatibility"
                     android:layout_width="122dp"
@@ -120,14 +97,10 @@
                     android:contentDescription="Compatibility percentage" />
 
             </LinearLayout>
-
-            <!-- FLEXIBLE SPACE -->
             <Space
                 android:layout_width="1dp"
                 android:layout_height="0dp"
                 android:layout_weight="1" />
-
-            <!-- LEARN MORE LINK -->
             <LinearLayout
                 android:id="@+id/btnLearnMore"
                 android:layout_width="wrap_content"
@@ -158,8 +131,6 @@
                     android:contentDescription="@null" />
 
             </LinearLayout>
-
-            <!-- EXPANDABLE ROLE DETAILS -->
             <LinearLayout
                 android:id="@+id/layoutDetails"
                 android:layout_width="match_parent"
@@ -173,8 +144,6 @@
                     android:layout_marginTop="3dp"
                     android:layout_marginBottom="21dp"
                     android:background="#30494D" />
-
-                <!-- DESCRIPTION -->
                 <TextView
                     android:id="@+id/tvDescription"
                     android:layout_width="match_parent"
@@ -182,8 +151,6 @@
                     android:textColor="#A2B3BA"
                     android:textSize="14sp"
                     android:lineSpacingExtra="5dp" />
-
-                <!-- MATCHED SKILLS HEADING -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -192,8 +159,6 @@
                     android:textColor="#F0F7F7"
                     android:textSize="15sp"
                     android:textStyle="bold" />
-
-                <!-- GREEN MATCHED SKILL CHIPS -->
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/chipGroupMatchedSkills"
                     android:layout_width="match_parent"
@@ -202,8 +167,6 @@
                     app:singleLine="false"
                     app:chipSpacingHorizontal="6dp"
                     app:chipSpacingVertical="5dp" />
-
-                <!-- NO MATCHED SKILLS -->
                 <TextView
                     android:id="@+id/tvMatchedEmpty"
                     android:layout_width="match_parent"
@@ -213,8 +176,6 @@
                     android:textColor="#93A7AF"
                     android:textSize="13sp"
                     android:visibility="gone" />
-
-                <!-- MISSING SKILLS HEADING -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -223,8 +184,6 @@
                     android:textColor="#F0F7F7"
                     android:textSize="15sp"
                     android:textStyle="bold" />
-
-                <!-- AMBER MISSING SKILL CHIPS -->
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/chipGroupMissingSkills"
                     android:layout_width="match_parent"
@@ -233,8 +192,6 @@
                     app:singleLine="false"
                     app:chipSpacingHorizontal="6dp"
                     app:chipSpacingVertical="5dp" />
-
-                <!-- NO MISSING SKILLS -->
                 <TextView
                     android:id="@+id/tvMissingEmpty"
                     android:layout_width="match_parent"
@@ -244,8 +201,6 @@
                     android:textColor="#93A7AF"
                     android:textSize="13sp"
                     android:visibility="gone" />
-
-                <!-- ELIGIBILITY NOTES HEADING -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -254,8 +209,6 @@
                     android:textColor="#F0F7F7"
                     android:textSize="15sp"
                     android:textStyle="bold" />
-
-                <!-- ELIGIBILITY NOTES CONTENT -->
                 <TextView
                     android:id="@+id/tvEligibilityNotes"
                     android:layout_width="match_parent"

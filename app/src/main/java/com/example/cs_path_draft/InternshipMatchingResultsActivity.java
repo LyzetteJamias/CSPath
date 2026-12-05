@@ -20,6 +20,7 @@ import com.example.cs_path_draft.models.Internship;
 import com.example.cs_path_draft.models.MatchResult;
 import com.example.cs_path_draft.models.Roadmap;
 import com.example.cs_path_draft.models.Student;
+import com.example.cs_path_draft.modes.MatchingMode;
 import com.example.cs_path_draft.modes.InternshipMatchingMode;
 import com.example.cs_path_draft.repositories.InternshipRepository;
 import com.example.cs_path_draft.services.AvailabilityWarningService;
@@ -31,9 +32,7 @@ import com.google.android.material.chip.ChipGroup;
 import java.util.ArrayList;
 import java.util.List;
 
-public class InternshipMatchingResultsActivity
-        extends AppCompatActivity {
-
+public class InternshipMatchingResultsActivity extends AppCompatActivity {
     private RecyclerView rvSkillRoadmaps;
 
     @Override
@@ -43,10 +42,6 @@ public class InternshipMatchingResultsActivity
         setContentView(
                 R.layout.activity_internship_matching_results
         );
-
-        // ======================================
-        // NAVIGATION
-        // ======================================
 
         findViewById(R.id.btnBack)
                 .setOnClickListener(v -> finish());
@@ -70,10 +65,6 @@ public class InternshipMatchingResultsActivity
                     startActivity(home);
                 });
 
-        // ======================================
-        // RECEIVE MATCHING DETAILS
-        // ======================================
-
         Intent input = getIntent();
 
         String name =
@@ -94,10 +85,6 @@ public class InternshipMatchingResultsActivity
         ArrayList<String> interests =
                 input.getStringArrayListExtra("INTERESTS");
 
-        // ======================================
-        // VALIDATE INPUT
-        // ======================================
-
         if (name == null || name.trim().isEmpty()
                 || yearLevel < 1 || yearLevel > 4
                 || availableMonths <= 0
@@ -115,9 +102,9 @@ public class InternshipMatchingResultsActivity
             return;
         }
 
-        // ======================================
-        // CREATE STUDENT
-        // ======================================
+        String firstName = name.trim().split("\\s+")[0];
+        ((TextView) findViewById(R.id.tvMatchingTitle))
+                .setText(firstName + ", here's where you stand.");
 
         Student student = new Student(
                 name,
@@ -126,10 +113,6 @@ public class InternshipMatchingResultsActivity
                 yearLevel,
                 availableMonths
         );
-
-        // ======================================
-        // FIND SELECTED INTERNSHIP
-        // ======================================
 
         Internship internship;
 
@@ -152,19 +135,11 @@ public class InternshipMatchingResultsActivity
             return;
         }
 
-        // ======================================
-        // USE EXISTING MATCHING ENGINE
-        // ======================================
-
-        InternshipMatchingMode mode =
+        MatchingMode<MatchResult> mode =
                 new InternshipMatchingMode(internship);
 
         MatchResult result =
                 mode.execute(student);
-
-        // ======================================
-        // DISPLAY V4 REPORT
-        // ======================================
 
         displayMatchResult(result, student);
 
@@ -176,20 +151,12 @@ public class InternshipMatchingResultsActivity
         displayLearningRoadmap(result);
     }
 
-    // ==========================================
-    // DISPLAY COMPATIBILITY REPORT
-    // ==========================================
-
     private void displayMatchResult(
             MatchResult result,
             Student student) {
 
         Internship internship =
                 result.getInternship();
-
-        // ======================================
-        // INTERNSHIP INFORMATION
-        // ======================================
 
         ((TextView) findViewById(R.id.tvInternshipTitle))
                 .setText(internship.getTitle());
@@ -200,20 +167,12 @@ public class InternshipMatchingResultsActivity
         ((TextView) findViewById(R.id.tvInternshipDescription))
                 .setText(internship.getDescription());
 
-        // ======================================
-        // ANIMATED CIRCULAR COMPATIBILITY SCORE
-        // ======================================
-
         ScoreRingView ring =
                 findViewById(R.id.ringCompatibility);
 
         ring.setScore(
                 result.getCompatibilityScore()
         );
-
-        // ======================================
-        // YEAR-LEVEL ELIGIBILITY BADGE
-        // ======================================
 
         TextView status =
                 findViewById(R.id.tvEligibilityStatus);
@@ -231,10 +190,6 @@ public class InternshipMatchingResultsActivity
                 status,
                 result.isEligible()
         );
-
-        // ======================================
-        // SCORING EXPLANATION
-        // ======================================
 
         TextView explanationToggle =
                 findViewById(R.id.btnScoreExplanation);
@@ -258,10 +213,6 @@ public class InternshipMatchingResultsActivity
             );
         });
 
-        // ======================================
-        // SUMMARY TILES
-        // ======================================
-
         int matched =
                 result.getMatchedSkills().size();
 
@@ -277,10 +228,6 @@ public class InternshipMatchingResultsActivity
         ((TextView) findViewById(R.id.tvMissingCount))
                 .setText(String.valueOf(missing));
 
-        // ======================================
-        // ROLE REQUIREMENTS
-        // ======================================
-
         ((TextView) findViewById(R.id.tvInternshipRequirements))
                 .setText(
                         "Minimum year level: Year " +
@@ -289,10 +236,6 @@ public class InternshipMatchingResultsActivity
                                 internship.getDuration() +
                                 " months"
                 );
-
-        // ======================================
-        // RELATED INTERESTS
-        // ======================================
 
         int matchedInterests = 0;
 
@@ -328,10 +271,6 @@ public class InternshipMatchingResultsActivity
                                 )
                 );
 
-        // ======================================
-        // MATCHED SKILLS AS GREEN CHIPS
-        // ======================================
-
         ChipGroup matchedGroup =
                 findViewById(R.id.chipGroupMatchedSkills);
 
@@ -345,10 +284,6 @@ public class InternshipMatchingResultsActivity
                 true
         );
 
-        // ======================================
-        // MISSING SKILLS AS AMBER CHIPS
-        // ======================================
-
         ChipGroup missingGroup =
                 findViewById(R.id.chipGroupMissingSkills);
 
@@ -361,10 +296,6 @@ public class InternshipMatchingResultsActivity
                 result.getMissingSkills(),
                 false
         );
-
-        // ======================================
-        // ELIGIBILITY EXPLANATION
-        // ======================================
 
         TextView issues =
                 findViewById(R.id.tvEligibilityIssues);
@@ -385,10 +316,6 @@ public class InternshipMatchingResultsActivity
             );
         }
     }
-
-    // ==========================================
-    // STYLE ELIGIBILITY BADGE
-    // ==========================================
 
     private void styleEligibilityBadge(
             TextView status,
@@ -417,10 +344,6 @@ public class InternshipMatchingResultsActivity
                 )
         );
     }
-
-    // ==========================================
-    // GENERATE SKILL CHIPS
-    // ==========================================
 
     private void displaySkillChips(
             ChipGroup group,
@@ -488,10 +411,6 @@ public class InternshipMatchingResultsActivity
         }
     }
 
-    // ==========================================
-    // DISPLAY NON-BLOCKING AVAILABILITY WARNING
-    // ==========================================
-
     private void displayAvailabilityWarning(
             Student student,
             Internship internship) {
@@ -515,10 +434,6 @@ public class InternshipMatchingResultsActivity
             warningText.setVisibility(View.GONE);
         }
     }
-
-    // ==========================================
-    // DISPLAY LEARNING PATH
-    // ==========================================
 
     private void displayLearningRoadmap(
             MatchResult result) {
@@ -546,10 +461,6 @@ public class InternshipMatchingResultsActivity
         );
 
         rvSkillRoadmaps.setNestedScrollingEnabled(false);
-
-        // ======================================
-        // CAREER ROADMAP
-        // ======================================
 
         Roadmap career =
                 LearningMapService.recommendCareerRoadmap(
@@ -586,10 +497,6 @@ public class InternshipMatchingResultsActivity
             careerButton.setEnabled(false);
             careerButton.setOnClickListener(null);
         }
-
-        // ======================================
-        // SKILL ROADMAPS
-        // ======================================
 
         int missing =
                 result.getMissingSkills().size();
@@ -641,10 +548,6 @@ public class InternshipMatchingResultsActivity
         }
     }
 
-    // ==========================================
-    // OPEN ROADMAP LINK
-    // ==========================================
-
     private void openRoadmap(String url) {
 
         if (url == null || !url.startsWith("https://")) {
@@ -677,10 +580,6 @@ public class InternshipMatchingResultsActivity
         }
     }
 
-    // ==========================================
-    // FORMAT LISTS
-    // ==========================================
-
     private String formatList(List<String> items) {
 
         if (items == null || items.isEmpty()) {
@@ -689,10 +588,6 @@ public class InternshipMatchingResultsActivity
 
         return TextUtils.join(", ", items);
     }
-
-    // ==========================================
-    // CONVERT DP TO PIXELS
-    // ==========================================
 
     private int dp(float value) {
 

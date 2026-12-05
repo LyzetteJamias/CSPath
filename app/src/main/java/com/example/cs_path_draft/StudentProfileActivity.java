@@ -36,15 +36,11 @@ import java.util.Locale;
 
 public class StudentProfileActivity extends AppCompatActivity {
 
-    // AVAILABLE SKILLS AND INTERESTS
-
     private final ArrayList<String> availableSkills =
             new ArrayList<>();
 
     private final ArrayList<String> availableInterests =
             new ArrayList<>();
-
-    // SELECTED SKILLS AND INTERESTS
 
     private final LinkedHashSet<String> selectedSkills =
             new LinkedHashSet<>();
@@ -52,20 +48,21 @@ public class StudentProfileActivity extends AppCompatActivity {
     private final LinkedHashSet<String> selectedInterests =
             new LinkedHashSet<>();
 
-    // UI COMPONENTS
-
     private Spinner yearSpinner;
     private Spinner monthsSpinner;
 
     private ChipGroup skillsGroup;
     private ChipGroup interestsGroup;
 
+    private EditText studentName;
     private EditText skillsSearch;
     private EditText interestsSearch;
 
     private TextView skillsCount;
     private TextView interestsCount;
     private TextView profileDescription;
+    private TextView clearSkills;
+    private TextView clearInterests;
 
     private Button skillsToggle;
     private Button interestsToggle;
@@ -75,10 +72,6 @@ public class StudentProfileActivity extends AppCompatActivity {
     private boolean showAllInterests = false;
 
     private String selectedMode;
-
-    // ==========================================
-    // DIRECT PDF PICKER
-    // ==========================================
 
     private final ActivityResultLauncher<String[]> pdfPicker =
             registerForActivityResult(
@@ -91,22 +84,14 @@ public class StudentProfileActivity extends AppCompatActivity {
                     }
             );
 
-    // ==========================================
-    // ON CREATE
-    // ==========================================
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_student_profile);
 
-        // BACK BUTTON
-
         findViewById(R.id.btnBack)
                 .setOnClickListener(v -> finish());
-
-        // HOME BUTTON
 
         findViewById(R.id.btnHome)
                 .setOnClickListener(v -> {
@@ -124,8 +109,6 @@ public class StudentProfileActivity extends AppCompatActivity {
                     startActivity(intent);
                 });
 
-        // RECEIVE SELECTED MODE
-
         selectedMode =
                 getIntent().getStringExtra("SELECTED_MODE");
 
@@ -142,8 +125,6 @@ public class StudentProfileActivity extends AppCompatActivity {
             return;
         }
 
-        // INITIALIZE VIEWS
-
         yearSpinner =
                 findViewById(R.id.spYearLevel);
 
@@ -156,6 +137,8 @@ public class StudentProfileActivity extends AppCompatActivity {
         interestsGroup =
                 findViewById(R.id.chipGroupInterests);
 
+        studentName = findViewById(R.id.etStudentName);
+
         skillsSearch =
                 findViewById(R.id.etSkillsSearch);
 
@@ -164,9 +147,11 @@ public class StudentProfileActivity extends AppCompatActivity {
 
         skillsCount =
                 findViewById(R.id.tvSkillsCount);
+        clearSkills = findViewById(R.id.btnClearSkills);
 
         interestsCount =
                 findViewById(R.id.tvInterestsCount);
+        clearInterests = findViewById(R.id.btnClearInterests);
 
         skillsToggle =
                 findViewById(R.id.btnSelectSkills);
@@ -180,8 +165,6 @@ public class StudentProfileActivity extends AppCompatActivity {
         importCvButton =
                 findViewById(R.id.btnImportCV);
 
-        // YEAR LEVEL OPTIONS
-
         String[] years = {
                 "Year 1",
                 "Year 2",
@@ -194,8 +177,6 @@ public class StudentProfileActivity extends AppCompatActivity {
         );
 
         yearSpinner.setSelection(1);
-
-        // AVAILABLE MONTHS
 
         String[] months = new String[6];
 
@@ -213,15 +194,9 @@ public class StudentProfileActivity extends AppCompatActivity {
 
         monthsSpinner.setSelection(2);
 
-        // LOAD REPOSITORY DATA
-
         loadAvailableOptions();
 
-        // SUPPORT OLD CV INTENT DATA IF PRESENT
-
         loadCVInformationFromIntent();
-
-        // SEARCH LISTENERS
 
         skillsSearch.addTextChangedListener(
                 createTextWatcher(this::renderSkills)
@@ -231,15 +206,11 @@ public class StudentProfileActivity extends AppCompatActivity {
                 createTextWatcher(this::renderInterests)
         );
 
-        // VIEW ALL SKILLS
-
         skillsToggle.setOnClickListener(v -> {
 
             showAllSkills = !showAllSkills;
             renderSkills();
         });
-
-        // VIEW ALL INTERESTS
 
         interestsToggle.setOnClickListener(v -> {
 
@@ -247,7 +218,15 @@ public class StudentProfileActivity extends AppCompatActivity {
             renderInterests();
         });
 
-        // CONTINUE BUTTON
+        clearSkills.setOnClickListener(v -> {
+            selectedSkills.clear();
+            renderSkills();
+        });
+
+        clearInterests.setOnClickListener(v -> {
+            selectedInterests.clear();
+            renderInterests();
+        });
 
         Button continueButton =
                 findViewById(R.id.btnSubmitProfile);
@@ -269,11 +248,6 @@ public class StudentProfileActivity extends AppCompatActivity {
                 v -> submitDetails()
         );
 
-        // ==========================================
-        // IMPORTANT CHANGE:
-        // IMPORT PDF DIRECTLY FROM THIS SCREEN
-        // ==========================================
-
         importCvButton.setOnClickListener(v -> {
 
             pdfPicker.launch(
@@ -281,15 +255,9 @@ public class StudentProfileActivity extends AppCompatActivity {
             );
         });
 
-        // DISPLAY INITIAL OPTIONS
-
         renderSkills();
         renderInterests();
     }
-
-    // ==========================================
-    // PROCESS SELECTED PDF
-    // ==========================================
 
     private void processPdf(Uri pdfUri) {
 
@@ -299,13 +267,9 @@ public class StudentProfileActivity extends AppCompatActivity {
                 "Reading your PDF CV..."
         );
 
-        // PDF extraction runs off the UI thread.
-
         new Thread(() -> {
 
             try {
-
-                // EXTRACT PDF TEXT
 
                 CvTextExtractor extractor =
                         new CvTextExtractor();
@@ -315,8 +279,6 @@ public class StudentProfileActivity extends AppCompatActivity {
                                 getApplicationContext(),
                                 pdfUri
                         );
-
-                // VALIDATE PDF TEXT
 
                 if (extractedText == null ||
                         extractedText.trim().isEmpty()) {
@@ -330,10 +292,10 @@ public class StudentProfileActivity extends AppCompatActivity {
                     return;
                 }
 
-                // PARSE THE PDF
-
                 CvParser parser =
                         new CvParser();
+
+                String extractedName = parser.extractName(extractedText);
 
                 int extractedYear =
                         parser.extractYearLevel(
@@ -345,8 +307,6 @@ public class StudentProfileActivity extends AppCompatActivity {
                                 extractedText
                         );
 
-                // UPDATE THE EXISTING FORM
-
                 runOnUiThread(() -> {
 
                     if (isFinishing() || isDestroyed()) {
@@ -355,7 +315,11 @@ public class StudentProfileActivity extends AppCompatActivity {
 
                     importCvButton.setEnabled(true);
 
-                    // Apply detected year level.
+                    if (studentName.getText().toString().trim().isEmpty()
+                            && extractedName != null
+                            && !extractedName.trim().isEmpty()) {
+                        studentName.setText(extractedName.trim());
+                    }
 
                     if (extractedYear >= 1 &&
                             extractedYear <= 4) {
@@ -365,14 +329,10 @@ public class StudentProfileActivity extends AppCompatActivity {
                         );
                     }
 
-                    // Add recognized technical skills.
-
                     int addedSkills =
                             addExtractedSkills(
                                     extractedSkills
                             );
-
-                    // Refresh the visible skill chips.
 
                     renderSkills();
 
@@ -382,16 +342,12 @@ public class StudentProfileActivity extends AppCompatActivity {
                                     " new skill(s) selected. " +
                                     "Review your details below.";
 
-                    // Handle missing year level.
-
                     if (extractedYear == 0) {
 
                         message +=
                                 " Year level was not detected. " +
                                         "Please verify your year level manually.";
                     }
-
-                    // Handle missing technical skills.
 
                     if (extractedSkills == null ||
                             extractedSkills.isEmpty()) {
@@ -430,10 +386,6 @@ public class StudentProfileActivity extends AppCompatActivity {
         }).start();
     }
 
-    // ==========================================
-    // DISPLAY PDF ERROR
-    // ==========================================
-
     private void showPdfError(String message) {
 
         runOnUiThread(() -> {
@@ -452,10 +404,6 @@ public class StudentProfileActivity extends AppCompatActivity {
             ).show();
         });
     }
-
-    // ==========================================
-    // ADD EXTRACTED SKILLS
-    // ==========================================
 
     private int addExtractedSkills(
             List<String> extractedSkills) {
@@ -484,10 +432,6 @@ public class StudentProfileActivity extends AppCompatActivity {
         return added;
     }
 
-    // ==========================================
-    // SUPPORT EXISTING CV INTENT DATA
-    // ==========================================
-
     private void loadCVInformationFromIntent() {
 
         String source =
@@ -495,6 +439,11 @@ public class StudentProfileActivity extends AppCompatActivity {
 
         if (!"CV".equals(source)) {
             return;
+        }
+
+        String importedName = getIntent().getStringExtra("STUDENT_NAME");
+        if (importedName != null && !importedName.trim().isEmpty()) {
+            studentName.setText(importedName.trim());
         }
 
         int year =
@@ -516,10 +465,6 @@ public class StudentProfileActivity extends AppCompatActivity {
                         "before continuing."
         );
     }
-
-    // ==========================================
-    // SPINNER ADAPTER
-    // ==========================================
 
     private ArrayAdapter<String> createSpinnerAdapter(
             String[] options) {
@@ -583,10 +528,6 @@ public class StudentProfileActivity extends AppCompatActivity {
         return adapter;
     }
 
-    // ==========================================
-    // LOAD SKILLS AND INTERESTS
-    // ==========================================
-
     private void loadAvailableOptions() {
 
         LinkedHashSet<String> skillSet =
@@ -624,10 +565,6 @@ public class StudentProfileActivity extends AppCompatActivity {
         );
     }
 
-    // ==========================================
-    // CREATE SEARCH LISTENER
-    // ==========================================
-
     private TextWatcher createTextWatcher(
             Runnable action) {
 
@@ -657,10 +594,6 @@ public class StudentProfileActivity extends AppCompatActivity {
         };
     }
 
-    // ==========================================
-    // DISPLAY SKILLS
-    // ==========================================
-
     private void renderSkills() {
 
         renderOptions(
@@ -670,13 +603,10 @@ public class StudentProfileActivity extends AppCompatActivity {
                 skillsSearch,
                 skillsCount,
                 skillsToggle,
+                clearSkills,
                 showAllSkills
         );
     }
-
-    // ==========================================
-    // DISPLAY INTERESTS
-    // ==========================================
 
     private void renderInterests() {
 
@@ -687,13 +617,10 @@ public class StudentProfileActivity extends AppCompatActivity {
                 interestsSearch,
                 interestsCount,
                 interestsToggle,
+                clearInterests,
                 showAllInterests
         );
     }
-
-    // ==========================================
-    // RENDER SEARCHABLE CHIPS
-    // ==========================================
 
     private void renderOptions(
             List<String> options,
@@ -702,6 +629,7 @@ public class StudentProfileActivity extends AppCompatActivity {
             EditText searchField,
             TextView counter,
             Button toggleButton,
+            TextView clearButton,
             boolean showAll) {
 
         chipGroup.removeAllViews();
@@ -717,8 +645,6 @@ public class StudentProfileActivity extends AppCompatActivity {
 
         final int compactLimit = 12;
 
-        // KEEP SELECTED OPTIONS VISIBLE
-
         if (query.isEmpty() && !showAll) {
 
             for (String item : options) {
@@ -728,8 +654,6 @@ public class StudentProfileActivity extends AppCompatActivity {
                 }
             }
         }
-
-        // FILTER AVAILABLE OPTIONS
 
         for (String item : options) {
 
@@ -751,8 +675,6 @@ public class StudentProfileActivity extends AppCompatActivity {
             visibleOptions.add(item);
         }
 
-        // GENERATE SELECTABLE CHIPS
-
         for (String item : visibleOptions) {
 
             Chip chip = new Chip(this);
@@ -764,7 +686,9 @@ public class StudentProfileActivity extends AppCompatActivity {
                     selected.contains(item);
 
             chip.setChecked(isSelected);
-            chip.setCheckedIconVisible(true);
+            chip.setCheckedIconVisible(false);
+            chip.setChipIconVisible(false);
+            chip.setCloseIconVisible(false);
 
             chip.setTextSize(12);
 
@@ -773,31 +697,20 @@ public class StudentProfileActivity extends AppCompatActivity {
 
             styleChip(chip, isSelected);
 
-            chip.setOnClickListener(v -> {
-
-                if (chip.isChecked()) {
-
+            chip.setOnCheckedChangeListener((button, checked) -> {
+                if (checked) {
                     selected.add(item);
-
                 } else {
-
                     selected.remove(item);
                 }
 
-                if (selected == selectedSkills) {
-
-                    renderSkills();
-
-                } else {
-
-                    renderInterests();
-                }
+                styleChip(chip, checked);
+                counter.setText(selected.size() + " SELECTED · " + options.size() + " AVAILABLE");
+                clearButton.setVisibility(selected.isEmpty() ? View.INVISIBLE : View.VISIBLE);
             });
 
             chipGroup.addView(chip);
         }
-
-        // UPDATE COUNTER
 
         counter.setText(
                 selected.size() +
@@ -806,7 +719,7 @@ public class StudentProfileActivity extends AppCompatActivity {
                         " AVAILABLE"
         );
 
-        // SHOW OR HIDE VIEW ALL BUTTON
+        clearButton.setVisibility(selected.isEmpty() ? View.INVISIBLE : View.VISIBLE);
 
         toggleButton.setVisibility(
                 query.isEmpty()
@@ -820,10 +733,6 @@ public class StudentProfileActivity extends AppCompatActivity {
                         : "View all " + options.size() + " options"
         );
     }
-
-    // ==========================================
-    // STYLE SELECTION CHIPS
-    // ==========================================
 
     private void styleChip(
             Chip chip,
@@ -851,16 +760,7 @@ public class StudentProfileActivity extends AppCompatActivity {
                 ColorStateList.valueOf(borderColor)
         );
 
-        chip.setCheckedIconTint(
-                ColorStateList.valueOf(
-                        Color.parseColor("#75ECC2")
-                )
-        );
     }
-
-    // ==========================================
-    // DP CONVERSION
-    // ==========================================
 
     private int dp(float value) {
 
@@ -872,13 +772,15 @@ public class StudentProfileActivity extends AppCompatActivity {
         );
     }
 
-    // ==========================================
-    // SUBMIT MATCHING DETAILS
-    // ==========================================
-
     private void submitDetails() {
 
-        // VALIDATE SKILLS
+        String name = studentName.getText().toString().trim().replaceAll("\\s+", " ");
+
+        if (name.isEmpty()) {
+            studentName.setError("Please enter your name.");
+            studentName.requestFocus();
+            return;
+        }
 
         if (selectedSkills.isEmpty()) {
 
@@ -892,8 +794,6 @@ public class StudentProfileActivity extends AppCompatActivity {
             return;
         }
 
-        // VALIDATE INTERESTS
-
         if (selectedInterests.isEmpty()) {
 
             Toast.makeText(
@@ -906,17 +806,11 @@ public class StudentProfileActivity extends AppCompatActivity {
             return;
         }
 
-        // COLLECT USER DETAILS
-
         int yearLevel =
                 yearSpinner.getSelectedItemPosition() + 1;
 
         int availableMonths =
                 monthsSpinner.getSelectedItemPosition() + 1;
-
-        String name = "Guest";
-
-        // SELECT DESTINATION
 
         Intent next;
 
@@ -934,8 +828,6 @@ public class StudentProfileActivity extends AppCompatActivity {
                     InternshipSelectionActivity.class
             );
         }
-
-        // PASS DETAILS TO EXISTING MATCHING FLOW
 
         next.putExtra(
                 "STUDENT_NAME",
