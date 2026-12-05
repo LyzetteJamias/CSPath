@@ -1,10 +1,8 @@
-
 package com.example.cs_path_draft;
 
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -26,10 +24,6 @@ import java.util.List;
 public class InternshipCardAdapter
         extends RecyclerView.Adapter<InternshipCardAdapter.CardHolder> {
 
-    // ==========================================
-    // DATA
-    // ==========================================
-
     private final List<MatchResult> matches;
 
     private final boolean[] expandedCards;
@@ -42,10 +36,6 @@ public class InternshipCardAdapter
         this.expandedCards =
                 new boolean[matches.size()];
     }
-
-    // ==========================================
-    // CREATE CARD VIEW
-    // ==========================================
 
     @NonNull
     @Override
@@ -64,10 +54,6 @@ public class InternshipCardAdapter
         return new CardHolder(view);
     }
 
-    // ==========================================
-    // BIND INTERNSHIP DATA
-    // ==========================================
-
     @Override
     public void onBindViewHolder(
             @NonNull CardHolder holder,
@@ -78,10 +64,6 @@ public class InternshipCardAdapter
 
         Internship internship =
                 result.getInternship();
-
-        // ======================================
-        // INTERNSHIP INFORMATION
-        // ======================================
 
         holder.title.setText(
                 internship.getTitle()
@@ -98,10 +80,6 @@ public class InternshipCardAdapter
                 internship.getDescription()
         );
 
-        // ======================================
-        // ELIGIBILITY STATUS
-        // ======================================
-
         boolean eligible =
                 result.isEligible();
 
@@ -114,7 +92,7 @@ public class InternshipCardAdapter
         } else {
 
             holder.status.setText(
-                    "Year-level requirement not met"
+                    "Year " + internship.getMinYearLevel() + "+ required"
             );
         }
 
@@ -122,10 +100,6 @@ public class InternshipCardAdapter
                 holder.status,
                 eligible
         );
-
-        // ======================================
-        // ACTUAL COMPATIBILITY SCORE
-        // ======================================
 
         holder.scoreRing.setScore(
                 result.getCompatibilityScore()
@@ -144,71 +118,32 @@ public class InternshipCardAdapter
                         " skills matched"
         );
 
-        holder.compatibility.setText(
-                "70% skills · 30% interests"
-        );
-
-        // ======================================
-        // MATCHED SKILLS - GREEN CHIPS
-        // ======================================
-
         renderMatchedSkills(
                 holder,
                 result.getMatchedSkills()
         );
-
-        // ======================================
-        // MISSING SKILLS - AMBER CHIPS
-        // ======================================
 
         renderMissingSkills(
                 holder,
                 result.getMissingSkills()
         );
 
-        // ======================================
-        // ELIGIBILITY NOTES
-        // ======================================
-
         if (eligible) {
-
             holder.eligibilityNotes.setText(
-                    "You meet the minimum " +
-                            "year-level requirement."
+                    "You meet the minimum year-level requirement."
             );
-
-        } else if (
-                result.getEligibilityIssues() != null
-                        && !result.getEligibilityIssues().isEmpty()) {
-
-            holder.eligibilityNotes.setText(
-                    TextUtils.join(
-                            "\n",
-                            result.getEligibilityIssues()
-                    )
-            );
-
         } else {
-
             holder.eligibilityNotes.setText(
-                    "You do not meet the minimum " +
-                            "year-level requirement."
+                    "This internship requires at least Year " +
+                            internship.getMinYearLevel() + "."
             );
         }
-
-        // ======================================
-        // RESTORE EXPANDED STATE
-        // ======================================
 
         setExpanded(
                 holder,
                 expandedCards[position],
                 false
         );
-
-        // ======================================
-        // LEARN MORE BUTTON
-        // ======================================
 
         holder.learnMore.setOnClickListener(v -> {
 
@@ -233,10 +168,6 @@ public class InternshipCardAdapter
             );
         });
     }
-
-    // ==========================================
-    // STYLE ELIGIBILITY BADGE
-    // ==========================================
 
     private void styleStatusBadge(
             TextView status,
@@ -274,10 +205,6 @@ public class InternshipCardAdapter
         status.setTextColor(textColor);
     }
 
-    // ==========================================
-    // DISPLAY MATCHED SKILLS AS GREEN CHIPS
-    // ==========================================
-
     private void renderMatchedSkills(
             CardHolder holder,
             List<String> skills) {
@@ -312,7 +239,6 @@ public class InternshipCardAdapter
                     holder.itemView.getContext()
             );
 
-            // Checkmark means skill already acquired
             chip.setText("✓ " + skill);
 
             chip.setCheckable(false);
@@ -323,19 +249,16 @@ public class InternshipCardAdapter
 
             chip.setTextSize(12);
 
-            // Mint text
             chip.setTextColor(
                     Color.parseColor("#B5EAD5")
             );
 
-            // Green background
             chip.setChipBackgroundColor(
                     ColorStateList.valueOf(
                             Color.parseColor("#25453E")
                     )
             );
 
-            // Green outline
             chip.setChipStrokeColor(
                     ColorStateList.valueOf(
                             Color.parseColor("#477766")
@@ -346,7 +269,6 @@ public class InternshipCardAdapter
                     dp(holder.itemView, 1)
             );
 
-            // Rounded shape
             chip.setChipCornerRadius(
                     dp(holder.itemView, 40)
             );
@@ -359,19 +281,11 @@ public class InternshipCardAdapter
         }
     }
 
-    // ==========================================
-    // DISPLAY MISSING SKILLS AS AMBER CHIPS
-    // ==========================================
-
     private void renderMissingSkills(
             CardHolder holder,
             List<String> skills) {
 
         holder.missingChips.removeAllViews();
-
-        // ======================================
-        // NO MISSING SKILLS
-        // ======================================
 
         if (skills == null
                 || skills.isEmpty()) {
@@ -395,17 +309,12 @@ public class InternshipCardAdapter
                 View.GONE
         );
 
-        // ======================================
-        // GENERATE MISSING SKILL CHIPS
-        // ======================================
-
         for (String skill : skills) {
 
             Chip chip = new Chip(
                     holder.itemView.getContext()
             );
 
-            // Plus sign indicates skill to develop
             chip.setText("+ " + skill);
 
             chip.setCheckable(false);
@@ -416,19 +325,16 @@ public class InternshipCardAdapter
 
             chip.setTextSize(12);
 
-            // Amber text
             chip.setTextColor(
                     Color.parseColor("#FFD3A8")
             );
 
-            // Dark amber background
             chip.setChipBackgroundColor(
                     ColorStateList.valueOf(
                             Color.parseColor("#403329")
                     )
             );
 
-            // Amber outline
             chip.setChipStrokeColor(
                     ColorStateList.valueOf(
                             Color.parseColor("#866344")
@@ -439,7 +345,6 @@ public class InternshipCardAdapter
                     dp(holder.itemView, 1)
             );
 
-            // Rounded pill shape
             chip.setChipCornerRadius(
                     dp(holder.itemView, 40)
             );
@@ -452,20 +357,14 @@ public class InternshipCardAdapter
         }
     }
 
-    // ==========================================
-    // EXPAND / COLLAPSE CARD
-    // ==========================================
-
     private void setExpanded(
             CardHolder holder,
             boolean expanded,
             boolean animate) {
 
-        // Stop previous animations
         holder.details.animate().cancel();
         holder.arrow.animate().cancel();
 
-        // Update link label
         holder.learnMoreLabel.setText(
                 expanded
                         ? "Hide role details"
@@ -474,17 +373,12 @@ public class InternshipCardAdapter
 
         if (expanded) {
 
-            // ==================================
-            // EXPAND CARD DETAILS
-            // ==================================
-
             holder.details.setVisibility(
                     View.VISIBLE
             );
 
             if (animate) {
 
-                // Fade in description and skill chips
                 holder.details.setAlpha(0f);
 
                 holder.details.animate()
@@ -492,13 +386,11 @@ public class InternshipCardAdapter
                         .setDuration(220)
                         .start();
 
-                // Rotate arrow down
                 holder.arrow.animate()
                         .rotation(90f)
                         .setDuration(180)
                         .start();
 
-                // Scroll inside the card
                 holder.cardScroll.post(() -> {
 
                     holder.cardScroll.smoothScrollBy(
@@ -514,10 +406,6 @@ public class InternshipCardAdapter
             }
 
         } else {
-
-            // ==================================
-            // COLLAPSE CARD DETAILS
-            // ==================================
 
             holder.details.setVisibility(
                     View.GONE
@@ -544,10 +432,6 @@ public class InternshipCardAdapter
         }
     }
 
-    // ==========================================
-    // CONVERT DP TO PIXELS
-    // ==========================================
-
     private int dp(
             View view,
             float value) {
@@ -560,46 +444,31 @@ public class InternshipCardAdapter
         );
     }
 
-    // ==========================================
-    // GET NUMBER OF INTERNSHIP CARDS
-    // ==========================================
-
     @Override
     public int getItemCount() {
 
         return matches.size();
     }
 
-    // ==========================================
-    // VIEW HOLDER
-    // ==========================================
-
     static class CardHolder
             extends RecyclerView.ViewHolder {
 
-        // Internship information
         TextView title;
         TextView company;
         TextView status;
         TextView description;
 
-        // Compatibility
         TextView skillCount;
-        TextView compatibility;
         ScoreRingView scoreRing;
 
-        // Matched skills
         ChipGroup matchedChips;
         TextView matchedEmpty;
 
-        // Missing skills
         ChipGroup missingChips;
         TextView missingEmpty;
 
-        // Eligibility explanation
         TextView eligibilityNotes;
 
-        // Expand / collapse
         View learnMore;
         View details;
 
@@ -610,10 +479,6 @@ public class InternshipCardAdapter
 
         CardHolder(@NonNull View itemView) {
             super(itemView);
-
-            // ==================================
-            // INTERNSHIP INFORMATION
-            // ==================================
 
             title = itemView.findViewById(
                     R.id.tvInternshipTitle
@@ -631,25 +496,13 @@ public class InternshipCardAdapter
                     R.id.tvDescription
             );
 
-            // ==================================
-            // COMPATIBILITY
-            // ==================================
-
             skillCount = itemView.findViewById(
                     R.id.tvSkillCount
-            );
-
-            compatibility = itemView.findViewById(
-                    R.id.tvCompatibility
             );
 
             scoreRing = itemView.findViewById(
                     R.id.ringCompatibility
             );
-
-            // ==================================
-            // MATCHED SKILLS
-            // ==================================
 
             matchedChips = itemView.findViewById(
                     R.id.chipGroupMatchedSkills
@@ -659,10 +512,6 @@ public class InternshipCardAdapter
                     R.id.tvMatchedEmpty
             );
 
-            // ==================================
-            // MISSING SKILLS
-            // ==================================
-
             missingChips = itemView.findViewById(
                     R.id.chipGroupMissingSkills
             );
@@ -671,17 +520,9 @@ public class InternshipCardAdapter
                     R.id.tvMissingEmpty
             );
 
-            // ==================================
-            // ELIGIBILITY NOTES
-            // ==================================
-
             eligibilityNotes = itemView.findViewById(
                     R.id.tvEligibilityNotes
             );
-
-            // ==================================
-            // EXPAND / COLLAPSE
-            // ==================================
 
             learnMore = itemView.findViewById(
                     R.id.btnLearnMore
