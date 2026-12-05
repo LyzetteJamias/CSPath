@@ -122,9 +122,9 @@ The system currently includes 40 sample internship positions across software dev
 
 | Name | Role |
 |------|------|
-| Liam Keiji Buendia | Programmer |
-| Lyzette Jamias | UI/UX |
-| Kassandra Silagan | Documentation |
+|Liam Keiji Buendia | Programmer |
+|Lyzette Jamias | UI/UX |
+|Kassandra Silagan | Documentation |
 
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com/?lines=OOP+Concepts+Demonstrated&left=true&width=750&height=60&color=F8A1C4&size=26&pause=1000">
