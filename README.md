@@ -233,7 +233,7 @@ classDiagram
 ```mermaid
 flowchart TB
     DM[DiscoveryMode] --> MATCH[InternshipMatcher]
-    MATCH --> IR[(InternshipRepository)]
+    MATCH --> IR[InternshipRepository]
     MATCH --> RANK[InternshipRankingService]
     RANK --> ELIG[EligibilityService]
     RANK --> COMP[CompatibilityService]
@@ -258,7 +258,7 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    LM[LearningMapService] --> RR[(RoadmapRepository)]
+    LM[LearningMapService] --> RR[RoadmapRepository]
 ```
 
 **Screen Flow**
