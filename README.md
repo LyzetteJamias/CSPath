@@ -48,7 +48,7 @@ Many Computer Science students struggle to find even one internship that matches
 </h2>
 
 **Student Profile Input** 
-- Year level (1 - 4), available months (1 - 6), skills, and career interests
+- Name, year level (1 - 4), available months (1 - 6), skills, and career interests
 - Year level and available months are chosen from dropdown menus
 - Skills and interests are picked from searchable chip lists to avoid duplicate and misspelled entries
 - Input validation requires at least one skill and at least one career interest before continuing
@@ -108,12 +108,12 @@ The system currently includes 40 sample internship positions across software dev
 
 - **Language:** Java
 - **Platform:** Android minSdk 24
-- **Interface:** Android XML layouts with Material Components, ConstraintLayout, RecyclerView-style adapters, and custom views `ScoreRingView`, `DropdownSpinner`
-- **Libraries:** [roadmap.sh](https://roadmap.sh) for learning roadmaps, 
-[PdfBox-Android](https://github.com/TomRoush/PdfBox-Android) (`com.tom-roush:pdfbox-android`) for extracting text from PDF resumes
+- **Interface:** Android XML layouts with Material Components, ConstraintLayout, RecyclerView-style adapters, ViewPager 2, and custom views `ScoreRingView`, `DropdownSpinner`
+- **Learning Resources:** [roadmap.sh](https://roadmap.sh) for learning roadmaps
+- **Libraries:** [PdfBox-Android](https://github.com/TomRoush/PdfBox-Android) (`com.tom-roush:pdfbox-android`) for extracting text from PDF resumes
 - **Data Structure:** ArrayList, HashMap, HashSet, LinkedHashSet
 - **Java features:** Abstract classes, generics, method overloading, lambda expressions, regular expressions, `Comparator` sorting, defensive copying
-    - ViewPager 2 and Material Components (Android X)
+ and Material Components (Android X)
 - **Tools:** Android Studio, Gradle, Git and GitHub
 
 <h2 align="left">
@@ -122,9 +122,9 @@ The system currently includes 40 sample internship positions across software dev
 
 | Name | Role |
 |------|------|
-Liam Keiji Buendia | Programmer I, Documentation II
-Lyzette Jamias | UI/UX I, Programmer II
-Kassandra Silagan | Documentation I, UI/UX II
+| Liam Keiji Buendia | Programmer I, Documentation II |
+| Lyzette Jamias | UI/UX I, Programmer II |
+| Kassandra Silagan | Documentation I, UI/UX II |
 
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com/?lines=OOP+Concepts+Demonstrated&left=true&width=750&height=60&color=F8A1C4&size=26&pause=1000">
@@ -143,7 +143,7 @@ Kassandra Silagan | Documentation I, UI/UX II
 - **Separation of concerns** - Each service class has one job, such as skill matching, interest matching, scoring, eligibility, availability warnings, ranking, and learning map recommendations.
 - **Repository pattern** - `InternshipRepository` and `RoadmapRepository` keep data separate from logic.
 - **Method overloading** - `LearningMapService` accepts either a `MatchResult` or raw values, such as a list of missing skills.
-- **Exception handling and validation** - Models throw `IllegalArgumentException` for invalid data and the app handles `NumberFormatException`, `IOException`, and missing internships. The profile form validates all input before continuing.
+- **Exception handling and validation** - Models throw `IllegalArgumentException` for invalid data and the app handles, `IOException`, `SecurityException` and `ActivityNotFoundException` when reading PDFs and opening roadmap links. The profile form validates all input before continuing.
 
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com/?lines=Project+Structure&left=true&width=600&height=60&color=FFD966&size=26&pause=1000">
@@ -164,7 +164,7 @@ testing/Main.java           Early console prototype to test the matching logic, 
 
 <h2 align="left">
   <img src="https://readme-typing-svg.herokuapp.com/?lines=Class+Diagram&left=true&width=500&height=60&color=A8E6A3&size=26&pause=1000">
-</h2
+</h2>
 
 **Models**
 
